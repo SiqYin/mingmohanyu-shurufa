@@ -1,0 +1,113 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: xiruermuzi
+  name: 明末汉语・西儒耳目资
+  version: "0.1.0"
+  author:
+    - 雪螢 SiqYin <siqyin@qq.com>（方案、詞庫）
+    - 字音來源：osfans/MCPDict《西儒耳目資·列音韻譜》
+    - 音標轉寫：UntPhesoca（phesoca）〈AWs-343《西儒耳目資》音系〉
+  description: |
+    明末漢語拼音輸入法（西儒耳目資音系拼音輸入法）。
+
+    音系：聲母 21（含零聲母）、韻母 62（舒聲 45、入聲 17）、
+    五聲調——陰平 44、陽平 21、上聲 53、去聲 35、入聲 23。
+
+    拼寫以「西儒耳目資拼音方案」為準：
+      - 聲調以數字 1–5 標於音節末，輸入時不須打調號數字；
+      - 入聲以韻尾 q 表喉塞音 [ʔ]，如 baq 八、gueq 國；
+      - 變體字母依本體字母輸入：û→u、î→i、é→e，
+        如 chun 得「唇」（chûn）、si 得「西」、zhuen 得「磚」（zhuén）。
+    預編輯碼會自動顯示預設候選的正確寫法（保留變體字母、不顯示調號數字）。
+
+    普通話拼音反查：以 x 起頭（x 在明末拼音中不作為聲母，空出專用），
+    例如 xchun、xguo；候選註釋顯示對應的西儒耳目資讀音。
+
+dependencies:
+  - luna_pinyin
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [漢字, 西文]
+  - name: full_shape
+    states: [半角, 全角]
+  - name: ascii_punct
+    states: [中文標點, 英文標點]
+  # 詞庫字頭存西表明清傳統字形，預設走 simplifier 輸出簡體；切「繁體」原樣輸出
+  - options: [noop, simplification]
+    states: [繁體, 简体]
+    reset: 1
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - affix_segmentor@luna_pinyin
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+    - reverse_lookup_translator
+    - script_translator@luna_pinyin
+  filters:
+    - simplifier
+    - uniquifier
+    - reverse_lookup_filter@xiru_reverse_lookup
+    - lua_filter@*xiru*preedit_filter
+
+speller:
+  # 聲調數字不入碼；變體字母在詞庫碼中已折合為本體字母（û→u、î→i、é→e）
+  alphabet: abcdefghijklmnopqrstuvwxyz
+  delimiter: " '"
+  algebra:
+    - xform/\d//
+
+translator:
+  dictionary: xiruermuzi
+  prism: xiruermuzi
+  spelling_hints: 100
+  contextual_suggestions: false
+
+# 普通話拼音反查：x 起頭（明末拼音無 x 聲母，故以 x 為專用前綴）
+luna_pinyin:
+  tag: luna_pinyin
+  dictionary: luna_pinyin
+  prefix: "x"
+  tips: 〔普通話〕
+  preedit_format:
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+
+# 反查結果顯示西儒耳目資讀音（由 lua/xiru.lua 改寫為正確寫法）
+xiru_reverse_lookup:
+  tags: [luna_pinyin]
+  overwrite_comment: true
+  dictionary: xiruermuzi
+  comment_format:
+    - xform/\s/ /
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
+
+recognizer:
+  import_preset: default
+  patterns:
+    luna_pinyin: "^x[a-z']*$"

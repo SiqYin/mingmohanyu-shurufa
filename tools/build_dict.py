@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""由 tools/source.tsv 生成 Rime 詞庫與 Lua 預編輯資料。
+
+輸出：
+  xiruermuzi.word.dict.yaml   單字字音表（碼＝本體字母折合後的拼音＋調號數字）
+  lua/xiru.lua                預編輯過濾器（含 漢字|字母碼 -> 正確寫法 對照）
+用法（在倉庫根目錄）：python tools/build_dict.py
+首次執行會下載 OpenCC TSCharacters.txt 到 tools/.cache/（需網路）。
+"""
+import csv
+import io
+import re
+import unicodedata
+import urllib.request
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "tools" / "source.tsv"
+CACHE = ROOT / "tools" / ".cache"
+TEMPLATE = ROOT / "tools" / "xiru_filter_template.lua"
+
+TONES = "\u0304\u0302\u0300\u0301\u0306"
+TONE_NUM = {"\u0304": 1, "\u0302": 2, "\u0300": 3, "\u0301": 4, "\u0306": 5}
+INIT_PY = {
+    "p": "b", "p͑": "p", "t": "d", "t͑": "t", "k": "g", "k͑": "k",
+    "m": "m", "n": "n", "g": "ng", "c̹": "z", "c̹͑": "c", "ch": "zh", "c͑h": "ch",
+    "f": "f", "v": "v", "s": "s", "x": "sh", "h": "h", "l": "l", "j": "r", "Ø": "",
+}
+R_INIT = {"ch", "c͑h", "x", "j"}
+
+_OPEN = {
+    "a": "a", "ai": "ai", "am": "ang", "an": "an", "ao": "au",
+    "e": "é", "eam": "iang", "eao": "iau", "em": "eng", "eu": "eu",
+    "ia": "ia", "iai": "iai", "iam": "iang", "iao": "iau", "ie": "ié",
+    "ieu": "ieu", "iue": "yué", "iuen": "yuén", "ium": "iung", "iun": "yun", "iụ": "yu",
+    "o": "o", "oa": "ua", "oai": "uai", "oam": "uang", "oei": "uei", "oen": "uen",
+    "u": "u", "ua": "ua", "uai": "uai", "uam": "uang", "uan": "uan",
+    "uei": "uei", "uem": "ueng", "ui": "ui", "um": "ung",
+    "uo": "uo", "uon": "uon", "u̇": "y", "ụ": "û",
+}
+_ENTER = {
+    "a": "aq", "e": "éq", "ė": "eq", "ia": "iaq", "ie": "iéq", "iė": "iq",
+    "io": "ioq", "iȯ": "iuq", "iue": "yuéq", "iụ": "yuq", "o": "oq", "oa": "uaq",
+    "ȯ": "uq", "ua": "uaq", "ue": "uéq", "uo": "uoq",
+}
+_ZERO_OPEN = {
+    "i": "yi", "ia": "ya", "iai": "yai", "iam": "yang", "iao": "yau", "ie": "yé",
+    "ien": "yén", "ieu": "yeu", "im": "ying", "in": "yin", "iuen": "yuén",
+    "ium": "yung", "iun": "yun", "iụ": "yu", "o": "o", "u": "wu", "ua": "wa",
+    "uai": "wai", "uam": "wang", "uan": "wan", "uei": "wei", "uen": "wen",
+    "ui": "wei", "ul": "yl", "um": "wung", "uo": "wo", "uon": "won",
+}
+_ZERO_ENTER = {
+    "ia": "yaq", "ie": "yéq", "iė": "yiq", "io": "yoq", "iȯ": "yiuq",
+    "iue": "yuéq", "iụ": "yuq", "o": "oq", "ua": "waq", "uo": "woq", "uȯ": "wuq",
+}
+
+
+def strip_tone(f):
+    return "".join(c for c in f if c not in TONES)
+
+
+def tone_number(f):
+    for m, n in TONE_NUM.items():
+        if m in f:
+            return n
+    return 0
+
+
+def pinyin_syllable(init, final):
+    b = strip_tone(final)
+    ru = "\u0306" in final
+    tone = tone_number(final)
+    if init == "Ø":
+        name = _ZERO_ENTER.get(b) if ru else _ZERO_OPEN.get(b)
+        if name is None:
+            raise KeyError(("zero", b, ru))
+        return name, tone
+    r = init in R_INIT
+    ip = INIT_PY[init]
+    if ru:
+        if b in _ENTER:
+            pf = _ENTER[b]
+        elif b == "oe":
+            pf = "uéq" if init == "h" else "ueq"
+        elif b == "u":
+            pf = "uq"
+        elif b == "u̇":
+            pf = "ueq"
+        elif b == "uȯ":
+            pf = "uéq" if init == "k" else "uq"
+        elif b == "ụ":
+            pf = "yuq" if init == "s" else "ûq"
+        else:
+            raise KeyError(("enter", b, init))
+    else:
+        if b in _OPEN:
+            pf = _OPEN[b]
+        elif b == "en":
+            pf = "én" if r else ("uen" if init == "v" else "en")
+        elif b == "i":
+            pf = "î" if r else "i"
+        elif b == "ien":
+            pf = "én" if r else "ién"
+        elif b == "im":
+            pf = "îng" if r else "ing"
+        elif b == "in":
+            pf = "în" if r else "in"
+        elif b == "oan":
+            pf = "uén" if init == "x" else "uan"
+        elif b == "uen":
+            pf = "uén" if r else "uen"
+        elif b == "un":
+            pf = "ûn" if r else "un"
+        else:
+            raise KeyError(("open", b, init))
+    return ip + pf, tone
+
+
+def fold(s):
+    return (s.replace("û", "u").replace("î", "i").replace("é", "e")
+             .replace("ü", "u").replace("ê", "e"))
+
+
+def is_han(ch):
+    o = ord(ch)
+    return (0x3400 <= o <= 0x4DBF or 0x4E00 <= o <= 0x9FFF or 0xF900 <= o <= 0xFAFF
+            or 0x20000 <= o <= 0x2A6DF or 0x2A700 <= o <= 0x2EBEF
+            or 0x30000 <= o <= 0x3134F or 0x2F800 <= o <= 0x2FA1F)
+
+
+def load_opencc(name):
+    p = CACHE / name
+    if not p.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        url = "https://raw.githubusercontent.com/BYVoid/OpenCC/master/data/dictionary/" + name
+        print("下載", url)
+        urllib.request.urlretrieve(url, p)
+    table = {}
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) == 2 and len(parts[0].strip()) == 1 and parts[1].split():
+            table[parts[0].strip()] = parts[1].split()
+    return table
+
+
+MANUAL_NORM = {
+    "甎": "磚", "塼": "磚", "𫭞": "磚", "畱": "留", "畄": "留",
+    "䘏": "恤", "賉": "恤", "卹": "恤", "畆": "畝", "𤱈": "畝",
+    "擡": "抬", "濵": "濱",
+}
+
+
+def normalize_trad(ch, tw):
+    if ch in MANUAL_NORM:
+        return MANUAL_NORM[ch]
+    seen = {ch}
+    x = ch
+    while x in tw:
+        y = tw[x][0]
+        if y == x or y in seen:
+            break
+        seen.add(y)
+        x = y
+    return x
+
+
+def weight_of(simp, ch):
+    w = 500
+    try:
+        b = simp.encode("gb2312")
+        if len(b) == 2 and 0xB0 <= b[0] <= 0xD7:
+            w = 100000
+        elif len(b) == 2:
+            w = 20000
+    except UnicodeEncodeError:
+        pass
+    if simp != ch:
+        w -= 10
+    return w
+
+
+def main():
+    ts_list = load_opencc("TSCharacters.txt")
+    tw = load_opencc("TWVariants.txt")
+    ts = {k: v[0] for k, v in ts_list.items()}
+    raw = SRC.read_text(encoding="utf-8-sig").splitlines()
+    reader = csv.reader(raw, delimiter="\t")
+    header = next(reader)
+    assert header[0] == "攝號", header
+
+    entries = {}          # (char, code) -> (display, weight)
+    for row in reader:
+        if len(row) < 12:
+            continue
+        it, fin = row[1], row[2]
+        c6 = row[5] if len(row) > 5 else ""
+        c7 = row[6] if len(row) > 6 else ""
+        chars = c6 + c7
+        if not chars.strip():
+            continue
+        py, tone = pinyin_syllable(it, fin)
+        code = fold(py) + str(tone)
+        for ch in chars:
+            if not is_han(ch):
+                continue
+            std = normalize_trad(ch, tw)
+            simp = ts.get(std, std)
+            w = weight_of(simp, std)
+            key = (std, code)
+            old = entries.get(key)
+            if old is None or w > old[1]:
+                entries[key] = (py, w)
+
+    # 主詞典
+    lines = [
+        "# Rime dictionary", "# encoding: utf-8", "#",
+        "# 明末漢語拼音輸入法（西儒耳目資音系）字音表",
+        "# 由 tools/build_dict.py 自 tools/source.tsv 生成，勿手改。",
+        "# 碼為本體字母折合後的拼音＋聲調數字（û→u、î→i、é→e）；輸入時聲調數字不入碼。",
+        "---", "name: xiruermuzi.word", 'version: "0.1.0"',
+        "sort: by_weight", "use_preset_vocabulary: true", "...", "",
+    ]
+    for (ch, code), (py, w) in sorted(entries.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        lines.append(f"{ch}\t{code}\t{w}")
+    lines.append("")
+    (ROOT / "xiruermuzi.word.dict.yaml").write_text("\n".join(lines), encoding="utf-8")
+
+    # Lua 對照：漢字|字母碼（去調） -> 正確寫法
+    disp = {}
+    conflicts = 0
+    for (ch, code), (py, w) in entries.items():
+        bare = re.sub(r"\d+$", "", code)
+        simp = ts.get(ch, ch)
+        for c in (ch, simp):
+            k = f"{c}|{bare}"
+            if k in disp and disp[k] != py:
+                conflicts += 1
+                continue
+            disp[k] = py
+    data = "\n".join(f"{k}|{v}" for k, v in sorted(disp.items()))
+    template = TEMPLATE.read_text(encoding="utf-8")
+    lua = template.replace("@@DATA@@", data)
+    (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
+
+    print(f"詞條 {len(entries)}、Lua 對照 {len(disp)}（衝突 {conflicts}）")
+
+
+if __name__ == "__main__":
+    main()

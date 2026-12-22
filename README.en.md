@@ -1,0 +1,313 @@
+[简体中文](README.md) ｜ [繁體中文](README.zh-Hant.md) ｜ **English** ｜ [日本語](README.ja.md)
+
+> **Xiru Ermuzi series**: [Pinyin Scheme siqyin-pinyin-xiruermuzi](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi) ｜ [Character Lookup xiruermuzi-ziyin](https://github.com/SiqYin/xiruermuzi-ziyin) ｜ **Late-Ming Chinese Pinyin Input Method mingmohanyu-shurufa**
+
+# Late-Ming Chinese Pinyin Input Method · mingmohanyu-shurufa
+
+> A Rime input method based on the phonology of the *Xiru Ermuzi* (西儒耳目資). Variant letters are typed with their base letters (û→u, î→i, é→e); Mandarin pinyin reverse lookup is built in (prefix `x`); the preedit shows the correct pinyin spelling of the default candidate (e.g. type `chun`, default candidate 唇, preedit shows `chûn`).
+
+---
+
+## Contents
+
+1. [What is the Xiru Ermuzi phonology?](#s1)
+2. [The pinyin scheme at a glance](#s2)
+3. [Installation and activation](#s3)
+4. [How to type with this input method](#s4)
+5. [Preedit](#s5)
+6. [Simplified and traditional output](#s6)
+7. [Mandarin pinyin reverse lookup](#s7)
+8. [Files](#s8)
+9. [Data sources and regeneration](#s9)
+10. [Acknowledgements](#s10)
+
+---
+
+<a id="s1"></a>
+
+## 1. What is the Xiru Ermuzi phonology?
+
+The *Xiru Ermuzi* (西儒耳目資) is a late-Ming phonological work compiled by the Jesuit missionary Nicolas Trigault (金尼閣), printed in Hangzhou in 1626. It spells the initials, finals and tones of the Mandarin of its time in Roman letters, together with fanqie, xiaoyun and characters. It is an important source for the study of Ming Mandarin and early modern Chinese phonology. The “Xiru Ermuzi phonology” is the system recorded in this work.
+
+Compared with present-day Hanyu Pinyin, its notable features include:
+
+- **Entering tone retained**: entering-tone characters (八, 國, 月, 出, 玉 etc.) end in a glottal stop [ʔ], written `-q` in this scheme.
+- **Unpalatalised velars**: the jian group `g k h` before front vowels remains [k kʰ x], written `gi ki hi` (江 `giang`, 去 `kyu`, 賢 `hién`); the dental `z c s` and retroflex `zh ch sh` remain distinct.
+- **Initials `v` and `ng`**: `v` [ʋ] (微 `vi`, 無 `vu`, 文 `vuen`) and `ng` [ŋ] (恩 `ngen`, 危 `nguei`).
+- **A different final system**: source `-m` stands for [ŋ] (東 `dung`, 江 `giang`, 光 `guang`); there are finals such as `eu` [əw], `ieu` [jəw], `uon` [wɔn], `yuen` [ɥɛn]; `ui/uei` and `un/uen` follow actual sound values.
+- **Five tones**: yin-ping 44, yang-ping 21, shang 53, qu 35, ru 23.
+
+The readings come from the *Xiru Ermuzi · Lieyin Yunpu*: 10,453 characters and 14,480 readings (2,983 polyphonic characters).
+
+---
+
+<a id="s2"></a>
+
+## 2. The pinyin scheme at a glance
+
+This is the “Xiru Ermuzi Pinyin Scheme” of this series: 21 initials (including the zero initial), 62 finals (45 open-syllable and 17 entering-tone), and tones numbered 1–5 at the end of a syllable. See the [scheme repository](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi) for full details.
+
+### 2.1 Initials (21)
+
+| Xiru original | Unt transcription (IPA) | Pinyin | Examples |
+|---|---|---|---|
+| `p` | p | b | 八 baq、白 béq、報 bau、奔 buen |
+| `p͑` | pʰ | p | 破 po、漂 piau、平 ping |
+| `t` | t | d | 東 dung、大 da、多 do、當 dang、刀 dau |
+| `t͑` | tʰ | t | 通 tung、天 tién、土 tu、抬 tai、堂 tang、湍 tuon |
+| `k` | k | g | 古 gu、襟 gin、更 geng、國 guéq、江 giang、光 guang |
+| `k͑` | kʰ | k | 空 kung、開 kai、客 kéq、去 kyu、群 kyun、口 keu |
+| `m` | m | m | 謀 meu、名 ming、廟 miau、夢 mung、木 muq |
+| `n` | n | n | 難 nan、年 nién、念 nién |
+| `g` | ŋ | ng | 甌 ngeu、恩 ngen、危 nguei |
+| `c̹` | ts | z | 自/紫 zy、在 zai、走 zeu、坐 zo、作 zoq、盡 zin |
+| `c̹͑` | tsʰ | c | 秦 cin、千 cién、清 cing、次 cy、存 cun、愁 ceu |
+| `ch` | tʂ | zh | 中 zhung、州 zheu、主 zhû、竹 zhuq、正 zhîng、磚 zhuén |
+| `c͑h` | tʂʰ | ch | 長 chang、川 chuén、齒 chî、出 chûq、陳 chîn、成 chîng、唇 chûn |
+| `f` | f | f | 方 fang、浮 feu、扶 fu、風 fung、非 fi、肥 fi、費 fi |
+| `s` | s | s | 西 si、三 san、掃 sau、索 soq、心 sin、肅 suq |
+| `x` | ʂ | sh | 書 shû、誰 shui、少 shau、山 shan、身 shîn、十 sheq |
+| `h` | x | h | 喉 heu、下 hia、賢 hién、休 hieu、回 huei、懷 huai、火 huo、懸 hyuén |
+| `l` | l | l | 流 lieu、龍 lung、蘭 lan、落 loq、立 liq、連 lién |
+| `v` | ʋ | v | 微 vi、無 vu、文/問 vuen、望 vang |
+| `j` | ɻ | r | 人 rîn、如 rû、入/日 req、熱 réq、然 rén、肉 ruq |
+| `Ø` | ∅ | 零聲母 y-/w-/∅ | 依 yi、延 yén、欲/玉 yiuq、月 yuéq、圓 yuén、雲 yun、二 yl、為 wei、斡 woq、勇 yung |
+
+Notes: `c̹`, `c̹͑` are dental [ts], [tsʰ]; `ch`, `c͑h` are retroflex [tʂ], [tʂʰ]; `g` = [ŋ], `v` = [ʋ], `x` = [ʂ], `h` = [x], `j` = [ɻ].
+
+### 2.2 Finals (62)
+
+**Open-syllable finals (45)**
+
+| Source spelling (tone mark omitted) | Unt transcription (IPA) | Pinyin | Examples |
+|---|---|---|---|
+| `a` | a | a | 大 da |
+| `ai` | aj | ai | 再 zai、開 kai、抬 tai |
+| `an` | an | an | 三 san、山 shan、蘭 lan、難 nan |
+| `ao` | aw | au | 報 bau、刀 dau、考 kau、掃 sau、少 shau |
+| `am` | aŋ | ang | 當 dang、常 chang、方 fang、望 vang、堂 tang |
+| `i` | i | i（零聲母 yi） | 西 si、幾 gi、旗 ki、微 vi；依 yi；非/肥/費 fi |
+| `in` | in | in（零聲母 yin） | 秦 cin、心 sin、今 gin、盡 zin、鱗 lin；吟 yin |
+| `im` | iŋ | ing（零聲母 ying） | 情 cing、清 cing、名/明 ming、平 ping、旌 zing；盈 ying |
+| `ia` | ja | ia（零聲母 ya） | 下 hia、架 gia |
+| `iai` | jaj | iai（零聲母 yai） | 皆 giai |
+| `iao` | jaw | iau（零聲母 yau） | 蕭 siau、漂 piau、孝 hiau、廟/渺 miau、眺 tiau；腰/遙 yau；聊 liau |
+| `iam` | jaŋ | iang（零聲母 yang） | 江 giang、相 siang；仰 yang；良 liang |
+| `ieu` | jəw | ieu（零聲母 yeu） | 流/留 lieu、求 kieu、救 gieu、休/朽 hieu、囚 cieu、岫 sieu；悠 yeu |
+| `ie` | jɛ | ié（零聲母 yé） | 夜 yé、野 yé；些 sié |
+| `ien` | jɛn | ién（零聲母 yén） | 堅/見 gién、天 tién、年 nién、千 cién、連 lién、面 mién、賢 hién；延/言/顏/眼 yén |
+| `ium` | juŋ | iung（零聲母 yung） | 窮/傾 kiung；勇/擁 yung |
+| `u` | u | u（零聲母 wu） | 古 gu、扶 fu、無 vu、土 tu、路 lu；烏 wu |
+| `ui`／`uei`／`oei` | uj~wəj | ui／uei（零聲母 wei） | 水 shui、眉 mui；歸 guei、回 huei、危 nguei、悲 buei；為 wei |
+| `un`／`uen`／`en`／`oen` | un~wən | un／uen（零聲母 wen） | 存 cun、敦 dun；奔 buen、文/問 vuen、昆/困 kuen、分 fuen、門 muen；溫 wen |
+| `um` | uŋ | ung | 東 dung、通 tung、中 zhung、風 fung、夢 mung、龍/隴 lung |
+| `uai`／`oai` | waj | uai（零聲母 wai） | 懷 huai；乖 guai、快 kuai、外 wai |
+| `uam`／`oam` | waŋ | uang（零聲母 wang） | 光 guang；汪/王 wang |
+| `ua`／`oa` | wa | ua（零聲母 wa） | 花/華/化 hua、耍 shua、蛙 wa、瓜 gua、誇 kua、瓦 wa、寡 gua、卦/掛 gua、髽/撾 zhua |
+| `uan`／`oan` | wan | uan（零聲母 wan） | 還/環/緩/患 huan、關/慣 guan、頑/彎/灣/碗/腕 wan |
+| `uem` | wəŋ | ueng（零聲母 weng） | 肱 gueng、鞃 kueng、礦 gueng |
+| `uo` | wɔ | uo（零聲母 wo） | 火 huo、過 guo；渦 wo |
+| `uon` | wɔn | uon（零聲母 won） | 官/觀 guon、亂 luon、湍 tuon；剜 won |
+| `uen`／`oan` | wɛn | uén（零聲母 wén） | 川 chuén、磚/轉 zhuén；栓 shuén |
+| `iụ` | y | yu | 懼 gyu、去 kyu、漁/與/譽/雨 yu |
+| `iun` | yn | yun（gyun／kyun／yun） | 君 gyun、群 kyun、雲/運 yun |
+| `o` | ɔ | o | 多 do、破 po、坐 zo |
+| `en` | ən | en | 恩 ngen、根 gen、森 sen |
+| `eu` | əw | eu | 喉/後 heu、浮 feu、州 zheu、走/奏 zeu、愁 ceu、口 keu、樓 leu、謀/戊/眸/畝 meu、壽/守/收/首 sheu、甌 ngeu |
+| `em` | əŋ | eng | 更 geng、爭 zheng、行 heng |
+| `e` | ɛ | é | 者 zhé；遮/車/奢 zhé/ché/shé |
+| `en`／`ien` | ɛn | én | 纏 chén、然 rén |
+| `iue` | ɥɛ | yué | 靴 hyué、瘸 kyué |
+| `iuen` | ɥɛn | yuén | 懸 hyuén、眷 gyuén、戀 lyuén、旋 syuén、圓/願 yuén |
+| `i` | ɨ | î | 智/芝 zhî、齒 chî、時/詩 shî |
+| `in` | ɪn | în | 陳 chîn、振 zhîn、身/神/森 shîn、人 rîn |
+| `im` | ɪŋ | îng | 正 zhîng、成/盛 chîng、盛 shîng |
+| `u̇` | ɯ | y | 自/紫 zy、次 cy、事 sy |
+| `ul` | ɯ˞ | yl | 二 yl |
+| `ụ` | ʉ | û | 主/燭 zhû、書 shû、如 rû |
+| `un` | ʊn | ûn | 唇 chûn |
+
+**Entering-tone finals (17)**
+
+| Source spelling (tone mark omitted) | Unt transcription (IPA) | Pinyin | Examples |
+|---|---|---|---|
+| `a` | aʔ | aq | 八 baq、伐 faq、鍤 chaq |
+| `e` | ɛʔ | éq | 白/百 béq、客 kéq、熱 réq、涉 shéq |
+| `ia` | jaʔ | iaq（零聲母 yaq） | 軋 yaq；甲 giaq |
+| `ie` | jɛʔ | iéq（零聲母 yéq） | 節/接 ziéq、切 ciéq、別 biéq、鐵 tiéq、列 liéq、滅 miéq；葉/咽/噎 yéq |
+| `io` | jɔʔ | ioq（零聲母 yoq） | 嶽 yoq；虐 nioq、削 sioq |
+| `iȯ` | jʊʔ | iuq（零聲母 yiuq，唯一例外） | 欲/玉 yiuq；曲 kiuq |
+| `ue`／`uȯ`／`oe` | wɛʔ | uéq（零聲母 wéq） | 國 guéq；說/拙 shuéq；惑/獲 huéq |
+| `uo` | wɔʔ | uoq（零聲母 woq） | 斡 woq；活 huoq、郭 guoq |
+| `o` | ɔʔ | oq | 作 zoq、落 loq、索 soq、鶴/闔 hoq、濯 zhoq |
+| `ė` | əʔ | eq | 日/入 req、十 sheq |
+| `iue` | ɥɛʔ | yuéq | 月 yuéq、決 gyuéq、血 hyuéq |
+| `iė` | ɪʔ | iq（零聲母 yiq） | 急 giq、立 liq、跡 ziq；一 yiq；「的」本音 diq |
+| `iụ` | ʏʔ | yuq | 恤 syuq |
+| `ụ` | ɵʔ | ûq | 出 chûq；「入」又音 rûq |
+| `ȯ`／`uȯ`／`u` | ʊʔ | uq（零聲母 wuq） | 不 fuq、肅 suq、六 luq、木/穆 muq、竹/築 zhuq、骨 guq、肉 ruq、矗 chuq；屋/沃 wuq |
+| `oe`／`u̇`／`u` | ʊʔ~wəʔ | uq／ueq | 卒 zuq、促 cuq；佛 fueq、物 vueq；率/帥/蟀 sueq |
+| `ua`／`oa` | waʔ | uaq（零聲母 waq） | 刷 shuaq、滑 huaq、刮 guaq |
+
+### 2.3 Tones
+
+| Tone | Source mark | Value | Number | Example |
+|---|---|---|---|---|
+| Yin-ping (clear level) | ¯（ā） | 44 | 1 | 西 si1 |
+| Yang-ping (muddy level) | ˆ（â） | 21 | 2 | 秦 cin2 |
+| Shang (rising) | ˋ（à） | 53 | 3 | 古 gu3 |
+| Qu (departing) | ´（á） | 35 | 4 | 大 da4 |
+| Ru (entering) | ˘（ă） | 23 | 5 | 八 baq5 |
+
+Tone digits follow the syllable; entering-tone syllables also take `q`: 八 `baq5`, 國 `guéq5`, 月 `yuéq5`, 出 `chûq5`.
+
+### 2.4 Spelling notes
+
+- Apical vowels: `î` [ɨ] (i after retroflex: 知 `zhî`, 時 `shî`), `în` [ɪn] (人 `rîn`), `îng` [ɪŋ] (成 `chîng`); `y` [ɯ] (after dental initials: 自 `zy`, 次 `cy`, 事 `sy`); `û` [ʉ] (after retroflex: 書 `shû`, 主 `zhû`, 如 `rû`), `ûn` [ʊn] (唇 `chûn`), `ûq` [ɵʔ] (出 `chûq`).
+- `é` [ɛ] and `e` [ə] are distinct: 者 `zhé`, 白 `béq`, 川 `chuén` use `é`; 恩 `ngen`, 更 `geng`, 喉 `heu` use `e`.
+- Final `ao` is written `au`, `iao` as `iau`, `yao` as `yau`: 刀 `dau`, 蕭 `siau`, 腰 `yau`.
+- Closed finals follow actual sound: `ui` [uj] (水 `shui`, 眉 `mui`), `uei` [uei]–[wəj] (歸 `guei`, 回 `huei`, 危 `nguei`, 悲 `buei`); `un` [un] (存 `cun`), `uen` [uən]–[wən] (奔 `buen`, 文 `vuen`, 昆 `kuen`). Source `oei` (Portuguese-influenced) is written `uei`.
+- Zero-initial i-medial finals start with `y`, u-medial finals with `w` (ie→yé, ien→yén, uan→wan, uo→wo); `yi` and `wu` are kept; the only exception is `yiuq` (玉, 欲), contrasting with `yuq`; `yun`, `yué` etc. are never written `iun`, `iué`.
+
+---
+
+<a id="s3"></a>
+
+## 3. Installation and activation
+
+This is a Rime input method schema for Weasel, Squirrel, Trime, fcitx-rime and other Rime frontends.
+
+1. Copy the following files into your Rime user directory (e.g. `%APPDATA%\Rime` on Windows, `~/Library/Rime` on macOS):
+   - `xiruermuzi.schema.yaml`
+   - `xiruermuzi.dict.yaml`
+   - `xiruermuzi.word.dict.yaml`
+   - `lua/xiru.lua` (keep the `lua` subdirectory)
+2. Make sure the built-in `luna_pinyin` dictionary is available (it is needed for Mandarin reverse lookup).
+3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”).
+4. Switch schema with `F4` or choose **明末汉语・西儒耳目资** in the schema menu.
+
+> The schema requires librime-lua support (included in mainstream Rime frontends).
+
+---
+
+<a id="s4"></a>
+
+## 4. How to type with this input method
+
+### 4.1 Input rules
+
+- **Type letters only; do not type tone digits.** Tone numbers 1–5 are used for annotation and as selection keys; characters with the same syllable but different tones are listed together.
+- **Type in this scheme's spelling**: 西 `si`, 秦 `cin`, 古 `gu`, 江 `giang`, 君 `gyun`, 群 `kyun`, 書 `shu`, 人 `rin`, 自 `zy`.
+- **Type variant letters as their base letters** — û→u, î→i, é→e:
+  - 唇, 春, 純 → `chun`, `shun`
+  - 磚, 轉 → `zhuen` (zhuén)
+  - 群 → `kyun`; 君 → `gyun`
+  - 知, 時, 日 → `zhi`, `shi`, `ri` (zhî, shî, rîn)
+  - 書, 主, 如 → `shu`, `zhu`, `ru` (shû, zhû, rû)
+  - 出 → `chuq` (chûq)
+  - 月 → `yueq`; 國 → `gueq`; 血 → `hyueq`
+  - 白, 百 → `beq`; 客 → `keq`; 熱 → `req`
+- **The entering-tone coda `q` is typed**: 八 `baq`, 國 `gueq`, 月 `yueq`, 出 `chuq`, 玉 `yiuq`.
+- **Some different spellings share a code**: e.g. `chu` matches 除 (`chû`) and 鋤 (`chu`) as well; candidates are listed together and the preedit shows the proper spelling of the highlighted candidate.
+
+### 4.2 Examples
+
+| To type | Keys | Note (preedit example) |
+|---|---|---|
+| 西 | `si` | si (西) |
+| 秦 | `cin` | cin (秦) |
+| 江 | `giang` | giang (江) |
+| 國 | `gueq` | guéq (國) |
+| 月 | `yueq` | yuéq (月) |
+| 唇 | `chun` | chûn (唇) |
+| 磚 | `zhuen` | zhuén (磚) |
+| 群 | `kyun` | kyun (群) |
+| 書 | `shu` | shû (書) |
+| 人 | `rin` | rîn (人) |
+| 恤 | `syuq` | syuq (恤) |
+| 玉 | `yiuq` | yiuq (玉) |
+
+---
+
+<a id="s5"></a>
+
+## 5. Preedit
+
+When you type a string, the preedit is not a raw echo of the keys: it shows **the correct Xiru Ermuzi spelling of the default candidate**, keeping û, î, é and omitting tone digits.
+
+- Type `chun`; if the default candidate is 唇 (`chûn2`), the preedit shows **`chûn`**.
+- Type `chu`; if the default candidate is 除 (`chû2`), it shows **`chû`**; if it is 鋤 (`chu2`), it shows **`chu`**.
+- Type `zhuen`; if the default candidate is 磚 (`zhuén1`), it shows **`zhuén`**.
+
+This is implemented in `lua/xiru.lua` (`lua_filter@*xiru*preedit_filter`): a map from “character + letter code” to the proper spelling rewrites the candidate's preedit and comment without changing ranking or reverse lookup.
+
+---
+
+<a id="s6"></a>
+
+## 6. Simplified and traditional output
+
+Dictionary head characters are standardised traditional forms. By default Rime's simplifier converts them to simplified characters; switch the schema option to 繁體 to output traditional characters. Variant glyphs in the source (羣, 畱, 甎, 脣, 䘏, 賉, 擡, etc.) have been normalised to modern standard characters (群, 留, 磚, 唇, 恤, 抬) for everyday use. The original variants and all readings can be looked up on the [character lookup site](https://github.com/SiqYin/xiruermuzi-ziyin).
+
+---
+
+<a id="s7"></a>
+
+## 7. Mandarin pinyin reverse lookup
+
+The scheme has no initial `x`, so the `x` key is free and serves as the prefix for Mandarin pinyin reverse lookup:
+
+- Type `x` followed by Hanyu Pinyin, e.g. `xguo`, `xchun`, `xjiang`; candidates come from the Mandarin dictionary and their comments show the corresponding Xiru Ermuzi reading (國 → `guéq`, 唇 → `chûn`).
+- Reverse lookup relies on Rime's built-in `luna_pinyin` dictionary; selection and output work as usual.
+- Examples: `xguo` → 國 (comment guéq), 過 (guo), 郭 (guoq), etc.; `xchun` → 春, 唇, 純 (comment chûn), etc.
+
+> In Mandarin pinyin, `v` may still be used for ü (e.g. `xv`), as usual in Rime.
+
+---
+
+<a id="s8"></a>
+
+## 8. Files
+
+```text
+mingmohanyu-shurufa/
+├── xiruermuzi.schema.yaml        Rime schema (x-prefix Mandarin lookup, simplified/traditional, lua preedit)
+├── xiruermuzi.dict.yaml          main dictionary (imports the reading table)
+├── xiruermuzi.word.dict.yaml     character readings (14,468 entries; code = folded pinyin + tone digit)
+├── lua/
+│   └── xiru.lua                  preedit and comment rewriting (with spelling map)
+├── tools/
+│   ├── source.tsv                source table + Unt transcription (1,522 rows)
+│   ├── build_dict.py             builds dictionaries and lua/xiru.lua
+│   └── xiru_filter_template.lua  Lua filter template
+├── README.md                     Simplified Chinese (default)
+├── README.zh-Hant.md             Traditional Chinese
+├── README.en.md                  English
+└── README.ja.md                  Japanese
+```
+
+---
+
+<a id="s9"></a>
+
+## 9. Data sources and regeneration
+
+- Readings come from the *Xiru Ermuzi · Lieyin Yunpu* in osfans/MCPDict; IPA follows UntPhesoca (phesoca), “AWs-343 *Xiru Ermuzi* phonology”; pinyin follows this series' Xiru Ermuzi Pinyin Scheme.
+- Head characters are normalised to standard traditional forms using OpenCC (simplified/traditional, Hong Kong/Taiwan forms) plus manual links; weights are based on GB2312 commonness of the simplified form.
+- Regenerate with:
+
+```bash
+python tools/build_dict.py
+```
+
+On first run it downloads OpenCC `TSCharacters.txt`, `TWVariants.txt`, etc. into `tools/.cache/` (network required).
+
+---
+
+<a id="s10"></a>
+
+## 10. Acknowledgements
+
+- Reading data: *Xiru Ermuzi · Lieyin Yunpu* in osfans/MCPDict (<https://github.com/osfans/MCPDict>).
+- IPA transcription: UntPhesoca (phesoca), “AWs-343 *Xiru Ermuzi* phonology” (<https://phesoca.com/aws/343/>).
+- Related projects: this series' [siqyin-pinyin-xiruermuzi](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi) and [xiruermuzi-ziyin](https://github.com/SiqYin/xiruermuzi-ziyin); Rime schema structure and reverse lookup inspired by [xinganhua-fuvufa](https://github.com/SiqYin/xinganhua-fuvufa) and [wugniu_suwu](https://github.com/SiqYin/wugniu_suwu). Thanks to the Rime input method platform.

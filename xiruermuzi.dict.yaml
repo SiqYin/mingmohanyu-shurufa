@@ -1,0 +1,16 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 明末漢語拼音輸入法（西儒耳目資音系）主詞典
+#
+---
+name: xiruermuzi
+version: "0.1.0"
+sort: by_weight
+use_preset_vocabulary: true
+import_tables:
+  - xiruermuzi.word
+
+...
+
+# 字音表見 xiruermuzi.word.dict.yaml（由 tools/build_dict.py 生成）。

@@ -1,0 +1,313 @@
+[简体中文](README.md) ｜ [繁體中文](README.zh-Hant.md) ｜ [English](README.en.md) ｜ **日本語**
+
+> **西儒耳目資シリーズ**：[拼音方案 siqyin-pinyin-xiruermuzi](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi) ｜ [字音検索 xiruermuzi-ziyin](https://github.com/SiqYin/xiruermuzi-ziyin) ｜ **明末漢語拼音入力方式 mingmohanyu-shurufa**
+
+# 明末漢語拼音入力方式 · mingmohanyu-shurufa
+
+> **西儒耳目資音系拼音入力方式**。Rime 入力方式プラットフォーム向けに整理した方案で、明末の金尼閣『西儒耳目資』に記された官話音系に基づきます。変体字母は本体字母で入力でき（û→u、î→i、é→e）、普通話拼音の逆引きを内蔵し（x で始める）、未確定文字列（preedit）には既定候補の正しい拼音表記を表示します（例：`chun` と入力し既定候補が「唇」なら preedit は `chûn`）。
+
+---
+
+## 目次
+
+1. [「西儒耳目資音系」とは](#s1)
+2. [拼音方案の概要](#s2)
+3. [インストールと有効化](#s3)
+4. [入力方法](#s4)
+5. [未確定文字列（preedit）](#s5)
+6. [簡体字・繁体字の出力](#s6)
+7. [普通話拼音の逆引き](#s7)
+8. [ファイル一覧](#s8)
+9. [字音データと再生成](#s9)
+10. [謝辞](#s10)
+
+---
+
+<a id="s1"></a>
+
+## 1. 「西儒耳目資音系」とは
+
+『西儒耳目資』は、明末に来華したイエズス会宣教師ニコラ・トリゴー（Nicolas Trigault、金尼閣）が編纂し、天啓六年（1626）に杭州で刊行された、漢字音をローマ字で表記する音韻資料です。当時の官話の声母・韻母・声調をローマ字で記し、反切・小韻・用字を併記しています。明代官話・近代漢語音韻研究の重要な文献です。ここでいう「西儒耳目資音系」とは、この書に記録された明末官話の音系を指します。
+
+現代の普通話拼音と比べると、次のような特徴があります。
+
+- **入声を保存**：入声字（八・國・月・出・玉 など）は声門閉鎖音 [ʔ] の韻尾をもち、本方案では `-q` と書きます。
+- **声母が口蓋化しない**：見組の `g k h` は細音でも [k kʰ x] と読み、`gi ki hi` と書きます（江 `giang`・去 `kyu`・賢 `hién`）。精組 `z c s` と知章組 `zh ch sh` は区別されます。
+- **`v`・`ng` 声母がある**：`v` [ʋ]（微 `vi`・無 `vu`・文 `vuen`）、`ng` [ŋ]（恩 `ngen`・危 `nguei`）。
+- **韻母体系が異なる**：原表記の `-m` は [ŋ] を表します（東 `dung`・江 `giang`・光 `guang`）。`eu` [əw]・`ieu` [jəw]・`uon` [wɔn]・`yuen` [ɥɛn] などの韻があり、`ui/uei`・`un/uen` は実際の音価に従います。
+- **五声調**：陰平 44・陽平 21・上声 53・去声 35・入声 23。
+
+字音は『西儒耳目資·列音韻譜』によります：10,453 字、14,480 条（多音字 2,983 字）。
+
+---
+
+<a id="s2"></a>
+
+## 2. 拼音方案の概要
+
+本系列の「西儒耳目資拼音方案」に従います。声母 21（ゼロ声母を含む）、韻母 62（舒声 45・入声 17）、声調は音節末の数字 1–5 で表します。詳細は[拼音方案リポジトリ](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi)を参照してください。
+
+### 2.1 声母（21）
+
+| 西儒原表記 | Unt 転写（IPA） | 拼音 | 例 |
+|---|---|---|---|
+| `p` | p | b | 八 baq、白 béq、報 bau、奔 buen |
+| `p͑` | pʰ | p | 破 po、漂 piau、平 ping |
+| `t` | t | d | 東 dung、大 da、多 do、當 dang、刀 dau |
+| `t͑` | tʰ | t | 通 tung、天 tién、土 tu、抬 tai、堂 tang、湍 tuon |
+| `k` | k | g | 古 gu、襟 gin、更 geng、國 guéq、江 giang、光 guang |
+| `k͑` | kʰ | k | 空 kung、開 kai、客 kéq、去 kyu、群 kyun、口 keu |
+| `m` | m | m | 謀 meu、名 ming、廟 miau、夢 mung、木 muq |
+| `n` | n | n | 難 nan、年 nién、念 nién |
+| `g` | ŋ | ng | 甌 ngeu、恩 ngen、危 nguei |
+| `c̹` | ts | z | 自/紫 zy、在 zai、走 zeu、坐 zo、作 zoq、盡 zin |
+| `c̹͑` | tsʰ | c | 秦 cin、千 cién、清 cing、次 cy、存 cun、愁 ceu |
+| `ch` | tʂ | zh | 中 zhung、州 zheu、主 zhû、竹 zhuq、正 zhîng、磚 zhuén |
+| `c͑h` | tʂʰ | ch | 長 chang、川 chuén、齒 chî、出 chûq、陳 chîn、成 chîng、唇 chûn |
+| `f` | f | f | 方 fang、浮 feu、扶 fu、風 fung、非 fi、肥 fi、費 fi |
+| `s` | s | s | 西 si、三 san、掃 sau、索 soq、心 sin、肅 suq |
+| `x` | ʂ | sh | 書 shû、誰 shui、少 shau、山 shan、身 shîn、十 sheq |
+| `h` | x | h | 喉 heu、下 hia、賢 hién、休 hieu、回 huei、懷 huai、火 huo、懸 hyuén |
+| `l` | l | l | 流 lieu、龍 lung、蘭 lan、落 loq、立 liq、連 lién |
+| `v` | ʋ | v | 微 vi、無 vu、文/問 vuen、望 vang |
+| `j` | ɻ | r | 人 rîn、如 rû、入/日 req、熱 réq、然 rén、肉 ruq |
+| `Ø` | ∅ | 零聲母 y-/w-/∅ | 依 yi、延 yén、欲/玉 yiuq、月 yuéq、圓 yuén、雲 yun、二 yl、為 wei、斡 woq、勇 yung |
+
+注：`c̹`・`c̹͑` は歯音 [ts]・[tsʰ]、`ch`・`c͑h` はそり舌音 [tʂ]・[tʂʰ]、`g` [ŋ]、`v` [ʋ]、`x` [ʂ]、`h` [x]、`j` [ɻ]。
+
+### 2.2 韻母（62）
+
+**舒声（45）**
+
+| 原表記（声調記号を除く） | Unt 転写（IPA） | 拼音 | 例 |
+|---|---|---|---|
+| `a` | a | a | 大 da |
+| `ai` | aj | ai | 再 zai、開 kai、抬 tai |
+| `an` | an | an | 三 san、山 shan、蘭 lan、難 nan |
+| `ao` | aw | au | 報 bau、刀 dau、考 kau、掃 sau、少 shau |
+| `am` | aŋ | ang | 當 dang、常 chang、方 fang、望 vang、堂 tang |
+| `i` | i | i（零聲母 yi） | 西 si、幾 gi、旗 ki、微 vi；依 yi；非/肥/費 fi |
+| `in` | in | in（零聲母 yin） | 秦 cin、心 sin、今 gin、盡 zin、鱗 lin；吟 yin |
+| `im` | iŋ | ing（零聲母 ying） | 情 cing、清 cing、名/明 ming、平 ping、旌 zing；盈 ying |
+| `ia` | ja | ia（零聲母 ya） | 下 hia、架 gia |
+| `iai` | jaj | iai（零聲母 yai） | 皆 giai |
+| `iao` | jaw | iau（零聲母 yau） | 蕭 siau、漂 piau、孝 hiau、廟/渺 miau、眺 tiau；腰/遙 yau；聊 liau |
+| `iam` | jaŋ | iang（零聲母 yang） | 江 giang、相 siang；仰 yang；良 liang |
+| `ieu` | jəw | ieu（零聲母 yeu） | 流/留 lieu、求 kieu、救 gieu、休/朽 hieu、囚 cieu、岫 sieu；悠 yeu |
+| `ie` | jɛ | ié（零聲母 yé） | 夜 yé、野 yé；些 sié |
+| `ien` | jɛn | ién（零聲母 yén） | 堅/見 gién、天 tién、年 nién、千 cién、連 lién、面 mién、賢 hién；延/言/顏/眼 yén |
+| `ium` | juŋ | iung（零聲母 yung） | 窮/傾 kiung；勇/擁 yung |
+| `u` | u | u（零聲母 wu） | 古 gu、扶 fu、無 vu、土 tu、路 lu；烏 wu |
+| `ui`／`uei`／`oei` | uj~wəj | ui／uei（零聲母 wei） | 水 shui、眉 mui；歸 guei、回 huei、危 nguei、悲 buei；為 wei |
+| `un`／`uen`／`en`／`oen` | un~wən | un／uen（零聲母 wen） | 存 cun、敦 dun；奔 buen、文/問 vuen、昆/困 kuen、分 fuen、門 muen；溫 wen |
+| `um` | uŋ | ung | 東 dung、通 tung、中 zhung、風 fung、夢 mung、龍/隴 lung |
+| `uai`／`oai` | waj | uai（零聲母 wai） | 懷 huai；乖 guai、快 kuai、外 wai |
+| `uam`／`oam` | waŋ | uang（零聲母 wang） | 光 guang；汪/王 wang |
+| `ua`／`oa` | wa | ua（零聲母 wa） | 花/華/化 hua、耍 shua、蛙 wa、瓜 gua、誇 kua、瓦 wa、寡 gua、卦/掛 gua、髽/撾 zhua |
+| `uan`／`oan` | wan | uan（零聲母 wan） | 還/環/緩/患 huan、關/慣 guan、頑/彎/灣/碗/腕 wan |
+| `uem` | wəŋ | ueng（零聲母 weng） | 肱 gueng、鞃 kueng、礦 gueng |
+| `uo` | wɔ | uo（零聲母 wo） | 火 huo、過 guo；渦 wo |
+| `uon` | wɔn | uon（零聲母 won） | 官/觀 guon、亂 luon、湍 tuon；剜 won |
+| `uen`／`oan` | wɛn | uén（零聲母 wén） | 川 chuén、磚/轉 zhuén；栓 shuén |
+| `iụ` | y | yu | 懼 gyu、去 kyu、漁/與/譽/雨 yu |
+| `iun` | yn | yun（gyun／kyun／yun） | 君 gyun、群 kyun、雲/運 yun |
+| `o` | ɔ | o | 多 do、破 po、坐 zo |
+| `en` | ən | en | 恩 ngen、根 gen、森 sen |
+| `eu` | əw | eu | 喉/後 heu、浮 feu、州 zheu、走/奏 zeu、愁 ceu、口 keu、樓 leu、謀/戊/眸/畝 meu、壽/守/收/首 sheu、甌 ngeu |
+| `em` | əŋ | eng | 更 geng、爭 zheng、行 heng |
+| `e` | ɛ | é | 者 zhé；遮/車/奢 zhé/ché/shé |
+| `en`／`ien` | ɛn | én | 纏 chén、然 rén |
+| `iue` | ɥɛ | yué | 靴 hyué、瘸 kyué |
+| `iuen` | ɥɛn | yuén | 懸 hyuén、眷 gyuén、戀 lyuén、旋 syuén、圓/願 yuén |
+| `i` | ɨ | î | 智/芝 zhî、齒 chî、時/詩 shî |
+| `in` | ɪn | în | 陳 chîn、振 zhîn、身/神/森 shîn、人 rîn |
+| `im` | ɪŋ | îng | 正 zhîng、成/盛 chîng、盛 shîng |
+| `u̇` | ɯ | y | 自/紫 zy、次 cy、事 sy |
+| `ul` | ɯ˞ | yl | 二 yl |
+| `ụ` | ʉ | û | 主/燭 zhû、書 shû、如 rû |
+| `un` | ʊn | ûn | 唇 chûn |
+
+**入声（17）**
+
+| 原表記（声調記号を除く） | Unt 転写（IPA） | 拼音 | 例 |
+|---|---|---|---|
+| `a` | aʔ | aq | 八 baq、伐 faq、鍤 chaq |
+| `e` | ɛʔ | éq | 白/百 béq、客 kéq、熱 réq、涉 shéq |
+| `ia` | jaʔ | iaq（零聲母 yaq） | 軋 yaq；甲 giaq |
+| `ie` | jɛʔ | iéq（零聲母 yéq） | 節/接 ziéq、切 ciéq、別 biéq、鐵 tiéq、列 liéq、滅 miéq；葉/咽/噎 yéq |
+| `io` | jɔʔ | ioq（零聲母 yoq） | 嶽 yoq；虐 nioq、削 sioq |
+| `iȯ` | jʊʔ | iuq（零聲母 yiuq，唯一例外） | 欲/玉 yiuq；曲 kiuq |
+| `ue`／`uȯ`／`oe` | wɛʔ | uéq（零聲母 wéq） | 國 guéq；說/拙 shuéq；惑/獲 huéq |
+| `uo` | wɔʔ | uoq（零聲母 woq） | 斡 woq；活 huoq、郭 guoq |
+| `o` | ɔʔ | oq | 作 zoq、落 loq、索 soq、鶴/闔 hoq、濯 zhoq |
+| `ė` | əʔ | eq | 日/入 req、十 sheq |
+| `iue` | ɥɛʔ | yuéq | 月 yuéq、決 gyuéq、血 hyuéq |
+| `iė` | ɪʔ | iq（零聲母 yiq） | 急 giq、立 liq、跡 ziq；一 yiq；「的」本音 diq |
+| `iụ` | ʏʔ | yuq | 恤 syuq |
+| `ụ` | ɵʔ | ûq | 出 chûq；「入」又音 rûq |
+| `ȯ`／`uȯ`／`u` | ʊʔ | uq（零聲母 wuq） | 不 fuq、肅 suq、六 luq、木/穆 muq、竹/築 zhuq、骨 guq、肉 ruq、矗 chuq；屋/沃 wuq |
+| `oe`／`u̇`／`u` | ʊʔ~wəʔ | uq／ueq | 卒 zuq、促 cuq；佛 fueq、物 vueq；率/帥/蟀 sueq |
+| `ua`／`oa` | waʔ | uaq（零聲母 waq） | 刷 shuaq、滑 huaq、刮 guaq |
+
+### 2.3 声調
+
+| 声調 | 原書の調号 | 調値 | 声調番号 | 例 |
+|---|---|---|---|---|
+| 陰平（清平） | ¯（ā） | 44 | 1 | 西 si1 |
+| 陽平（濁平） | ˆ（â） | 21 | 2 | 秦 cin2 |
+| 上声 | ˋ（à） | 53 | 3 | 古 gu3 |
+| 去声 | ´（á） | 35 | 4 | 大 da4 |
+| 入声 | ˘（ă） | 23 | 5 | 八 baq5 |
+
+声調数字は音節末に付けます。入声はさらに韻尾 `q` を伴います（八 `baq5`・國 `guéq5`・月 `yuéq5`・出 `chûq5`）。
+
+### 2.4 表記の要点
+
+- 舌尖母音：`î` [ɨ]（そり舌の後の i：知 `zhî`・時 `shî`）、`în` [ɪn]（人 `rîn`）、`îng` [ɪŋ]（成 `chîng`）；`y` [ɯ]（精組：自 `zy`・次 `cy`・事 `sy`）；`û` [ʉ]（そり舌：書 `shû`・主 `zhû`・如 `rû`）、`ûn` [ʊn]（唇 `chûn`）、`ûq` [ɵʔ]（出 `chûq`）。
+- `é` [ɛ] と `e` [ə] を区別：者 `zhé`・白 `béq`・川 `chuén` は `é`、恩 `ngen`・更 `geng`・喉 `heu` は `e`。
+- 韻母 `ao` は `au`、`iao` は `iau`、`yao` は `yau`：刀 `dau`・蕭 `siau`・腰 `yau`。
+- 合口韻は実際の音価に従う：`ui` [uj]（水 `shui`・眉 `mui`）、`uei` [uei]～[wəj]（歸 `guei`・回 `huei`・危 `nguei`・悲 `buei`）；`un` [un]（存 `cun`）、`uen` [uən]～[wən]（奔 `buen`・文 `vuen`・昆 `kuen`）。原書の `oei`（ポルトガル語的正書法の影響）は実際の音価に従い `uei`。
+- ゼロ声母の斉歯韻は `y`、合口韻は `w` で始めます（ie→yé、ien→yén、uan→wan、uo→wo）。`yi`・`wu` は保持し、唯一の例外は `yiuq`（玉・欲、`yuq` と対立）。`yun`・`yué` などは `iun`・`iué` と書きません。
+
+---
+
+<a id="s3"></a>
+
+## 3. インストールと有効化
+
+小狼毫（Weasel）・鼠鬚管（Squirrel）・同文（Trime）・fcitx-rime などの Rime 系フロントエンドで使えます。
+
+1. 次のファイルを Rime ユーザーディレクトリ（Windows 小狼毫なら `%APPDATA%\Rime`、macOS 鼠鬚管なら `~/Library/Rime`）へコピーします：
+   - `xiruermuzi.schema.yaml`
+   - `xiruermuzi.dict.yaml`
+   - `xiruermuzi.word.dict.yaml`
+   - `lua/xiru.lua`（`lua` サブディレクトリごと）
+2. Rime 組み込みの `luna_pinyin`（朙月拼音）辞書があることを確認します（普通話逆引きに使用）。
+3. Rime を再配置します（小狼毫：トレイアイコン右クリック →「重新部署」）。
+4. `F4` または方案メニューから「**明末汉语・西儒耳目资**」を選びます。
+
+> librime-lua 対応が必要です（主要な Rime フロントエンドには組み込まれています）。
+
+---
+
+<a id="s4"></a>
+
+## 4. 入力方法
+
+### 4.1 入力規則
+
+- **アルファベットのみ入力し、声調数字は入力しない**：声調数字 1–5 は注音と選択キー用で、入力コードには含めません。同音同韻で声調違いの字はまとめて候補に出ます。
+- **本方案の表記で入力**：西 `si`・秦 `cin`・古 `gu`・江 `giang`・君 `gyun`・群 `kyun`・書 `shu`・人 `rin`・自 `zy`。
+- **変体字母は本体字母で入力**（û→u、î→i、é→e）：
+  - 唇・春・純 → `chun`・`shun`
+  - 磚・轉 → `zhuen`（zhuén）
+  - 群 → `kyun`、君 → `gyun`
+  - 知・時・日 → `zhi`・`shi`・`ri`（zhî・shî・rîn）
+  - 書・主・如 → `shu`・`zhu`・`ru`（shû・zhû・rû）
+  - 出 → `chuq`（chûq）
+  - 月 → `yueq`、國 → `gueq`、血 → `hyueq`
+  - 白・百 → `beq`、客 → `keq`、熱 → `req`
+- **入声韻尾 `q` は入力する**：八 `baq`・國 `gueq`・月 `yueq`・出 `chuq`・玉 `yiuq`。
+- **表記が異なっても同じコードになる場合がある**：`chu` は「除」(`chû`)・「鋤」(`chu`) などに対応し、候補に並びます。preedit は選択候補に応じて正しい表記を表示します。
+
+### 4.2 例
+
+| 入力したい字 | キー | 備考（preedit の例） |
+|---|---|---|
+| 西 | `si` | si（西） |
+| 秦 | `cin` | cin（秦） |
+| 江 | `giang` | giang（江） |
+| 國 | `gueq` | guéq（國） |
+| 月 | `yueq` | yuéq（月） |
+| 唇 | `chun` | chûn（唇） |
+| 磚 | `zhuen` | zhuén（磚） |
+| 群 | `kyun` | kyun（群） |
+| 書 | `shu` | shû（書） |
+| 人 | `rin` | rîn（人） |
+| 恤 | `syuq` | syuq（恤） |
+| 玉 | `yiuq` | yiuq（玉） |
+
+---
+
+<a id="s5"></a>
+
+## 5. 未確定文字列（preedit）
+
+文字列を入力している間、preedit はキーの生の表示ではなく、**既定候補の正しい西儒表記**を表示します。û・î・é などの変体字母は残し、声調数字は表示しません。
+
+- `chun` と入力し、既定候補が「唇」（`chûn2`）なら **`chûn`**。
+- `chu` と入力し、既定候補が「除」（`chû2`）なら **`chû`**、「鋤」（`chu2`）なら **`chu`**。
+- `zhuen` と入力し、既定候補が「磚」（`zhuén1`）なら **`zhuén`**。
+
+実装は `lua/xiru.lua`（`lua_filter@*xiru*preedit_filter`）にあります。「漢字＋字母コード → 正しい表記」の対応表で候補の preedit とコメントを書き換え、候補順や逆引きには影響しません。
+
+---
+
+<a id="s6"></a>
+
+## 6. 簡体字・繁体字の出力
+
+辞書の字頭は整理した規範的な伝統字形です。既定では Rime の simplifier により簡体字で出力し、方案の切替で「繁體」にすると伝統字形で出力します。原表の異体字（羣・畱・甎・脣・䘏・賉・擡 など）は日常利用のため現代の通行字形（群・留・磚・唇・恤・抬）に統一しました。原表の異体字形と全読音は[字音検索サイト](https://github.com/SiqYin/xiruermuzi-ziyin)で確認できます。
+
+---
+
+<a id="s7"></a>
+
+## 7. 普通話拼音の逆引き
+
+西儒拼音方案には `x` 声母がないため、`x` キーを普通話拼音の逆引き接頭辞に使います。
+
+- `x` の後に普通話拼音を入力（`xguo`・`xchun`・`xjiang` など）。候補のコメントに対応する西儒耳目資の読音が表示されます（國 → `guéq`、唇 → `chûn`）。
+- 逆引きは Rime 組み込みの `luna_pinyin` 辞書を使用します。選択と出力は通常どおりです。
+- 例：`xguo` → 國（コメント guéq）・過（guo）・郭（guoq）など、`xchun` → 春・唇・純（コメント chûn）など。
+
+> 普通話拼音では従来どおり `v` を ü の代わりに使えます（`xv` など）。
+
+---
+
+<a id="s8"></a>
+
+## 8. ファイル一覧
+
+```text
+mingmohanyu-shurufa/
+├── xiruermuzi.schema.yaml        Rime 方案（x 接頭辞の普通話逆引き・簡繁切替・lua preedit）
+├── xiruermuzi.dict.yaml          主辞書（字音表を読み込み）
+├── xiruermuzi.word.dict.yaml     単字字音表（14,468 条。コードは変体字母を折合した拼音＋声調数字）
+├── lua/
+│   └── xiru.lua                  preedit と候補コメントの書き換え（表記対応表つき）
+├── tools/
+│   ├── source.tsv                原表＋Unt 転写（1,522 行）
+│   ├── build_dict.py             辞書と lua/xiru.lua を生成
+│   └── xiru_filter_template.lua  Lua フィルタのテンプレート
+├── README.md                     简体中文（既定）
+├── README.zh-Hant.md             繁體中文
+├── README.en.md                  English
+└── README.ja.md                  日本語
+```
+
+---
+
+<a id="s9"></a>
+
+## 9. 字音データと再生成
+
+- 字音は osfans/MCPDict 所収の『西儒耳目資·列音韻譜』、音標は UntPhesoca（phesoca）「AWs-343『西儒耳目資』音系」、拼音は本系列の「西儒耳目資拼音方案」によります。
+- 字頭は OpenCC（簡繁・香港／台湾字形）と手動補完で規範的な伝統字形に統一し、候補の重みは簡体字の GB2312 常用度に基づいて並べています。
+- 再生成：
+
+```bash
+python tools/build_dict.py
+```
+
+初回実行時は OpenCC の `TSCharacters.txt`・`TWVariants.txt` などを `tools/.cache/` にダウンロードします（ネットワークが必要）。
+
+---
+
+<a id="s10"></a>
+
+## 10. 謝辞
+
+- 字音データ：osfans/MCPDict『西儒耳目資·列音韻譜』（<https://github.com/osfans/MCPDict>）。
+- 音標転写：UntPhesoca（phesoca）「AWs-343『西儒耳目資』音系」（<https://phesoca.com/aws/343/>）。
+- 関連プロジェクト：本系列の [siqyin-pinyin-xiruermuzi](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi)・[xiruermuzi-ziyin](https://github.com/SiqYin/xiruermuzi-ziyin)。Rime 方案の構成と逆引きの着想は [xinganhua-fuvufa](https://github.com/SiqYin/xinganhua-fuvufa)・[wugniu_suwu](https://github.com/SiqYin/wugniu_suwu) を参考にしました。Rime 入力方式プラットフォームに感謝します。

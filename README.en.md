@@ -181,6 +181,8 @@ This is a Rime input method schema for Weasel, Squirrel, Trime, fcitx-rime and o
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
+   - `sougouciku.dict.yaml` (extension dictionary, enabled by default)
+   - `luna_pinyin.sogou.dict.yaml` (large extension dictionary, disabled by default)
    - `lua/xiru.lua` (keep the `lua` subdirectory)
 2. Make sure the built-in `luna_pinyin` dictionary is available (it is needed for Mandarin reverse lookup).
 3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”).
@@ -247,7 +249,9 @@ This is implemented in `lua/xiru.lua` (`lua_filter@*xiru*preedit_filter`): a map
 
 ## 6. Simplified and traditional output
 
-Dictionary head characters are standardised traditional forms. By default Rime's simplifier converts them to simplified characters; switch the schema option to 繁體 to output traditional characters. Variant glyphs in the source (羣, 畱, 甎, 脣, 䘏, 賉, 擡, etc.) have been normalised to modern standard characters (群, 留, 磚, 唇, 恤, 抬) for everyday use. The original variants and all readings can be looked up on the [character lookup site](https://github.com/SiqYin/xiruermuzi-ziyin).
+Dictionary head characters are standardised traditional forms. **Traditional output is the default**; switch the schema option to 简体 to convert output to simplified characters with Rime's simplifier. Variant glyphs in the source (羣, 畱, 甎, 脣, 䘏, 賉, 擡, etc.) have been normalised to modern standard characters (群, 留, 磚, 唇, 恤, 抬) for everyday use. The original variants and all readings can be looked up on the [character lookup site](https://github.com/SiqYin/xiruermuzi-ziyin).
+
+**Extension dictionaries**: the main dictionary `xiruermuzi.dict.yaml` imports `sougouciku` by default. The large dictionary `luna_pinyin.sogou` (about 16 MB) is also listed in `import_tables`, but its line is commented out with `#`. To use it, delete the leading `#` from `# - luna_pinyin.sogou` in `xiruermuzi.dict.yaml` and redeploy; the first build and load take longer because of its size.
 
 ---
 
@@ -274,6 +278,8 @@ mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime schema (x-prefix Mandarin lookup, simplified/traditional, lua preedit)
 ├── xiruermuzi.dict.yaml          main dictionary (imports the reading table)
 ├── xiruermuzi.word.dict.yaml     character readings (14,468 entries; code = folded pinyin + tone digit)
+├── sougouciku.dict.yaml          extension dictionary (enabled by default)
+├── luna_pinyin.sogou.dict.yaml   large extension dictionary (~16 MB, commented out by default)
 ├── lua/
 │   └── xiru.lua                  preedit and comment rewriting (with spelling map)
 ├── tools/

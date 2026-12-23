@@ -36,10 +36,10 @@ switches:
     states: [半角, 全角]
   - name: ascii_punct
     states: [中文標點, 英文標點]
-  # 詞庫字頭存西表明清傳統字形，預設走 simplifier 輸出簡體；切「繁體」原樣輸出
+  # 詞庫字頭存西表明清傳統字形，預設輸出繁體；切「简体」時經 simplifier 輸出簡體
   - options: [noop, simplification]
     states: [繁體, 简体]
-    reset: 1
+    reset: 0
 
 engine:
   processors:

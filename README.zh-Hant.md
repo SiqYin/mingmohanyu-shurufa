@@ -181,6 +181,8 @@
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
+   - `sougouciku.dict.yaml`（預設啟用之擴展詞庫）
+   - `luna_pinyin.sogou.dict.yaml`（大型擴展詞庫，預設未啟用）
    - `lua/xiru.lua`（請保留 `lua` 子目錄）
 2. 確認已安裝 Rime 內建之 `luna_pinyin`（朙月拼音）詞典，供普通話反查使用。
 3. 重新部署（小狼毫：右鍵系統匣圖示 →「重新部署」）。
@@ -247,7 +249,9 @@
 
 ## 六、簡體與繁體輸出
 
-詞庫字頭為整理後之規範傳統字形，預設經 Rime 之 simplifier 輸出簡體；於方案選單切換為「繁體」時輸出傳統字形。異體字（如 羣、畱、甎、脣、䘏、賉、擡）已歸一為現代通行字形（群、留、磚、唇、恤、抬），以利日常使用；原始異體字形與全部讀音可於[字音查詢站](https://github.com/SiqYin/xiruermuzi-ziyin)查閱。
+詞庫字頭為整理後之規範傳統字形，**預設輸出繁體**；於方案選單切換為「简体」時經 Rime 之 simplifier 輸出簡體字形。異體字（如 羣、畱、甎、脣、䘏、賉、擡）已歸一為現代通行字形（群、留、磚、唇、恤、抬），以利日常使用；原始異體字形與全部讀音可於[字音查詢站](https://github.com/SiqYin/xiruermuzi-ziyin)查閱。
+
+**擴展詞庫**：主詞典 `xiruermuzi.dict.yaml` 已預設引入 `sougouciku` 詞庫；大型詞庫 `luna_pinyin.sogou`（約 16 MB）亦列於 `import_tables`，但該行預設以 `#` 註解。如需使用，請刪除 `xiruermuzi.dict.yaml` 中 `# - luna_pinyin.sogou` 行首的 `#` 後重新部署；該詞庫較大，首次載入與部署耗時較長。
 
 ---
 
@@ -274,6 +278,8 @@ mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 前綴普通話反查、簡繁切換、lua 預編輯）
 ├── xiruermuzi.dict.yaml          主詞典（引入字音表）
 ├── xiruermuzi.word.dict.yaml     單字字音表（14,468 條，碼為折合變體字母之拼音＋調號數字）
+├── sougouciku.dict.yaml          擴展詞庫（預設啟用）
+├── luna_pinyin.sogou.dict.yaml   大型擴展詞庫（約 16 MB，預設以 # 註解）
 ├── lua/
 │   └── xiru.lua                  預編輯與候選註釋改寫（含字音寫法對照）
 ├── tools/

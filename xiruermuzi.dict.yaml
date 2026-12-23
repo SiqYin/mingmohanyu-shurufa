@@ -10,7 +10,11 @@ sort: by_weight
 use_preset_vocabulary: true
 import_tables:
   - xiruermuzi.word
+  - sougouciku
+  # 大型詞庫（約 16 MB），載入較慢；如需使用，刪除下一行行首的 # 號後重新部署。
+  # - luna_pinyin.sogou
 
 ...
 
 # 字音表見 xiruermuzi.word.dict.yaml（由 tools/build_dict.py 生成）。
+# 擴展詞庫來源：https://github.com/SiqYin/wugniu_suwu

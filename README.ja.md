@@ -181,6 +181,8 @@
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
+   - `sougouciku.dict.yaml`（既定で有効になる拡張辞書）
+   - `luna_pinyin.sogou.dict.yaml`（大型拡張辞書。既定では無効）
    - `lua/xiru.lua`（`lua` サブディレクトリごと）
 2. Rime 組み込みの `luna_pinyin`（朙月拼音）辞書があることを確認します（普通話逆引きに使用）。
 3. Rime を再配置します（小狼毫：トレイアイコン右クリック →「重新部署」）。
@@ -247,7 +249,9 @@
 
 ## 6. 簡体字・繁体字の出力
 
-辞書の字頭は整理した規範的な伝統字形です。既定では Rime の simplifier により簡体字で出力し、方案の切替で「繁體」にすると伝統字形で出力します。原表の異体字（羣・畱・甎・脣・䘏・賉・擡 など）は日常利用のため現代の通行字形（群・留・磚・唇・恤・抬）に統一しました。原表の異体字形と全読音は[字音検索サイト](https://github.com/SiqYin/xiruermuzi-ziyin)で確認できます。
+辞書の字頭は整理した規範的な伝統字形です。**既定では繁体字で出力**し、方案の切替で「简体」にすると Rime の simplifier により簡体字で出力します。原表の異体字（羣・畱・甎・脣・䘏・賉・擡 など）は日常利用のため現代の通行字形（群・留・磚・唇・恤・抬）に統一しました。原表の異体字形と全読音は[字音検索サイト](https://github.com/SiqYin/xiruermuzi-ziyin)で確認できます。
+
+**拡張辞書**：主辞書 `xiruermuzi.dict.yaml` は `sougouciku` を既定で読み込みます。大型辞書 `luna_pinyin.sogou`（約 16 MB）も `import_tables` に記載していますが、その行は既定で `#` によりコメントアウトされています。使用する場合は `xiruermuzi.dict.yaml` の `# - luna_pinyin.sogou` 行頭の `#` を削除して再配置してください。辞書が大きいため、初回のビルドと読み込みには時間がかかります。
 
 ---
 
@@ -274,6 +278,8 @@ mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 接頭辞の普通話逆引き・簡繁切替・lua preedit）
 ├── xiruermuzi.dict.yaml          主辞書（字音表を読み込み）
 ├── xiruermuzi.word.dict.yaml     単字字音表（14,468 条。コードは変体字母を折合した拼音＋声調数字）
+├── sougouciku.dict.yaml          拡張辞書（既定で有効）
+├── luna_pinyin.sogou.dict.yaml   大型拡張辞書（約 16 MB、既定では # でコメントアウト）
 ├── lua/
 │   └── xiru.lua                  preedit と候補コメントの書き換え（表記対応表つき）
 ├── tools/

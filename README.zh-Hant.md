@@ -31,7 +31,7 @@
 
 本方案列 21 個聲母（含零聲母）、62 個韻母（舒聲 45、入聲 17）與五類聲調。原書注音由聲母字母與小韻（帶調號）組成；IPA 依 UntPhesoca〈AWs-343《西儒耳目資》音系〉轉寫；拼音在音節末尾以數字 1–5 標調，入聲另帶韻尾 q。例：西 sī [si⁴⁴] si1；江 kiām [kjaŋ⁴⁴] giang1；國 kuĕ [kwɛʔ²³] guéq5；八 pă [paʔ²³] baq5。
 
-原始字音表取自《西儒耳目資·列音韻譜》，共 10,453 個單字、14,480 條讀音。產生輸入法詞庫時，按 Rime 八股文（essay.txt）的字集歸一並轉換為規範繁體字：詞庫收錄 8,388 字、12,113 條讀音；其餘 1,999 個不合標準的異體字與生僻字不收入詞庫，原字與規範字的對應見 tools/char_normalization.tsv。
+原始字音表取自《西儒耳目資·列音韻譜》，共 10,453 個單字、14,480 條讀音。產生輸入法詞庫時，按 Rime 八股文（essay.txt）的字集歸一並盡量轉換為規範繁體字：原表 10,453 字全部收錄，不作剔除；其中 486 字轉換為對應的規範繁體字，9,967 個無標準字對應的異體字或生僻字按原字收入。最終詞庫共 10,173 字、14,290 條讀音（轉換後同字同碼合併），原字與規範字的對應見 tools/char_normalization.tsv。
 ---
 
 <a id="s2"></a>
@@ -274,7 +274,7 @@
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 前綴普通話反查、簡繁切換、lua 預編輯）
 ├── xiruermuzi.dict.yaml          主詞典（引入字音表）
-├── xiruermuzi.word.dict.yaml     單字字音表（12,113 條，碼為折合變體字母之拼音＋調號數字）
+├── xiruermuzi.word.dict.yaml     單字字音表（10,173 字、14,290 條；碼為折合變體字母之拼音＋調號數字）
 ├── sougouciku.dict.yaml          擴展詞庫（預設啟用）
 ├── luna_pinyin.sogou.dict.yaml   大型擴展詞庫（約 16 MB，預設以 # 註解）
 ├── images/                       四語例圖（總覽、拼寫規則）
@@ -283,7 +283,7 @@ mingmohanyu-shurufa/
 ├── tools/
 │   ├── source.tsv                《西儒耳目資·列音韻譜》＋Unt 轉寫（1,522 行）
 │   ├── build_dict.py             產生詞庫與 lua/xiru.lua（按 Rime 八股文標準繁體歸一）
-│   ├── char_normalization.tsv    西表原字 → 規範繁體字（保留／轉換／剔除）
+│   ├── char_normalization.tsv    西表原字 → 規範繁體字（保留／轉換）
 │   └── xiru_filter_template.lua  lua 過濾器模板
 ├── README.md                     简体中文（預設）
 ├── README.zh-Hant.md             繁體中文
@@ -298,7 +298,7 @@ mingmohanyu-shurufa/
 ## 九、字音來源與重新產生
 
 - 字音來自 osfans/MCPDict 所收《西儒耳目資·列音韻譜》，音標依 UntPhesoca（phesoca）〈AWs-343《西儒耳目資》音系〉轉寫；拼音依據本系列「西儒耳目資拼音方案」。
-- 詞庫字頭以 Rime 八股文（`essay.txt`）的字集為標準，經 OpenCC、Unihan 異體資料與人工補充歸一為規範繁體字；不合標準的異體字與生僻字不收入詞庫，對照見 `tools/char_normalization.tsv`。候選權重依簡體字在 GB2312 中之常用層級排序，常用字優先。
+- 詞庫字頭以 Rime 八股文（`essay.txt`）的字集為標準，經 OpenCC、Unihan 異體資料與人工補充盡量歸一為規範繁體字；無標準字對應者保留原字，不剔除任何字，對照見 `tools/char_normalization.tsv`。候選權重依簡體字在 GB2312 中之常用層級排序，常用字優先。
 - 重新產生：
 
 ```bash

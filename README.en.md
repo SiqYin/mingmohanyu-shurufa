@@ -31,7 +31,7 @@ The *Xiru Ermuzi* (西儒耳目資) is a late-Ming phonological work compiled by
 
 The scheme lists 21 initials (including the zero initial), 62 finals (45 open-syllable, 17 entering-tone) and five tones. Source readings consist of an initial letter plus a final (with tone mark); IPA follows UntPhesoca, “AWs-343 Xiru Ermuzi phonology”; pinyin marks the tone with digits 1–5 at the end of the syllable, and entering-tone syllables also take the coda q. Examples: 西 sī [si⁴⁴] si1; 江 kiām [kjaŋ⁴⁴] giang1; 國 kuĕ [kwɛʔ²³] guéq5; 八 pă [paʔ²³] baq5.
 
-The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,480 readings. When building the input dictionary, characters are normalised to the standard traditional set of Rime's essay.txt (八股文): the dictionary contains 8,388 characters and 12,113 readings; the other 1,999 non-standard variant and rare characters are omitted. The mapping from source characters to standard characters is in tools/char_normalization.tsv.
+The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,480 readings. When building the input dictionary, characters are normalised to the standard traditional set of Rime's essay.txt (八股文) where possible: all 10,453 source characters are retained and none are omitted; 486 are converted to their standard traditional counterparts, while 9,967 variant or rare characters without a standard counterpart are kept as-is. The final dictionary contains 10,173 characters and 14,290 readings (identical character-code pairs are merged after conversion); the mapping is in tools/char_normalization.tsv.
 ---
 
 <a id="s2"></a>
@@ -274,7 +274,7 @@ The scheme has no initial `x`, so the `x` key is free and serves as the prefix f
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime schema (x-prefix Mandarin lookup, simplified/traditional, lua preedit)
 ├── xiruermuzi.dict.yaml          main dictionary (imports the reading table)
-├── xiruermuzi.word.dict.yaml     character readings (12,113 entries; code = folded pinyin + tone digit)
+├── xiruermuzi.word.dict.yaml     character readings (10,173 characters, 14,290 entries; code = folded pinyin + tone digit)
 ├── sougouciku.dict.yaml          extension dictionary (enabled by default)
 ├── luna_pinyin.sogou.dict.yaml   large extension dictionary (~16 MB, commented out by default)
 ├── images/                       localized figures (overview, spelling rules)
@@ -283,7 +283,7 @@ mingmohanyu-shurufa/
 ├── tools/
 │   ├── source.tsv                source table + Unt transcription (1,522 rows)
 │   ├── build_dict.py             builds dictionaries and lua/xiru.lua (normalised to the Rime essay.txt standard)
-│   ├── char_normalization.tsv    source character → standard traditional character (kept / mapped / dropped)
+│   ├── char_normalization.tsv    source character → standard traditional character (kept / mapped)
 │   └── xiru_filter_template.lua  Lua filter template
 ├── README.md                     Simplified Chinese (default)
 ├── README.zh-Hant.md             Traditional Chinese
@@ -298,7 +298,7 @@ mingmohanyu-shurufa/
 ## 9. Data sources and regeneration
 
 - Readings come from the *Xiru Ermuzi · Lieyin Yunpu* in osfans/MCPDict; IPA follows UntPhesoca (phesoca), “AWs-343 *Xiru Ermuzi* phonology”; pinyin follows this series' Xiru Ermuzi Pinyin Scheme.
-- Head characters follow the character set of Rime's essay.txt (八股文) and are normalised to standard traditional forms using OpenCC, Unihan variant data and manual links; non-standard variants and rare characters are omitted (see `tools/char_normalization.tsv`). Weights are based on GB2312 commonness of the simplified form.
+- Head characters follow the character set of Rime's essay.txt (八股文) and are normalised to standard traditional forms using OpenCC, Unihan variant data and manual links where possible; characters without a standard counterpart are retained, none are omitted (see `tools/char_normalization.tsv`). Weights are based on GB2312 commonness of the simplified form.
 - Regenerate with:
 
 ```bash

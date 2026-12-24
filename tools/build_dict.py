@@ -204,6 +204,31 @@ def load_unihan_links(graph):
                 graph[b].add(a)
 
 
+def load_unihan_extra():
+    """Unihan kSemanticVariant 与 kDefinition 中可确定的标准字对应（仅作补充映射）。"""
+    p = CACHE / "Unihan_Variants.txt"
+    sem = {}
+    for line in p.read_text("utf-8").splitlines():
+        if line.startswith("#") or not line.strip():
+            continue
+        parts = line.split("	")
+        if len(parts) < 3:
+            continue
+        if parts[1] in ("kSemanticVariant", "kSpecializedSemanticVariant"):
+            a = chr(int(parts[0][2:], 16))
+            targets = sem.setdefault(a, set())
+            for m in re.finditer(r"U\+([0-9A-Fa-f]{4,6})", parts[2]):
+                targets.add(chr(int(m.group(1), 16)))
+    defs = {}
+    z = CACHE / "Unihan.zip"
+    with zipfile.ZipFile(z) as zf:
+        for line in zf.read("Unihan_Readings.txt").decode("utf-8", "ignore").splitlines():
+            parts = line.split("	")
+            if len(parts) >= 3 and parts[1] == "kDefinition":
+                defs[chr(int(parts[0][2:], 16))] = parts[2]
+    return sem, defs
+
+
 def big5_ok(ch):
     try:
         ch.encode("big5")
@@ -242,10 +267,32 @@ def build_graph(st, ts, hk, tw):
     return graph
 
 
-def make_normalizer(st, tw, graph, essay_w):
-    """把西表原字轉為「Rime 八股文標準」的規範繁體字；無法對應者剔除（None）。"""
+def make_normalizer(st, tw, graph, essay_w, sem=None, defs=None):
+    """把西表原字轉為「Rime 八股文標準」的規範繁體字；無對應者保留原字，絕不剔除。"""
+    sem = sem or {}
+    defs = defs or {}
+
     def is_std(x):
         return big5_ok(x) and x in essay_w
+
+    def extra_target(ch):
+        # 1) Unihan 语义异体（直接关联，去重后唯一；多候选时与释义目标取交集）
+        st = {t for t in sem.get(ch, ()) if is_std(t)}
+        d = defs.get(ch, "")
+        dt = set()
+        for m in re.finditer(r"(?:same as|interchangeable(?: with)?|variant of|see also)\s+([㐀-鿿𠀀-𯿿])", d):
+            if is_std(m.group(1)):
+                dt.add(m.group(1))
+        if len(st) == 1:
+            return next(iter(st))
+        if len(st) > 1:
+            inter = st & dt
+            if len(inter) == 1:
+                return next(iter(inter))
+            return None
+        if len(dt) == 1:
+            return next(iter(dt))
+        return None
 
     def norm(ch):
         x = tw_chain(MANUAL_NORM.get(ch, ch), tw)
@@ -269,7 +316,11 @@ def make_normalizer(st, tw, graph, essay_w):
             if is_std(m2):
                 cands.add(m2)
         if not cands:
-            return None, "dropped"
+            alt = extra_target(ch)
+            if alt is not None:
+                return alt, "mapped"
+            # 無八股文標準字對應者保留原字，不剔除
+            return x, ("kept" if x == ch else "mapped")
         best = max(cands, key=lambda z: (not (z in tw and z not in tw[z]), essay_w.get(z, 0), -ord(z)))
         return best, "mapped"
 
@@ -299,7 +350,8 @@ def main():
     ts = {k: v[0] for k, v in ts_list.items()}
     essay_w = load_essay()
     graph = build_graph(st, ts_list, hk, tw)
-    normalize = make_normalizer(st, tw, graph, essay_w)
+    sem, defs = load_unihan_extra()
+    normalize = make_normalizer(st, tw, graph, essay_w, sem, defs)
     norm_map = {}
     raw = SRC.read_text(encoding="utf-8-sig").splitlines()
     reader = csv.reader(raw, delimiter="\t")
@@ -364,7 +416,7 @@ def main():
     lua = template.replace("@@DATA@@", data)
     (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
 
-    # 異體字對映表：西表原字 -> 規範繁體字（保留／轉換／剔除）
+    # 異體字對映表：西表原字 -> 規範繁體字（保留／轉換）
     norm_lines = ["西表原字\t規範繁體\t處理"]
     stats = collections.Counter()
     for ch in sorted(norm_map):
@@ -374,7 +426,7 @@ def main():
     (ROOT / "tools" / "char_normalization.tsv").write_text("\n".join(norm_lines) + "\n", encoding="utf-8")
     chars_used = len({k[0] for k in entries})
     print(f"詞條 {len(entries)}、字頭 {chars_used}、Lua 對照 {len(disp)}（衝突 {conflicts}）")
-    print(f"原字 {len(norm_map)}：保留 {stats['kept']}、轉換 {stats['mapped']}、剔除 {stats['dropped']}")
+    print(f"原字 {len(norm_map)}：保留原字 {stats['kept']}、轉換標準字 {stats['mapped']}")
 
 
 if __name__ == "__main__":

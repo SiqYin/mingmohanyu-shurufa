@@ -31,7 +31,7 @@
 
 本方案列 21 个声母（含零声母）、62 个韵母（舒声 45、入声 17）与五类声调。原书注音由声母字母与小韵（带调号）组成；IPA 依 UntPhesoca〈AWs-343《西儒耳目资》音系〉转写；拼音在音节末尾以数字 1–5 标调，入声另带韵尾 q。例：西 sī [si⁴⁴] si1；江 kiām [kjaŋ⁴⁴] giang1；国 kuĕ [kwɛʔ²³] guéq5；八 pă [paʔ²³] baq5。
 
-原始字音表取自《西儒耳目资·列音韵谱》，共 10,453 个单字、14,480 条读音。生成输入法词库时，按 Rime 八股文（essay.txt）的字集归一并转换为规范繁体字：词库收录 8,388 字、12,113 条读音；其余 1,999 个不合标准的异体字与生僻字不收入词库，原字与规范字的对应见 tools/char_normalization.tsv。
+原始字音表取自《西儒耳目资·列音韵谱》，共 10,453 个单字、14,480 条读音。生成输入法词库时，按 Rime 八股文（essay.txt）的字集归一并尽量转换为规范繁体字：原表 10,453 字全部收录，不作剔除；其中 486 字转换为对应的规范繁体字，9,967 个无标准字对应的异体字或生僻字按原字收入。最终词库共 10,173 字、14,290 条读音（转换后同字同码合并），原字与规范字的对应见 tools/char_normalization.tsv。
 ---
 
 <a id="s2"></a>
@@ -274,7 +274,7 @@
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 前缀普通话反查、简繁切换、lua 预编辑）
 ├── xiruermuzi.dict.yaml          主词典（引入字音表）
-├── xiruermuzi.word.dict.yaml     单字字音表（12,113 条，码为折合体字母的拼音＋调号数字）
+├── xiruermuzi.word.dict.yaml     单字字音表（10,173 字、14,290 条；码为折合体字母的拼音＋调号数字）
 ├── sougouciku.dict.yaml          扩展词库（默认启用）
 ├── luna_pinyin.sogou.dict.yaml   大型扩展词库（约 16 MB，默认以 # 注释）
 ├── images/                       四语例图（总览、拼写规则）
@@ -283,7 +283,7 @@ mingmohanyu-shurufa/
 ├── tools/
 │   ├── source.tsv                《西儒耳目资·列音韵谱》＋Unt 转写（1,522 行）
 │   ├── build_dict.py             生成词库与 lua/xiru.lua（按 Rime 八股文标准繁体归一）
-│   ├── char_normalization.tsv    西表原字 → 规范繁体字（保留／转换／剔除）
+│   ├── char_normalization.tsv    西表原字 → 规范繁体字（保留／转换）
 │   └── xiru_filter_template.lua  lua 过滤器模板
 ├── README.md                     简体中文（默认）
 ├── README.zh-Hant.md             繁體中文
@@ -298,7 +298,7 @@ mingmohanyu-shurufa/
 ## 九、字音来源与重新生成
 
 - 字音来自 osfans/MCPDict 所收《西儒耳目资·列音韵谱》，音标依 UntPhesoca（phesoca）〈AWs-343《西儒耳目资》音系〉转写；拼音依据本系列「西儒耳目资拼音方案」。
-- 词库字头以 Rime 八股文（`essay.txt`）的字集为标准，经 OpenCC、Unihan 异体资料与人工补充归一为规范繁体字；不合标准的异体字与生僻字不收入词库，对照见 `tools/char_normalization.tsv`。候选权重按简体字在 GB2312 中的常用层级排序，常用字优先。
+- 词库字头以 Rime 八股文（`essay.txt`）的字集为标准，经 OpenCC、Unihan 异体资料与人工补充尽量归一为规范繁体字；无标准字对应者保留原字，不剔除任何字，对照见 `tools/char_normalization.tsv`。候选权重按简体字在 GB2312 中的常用层级排序，常用字优先。
 - 重新生成：
 
 ```bash

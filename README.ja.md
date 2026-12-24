@@ -31,7 +31,7 @@
 
 本方案は声母 21（ゼロ声母を含む）、韻母 62（舒声 45・入声 17）、声調五類を列挙します。原書の注音は声母字母と小韻（声調記号付き）からなり、IPA は UntPhesoca「AWs-343『西儒耳目資』音系」による転写、拼音は音節末の数字 1–5 で声調を示し、入声は韻尾 q を伴います。例：西 sī [si⁴⁴] si1、江 kiām [kjaŋ⁴⁴] giang1、國 kuĕ [kwɛʔ²³] guéq5、八 pă [paʔ²³] baq5。
 
-原表は『西儒耳目資·列音韻譜』で、10,453 字・14,480 条です。入力辞書の生成時には Rime 八股文（essay.txt）の字集に合わせて正規の繁体字へ統一し、辞書には 8,388 字・12,113 条を収録しました。基準外の異体字・生僻字 1,999 字は収録していません。原字と規範字の対応は tools/char_normalization.tsv にあります。
+原表は『西儒耳目資·列音韻譜』で、10,453 字・14,480 条です。入力辞書の生成時には Rime 八股文（essay.txt）の字集に合わせて可能な限り正規の繁体字へ統一し、原表の 10,453 字はすべて収録して除外は行いません。うち 486 字を対応する規範繁体字へ変換し、標準字の対応がない異体字・生僻字 9,967 字は原字のまま収録しました。最終的な辞書は 10,173 字・14,290 条です（変換後に同一字・同一コードは統合）。原字と規範字の対応は tools/char_normalization.tsv にあります。
 ---
 
 <a id="s2"></a>
@@ -274,7 +274,7 @@
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 接頭辞の普通話逆引き・簡繁切替・lua preedit）
 ├── xiruermuzi.dict.yaml          主辞書（字音表を読み込み）
-├── xiruermuzi.word.dict.yaml     単字字音表（12,113 条。コードは変体字母を折合した拼音＋声調数字）
+├── xiruermuzi.word.dict.yaml     単字字音表（10,173 字・14,290 条。コードは変体字母を折合した拼音＋声調数字）
 ├── sougouciku.dict.yaml          拡張辞書（既定で有効）
 ├── luna_pinyin.sogou.dict.yaml   大型拡張辞書（約 16 MB、既定では # でコメントアウト）
 ├── images/                       4言語の例図（概要、表記規則）
@@ -283,7 +283,7 @@ mingmohanyu-shurufa/
 ├── tools/
 │   ├── source.tsv                原表＋Unt 転写（1,522 行）
 │   ├── build_dict.py             辞書と lua/xiru.lua を生成（Rime 八股文標準の繁体字に統一）
-│   ├── char_normalization.tsv    原表の字 → 規範繁体字（保持／変換／除外）
+│   ├── char_normalization.tsv    原表の字 → 規範繁体字（保持／変換）
 │   └── xiru_filter_template.lua  Lua フィルタのテンプレート
 ├── README.md                     简体中文（既定）
 ├── README.zh-Hant.md             繁體中文
@@ -298,7 +298,7 @@ mingmohanyu-shurufa/
 ## 9. 字音データと再生成
 
 - 字音は osfans/MCPDict 所収の『西儒耳目資·列音韻譜』、音標は UntPhesoca（phesoca）「AWs-343『西儒耳目資』音系」、拼音は本系列の「西儒耳目資拼音方案」によります。
-- 字頭は Rime 八股文（`essay.txt`）の字集を基準とし、OpenCC・Unihan の異体資料と手動補完で規範的な繁体字に統一しています。基準外の異体字・生僻字は収録せず、対応は `tools/char_normalization.tsv` にあります。候補の重みは簡体字の GB2312 常用度に基づいて並べています。
+- 字頭は Rime 八股文（`essay.txt`）の字集を基準とし、OpenCC・Unihan の異体資料と手動補完で可能な限り規範的な繁体字に統一しています。標準字の対応がない字は原字のまま保持し、除外は行いません（`tools/char_normalization.tsv`）。候補の重みは簡体字の GB2312 常用度に基づいて並べています。
 - 再生成：
 
 ```bash

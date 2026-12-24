@@ -29,16 +29,9 @@
 
 《西儒耳目资》是明末来华耶稣会传教士金尼阁（Nicolas Trigault）编撰的一部用罗马字母标注汉字读音的音韵著作，明天启六年（1626）刊行于杭州。全书以罗马字母拼写当时官话的声母、韵母与声调，并附反切、小韵与用字，是研究明代官话、近代汉语语音的重要文献。所谓「西儒耳目资音系」，就是这部书所记录的明末官话音系。
 
-与今天的普通话拼音相比，它有几个明显特点：
+本方案列 21 个声母（含零声母）、62 个韵母（舒声 45、入声 17）与五类声调。原书注音由声母字母与小韵（带调号）组成；IPA 依 UntPhesoca〈AWs-343《西儒耳目资》音系〉转写；拼音在音节末尾以数字 1–5 标调，入声另带韵尾 q。例：西 sī [si⁴⁴] si1；江 kiām [kjaŋ⁴⁴] giang1；国 kuĕ [kwɛʔ²³] guéq5；八 pă [paʔ²³] baq5。
 
-- **保留入声**：入声字（如 八、国、月、出、玉）韵尾带喉塞音 [ʔ]，本方案以 `-q` 表示。
-- **声母不颚化**：见组声母 `g k h` 拼细音仍读 [k kʰ x]，写作 `gi ki hi`（如 江 `giang`、去 `kyu`、贤 `hién`）；精组 `z c s` 与知章组 `zh ch sh` 分立，尖团有别。
-- **有 `v`、`ng` 声母**：`v` [ʋ]（如 微 `vi`、无 `vu`、文 `vuen`），`ng` [ŋ]（如 恩 `ngen`、危 `nguei`）。
-- **韵母系统不同**：保存 `-m` 拼写（实际读 [ŋ]，如 东 `dung`、江 `giang`、光 `guang`）；有 `eu` [əw]、`ieu` [jəw]、`uon` [wɔn]、`yuen` [ɥɛn] 等韵；`ui/uei`、`un/uen` 依实际音值分写。
-- **五个声调**：阴平 44、阳平 21、上声 53、去声 35、入声 23。
-
-本输入法的字音直接取自《西儒耳目资·列音韵谱》：共 10,453 个单字、14,480 条读音（多音字 2,983 字）。
-
+原始字音表取自《西儒耳目资·列音韵谱》，共 10,453 个单字、14,480 条读音。生成输入法词库时，按 Rime 八股文（essay.txt）的字集归一并转换为规范繁体字：词库收录 8,388 字、12,113 条读音；其余 1,999 个不合标准的异体字与生僻字不收入词库，原字与规范字的对应见 tools/char_normalization.tsv。
 ---
 
 <a id="s2"></a>
@@ -46,6 +39,10 @@
 ## 二、拼音方案速览
 
 本方案即本系列的「西儒耳目资拼音方案」：声母 21 个（含零声母），韵母 62 个（舒声 45、入声 17），声调以数字 1–5 标于音节末尾。完整说明见[拼音方案仓库](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi)。
+
+![西儒耳目资拼音方案总览](images/scheme-overview.zh-Hans.png)
+
+![拼写规则例解](images/scheme-rules.zh-Hans.png)
 
 ### 2.1 声母（21）
 
@@ -73,7 +70,7 @@
 | `j` | ɻ | r | 人 rîn、如 rû、入/日 req、熱 réq、然 rén、肉 ruq |
 | `Ø` | ∅ | 零声母 y-/w-/∅ | 依 yi、延 yén、欲/玉 yiuq、月 yuéq、圓 yuén、雲 yun、二 yl、為 wei、斡 woq、勇 yung |
 
-说明：`c̹`、`c̹͑` 为精组 [+ts]、[+tsʰ]；`ch`、`c͑h` 为翘舌 [+tʂ]、[+tʂʰ]；`g` [ŋ]、`v` [ʋ]、`x` [ʂ]、`h` [x]、`j` [ɻ]。
+说明：`c̹`、`c̹͑`、`ch`、`c͑h`、`g`、`v`、`x`、`h`、`j` 的 IPA 分别为 [ts]、[tsʰ]、[tʂ]、[tʂʰ]、[ŋ]、[ʋ]、[ʂ]、[x]、[ɻ]。
 
 ### 2.2 韵母（62）
 
@@ -98,7 +95,7 @@
 | `ien` | jɛn | ién（零声母 yén） | 堅/見 gién、天 tién、年 nién、千 cién、連 lién、面 mién、賢 hién；延/言/顏/眼 yén |
 | `ium` | juŋ | iung（零声母 yung） | 窮/傾 kiung；勇/擁 yung |
 | `u` | u | u（零声母 wu） | 古 gu、扶 fu、無 vu、土 tu、路 lu；烏 wu |
-| `ui`／`uei`／`oei` | uj~wəj | ui／uei（零声母 wei） | 水 shui、眉 mui；歸 guei、回 huei、危 nguei、悲 buei；為 wei |
+| `ui`／`uei`／`oei` | uj~wəj | ui／uei（零声母 wei） | 水 shui、眉 mui；歸 guei、回 huei、危 nguei；為 wei |
 | `un`／`uen`／`en`／`oen` | un~wən | un／uen（零声母 wen） | 存 cun、敦 dun；奔 buen、文/問 vuen、昆/困 kuen、分 fuen、門 muen；溫 wen |
 | `um` | uŋ | ung | 東 dung、通 tung、中 zhung、風 fung、夢 mung、龍/隴 lung |
 | `uai`／`oai` | waj | uai（零声母 wai） | 懷 huai；乖 guai、快 kuai、外 wai |
@@ -120,8 +117,8 @@
 | `iue` | ɥɛ | yué | 靴 hyué、瘸 kyué |
 | `iuen` | ɥɛn | yuén | 懸 hyuén、眷 gyuén、戀 lyuén、旋 syuén、圓/願 yuén |
 | `i` | ɨ | î | 智/芝 zhî、齒 chî、時/詩 shî |
-| `in` | ɪn | în | 陳 chîn、振 zhîn、身/神/森 shîn、人 rîn |
-| `im` | ɪŋ | îng | 正 zhîng、成/盛 chîng、盛 shîng |
+| `in` | ɨn | în | 陳 chîn、振 zhîn、身/神/森 shîn、人 rîn |
+| `im` | ɨŋ | îng | 正 zhîng、成/盛 chîng、盛 shîng |
 | `u̇` | ɯ | y | 自/紫 zy、次 cy、事 sy |
 | `ul` | ɯ˞ | yl | 二 yl |
 | `ụ` | ʉ | û | 主/燭 zhû、書 shû、如 rû |
@@ -163,11 +160,11 @@
 
 ### 2.4 拼写要点
 
-- 舌尖元音：`î` [ɨ]（翘舌后之 i，如 知 `zhî`、时 `shî`）、`în` [ɪn]（人 `rîn`）、`îng` [ɪŋ]（成 `chîng`）；`y` [ɯ]（精组，如 自 `zy`、次 `cy`、事 `sy`）；`û` [ʉ]（翘舌，如 书 `shû`、主 `zhû`、如 `rû`）、`ûn` [ʊn]（唇 `chûn`）、`ûq` [ɵʔ]（出 `chûq`）。
+- 舌尖元音：`î` [ɨ]（ch、c͑h、x、j 后之 i，如 知 `zhî`、时 `shî`）、`în` [ɨn]（人 `rîn`）、`îng` [ɨŋ]（成 `chîng`）；`y` [ɯ]（如 自 `zy`、次 `cy`、事 `sy`）；`û` [ʉ]（ch、c͑h、x、j 后，如 书 `shû`、主 `zhû`、如 `rû`）、`ûn` [ʊn]（唇 `chûn`）、`ûq` [ɵʔ]（出 `chûq`）。
 - `é` [ɛ] 与 `e` [ə] 分立：者 `zhé`、白 `béq`、川 `chuén` 用 `é`；恩 `ngen`、更 `geng`、喉 `heu` 用 `e`。
-- 韵母 `ao` 一律作 `au`，`iao` 作 `iau`、`yao` 作 `yau`：刀 `dau`、萧 `siau`、腰 `yau`。
-- 合口依实际音值：`ui` [uj]（水 `shui`、眉 `mui`）、`uei` [uei]～[wəj]（归 `guei`、回 `huei`、危 `nguei`、悲 `buei`）；`un` [un]（存 `cun`）、`uen` [uən]～[wən]（奔 `buen`、文 `vuen`、昆 `kuen`）。原书 `oei` 受葡萄牙文正字法影响，本方案按实际音值作 `uei`。
-- 零声母齐齿韵以 `y` 起首、合口韵以 `w` 起首（`ie`→`yé`、`ien`→`yén`、`uan`→`wan`、`uo`→`wo`）；保留 `yi`、`wu`；唯一例外是 `yiuq`（玉、欲），用以与 `yuq` 对立；`yun`、`yué` 等不写作 `iun`、`iué`。
+- 韵母 `ao` 作 `au`，`iao` 作 `iau`、`yao` 作 `yau`：刀 `dau`、萧 `siau`、腰 `yau`。
+- 合口韵：`ui` [uj]（水 `shui`、眉 `mui`）、`uei` [uj~wəj]（归 `guei`、回 `huei`、危 `nguei`）；`un` [un]（存 `cun`）、`uen` [un~wən]（奔 `buen`、文 `vuen`、昆 `kuen`）。原书 `oei` 拼写在拼音列作 `uei`。
+- 零声母齐齿韵以 `y` 起首、合口韵以 `w` 起首（`ie`→`yé`、`ien`→`yén`、`uan`→`wan`、`uo`→`wo`）；保留 `yi`、`wu`；例外是 `yiuq`（玉、欲），与 `yuq` 并存；`yun`、`yué` 等不写作 `iun`、`iué`。`ium` 的零声母形式作 `yung`：此处 [juŋ] 的 `u` 不与 `y`（`yu`）相混（与 `yiuq`／`yuq` 同理），理论上应作 `yiung`，但由于不构成 `yiung`／`yung` 对立，故简写为 `yung`。
 
 ---
 
@@ -277,14 +274,16 @@
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 前缀普通话反查、简繁切换、lua 预编辑）
 ├── xiruermuzi.dict.yaml          主词典（引入字音表）
-├── xiruermuzi.word.dict.yaml     单字字音表（14,468 条，码为折合体字母的拼音＋调号数字）
+├── xiruermuzi.word.dict.yaml     单字字音表（12,113 条，码为折合体字母的拼音＋调号数字）
 ├── sougouciku.dict.yaml          扩展词库（默认启用）
 ├── luna_pinyin.sogou.dict.yaml   大型扩展词库（约 16 MB，默认以 # 注释）
+├── images/                       四语例图（总览、拼写规则）
 ├── lua/
 │   └── xiru.lua                  预编辑与候选注释改写（含字音写法对照）
 ├── tools/
 │   ├── source.tsv                《西儒耳目资·列音韵谱》＋Unt 转写（1,522 行）
-│   ├── build_dict.py             生成词库与 lua/xiru.lua
+│   ├── build_dict.py             生成词库与 lua/xiru.lua（按 Rime 八股文标准繁体归一）
+│   ├── char_normalization.tsv    西表原字 → 规范繁体字（保留／转换／剔除）
 │   └── xiru_filter_template.lua  lua 过滤器模板
 ├── README.md                     简体中文（默认）
 ├── README.zh-Hant.md             繁體中文
@@ -299,14 +298,14 @@ mingmohanyu-shurufa/
 ## 九、字音来源与重新生成
 
 - 字音来自 osfans/MCPDict 所收《西儒耳目资·列音韵谱》，音标依 UntPhesoca（phesoca）〈AWs-343《西儒耳目资》音系〉转写；拼音依据本系列「西儒耳目资拼音方案」。
-- 词库字头经 OpenCC（繁简、港台字形）与人工补充归并为规范传统字形；候选权重按简体字在 GB2312 中的常用层级排序，常用字优先。
+- 词库字头以 Rime 八股文（`essay.txt`）的字集为标准，经 OpenCC、Unihan 异体资料与人工补充归一为规范繁体字；不合标准的异体字与生僻字不收入词库，对照见 `tools/char_normalization.tsv`。候选权重按简体字在 GB2312 中的常用层级排序，常用字优先。
 - 重新生成：
 
 ```bash
 python tools/build_dict.py
 ```
 
-首次执行会下载 OpenCC `TSCharacters.txt`、`TWVariants.txt` 等至 `tools/.cache/`（需联网）。
+首次执行会下载 OpenCC 字典、Unihan 变体资料与 Rime 八股文 `essay.txt` 至 `tools/.cache/`（需联网）。
 
 ---
 

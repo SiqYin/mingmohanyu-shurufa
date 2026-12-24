@@ -10,9 +10,11 @@
 """
 import csv
 import io
+import collections
 import re
 import unicodedata
 import urllib.request
+import zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -151,15 +153,67 @@ def load_opencc(name):
 MANUAL_NORM = {
     "甎": "磚", "塼": "磚", "𫭞": "磚", "畱": "留", "畄": "留",
     "䘏": "恤", "賉": "恤", "卹": "恤", "畆": "畝", "𤱈": "畝",
-    "擡": "抬", "濵": "濱",
+    "擡": "抬", "濵": "濱", "廪": "廩",
 }
 
 
-def normalize_trad(ch, tw):
-    if ch in MANUAL_NORM:
-        return MANUAL_NORM[ch]
-    seen = {ch}
-    x = ch
+def fetch_file(url, path):
+    if path.exists() and path.stat().st_size > 0:
+        return
+    CACHE.mkdir(parents=True, exist_ok=True)
+    print("下載", url)
+    urllib.request.urlretrieve(url, path)
+
+
+def load_essay():
+    """Rime 八股文（essay.txt）單字詞表：用作標準繁體字集與候選排序。"""
+    p = CACHE / "essay.txt"
+    fetch_file("https://raw.githubusercontent.com/rime/rime-essay/master/essay.txt", p)
+    weights = {}
+    for line in p.read_text("utf-8").splitlines():
+        parts = line.split("\t")
+        if len(parts) == 2 and len(parts[0]) == 1:
+            try:
+                w = int(parts[1])
+            except ValueError:
+                continue
+            if w > weights.get(parts[0], 0):
+                weights[parts[0]] = w
+    return weights
+
+
+def load_unihan_links(graph):
+    p = CACHE / "Unihan_Variants.txt"
+    if not p.exists():
+        z = CACHE / "Unihan.zip"
+        fetch_file("https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip", z)
+        with zipfile.ZipFile(z) as zf:
+            p.write_bytes(zf.read("Unihan_Variants.txt"))
+    fields = {"kTraditionalVariant", "kSimplifiedVariant", "kZVariant"}
+    for line in p.read_text("utf-8").splitlines():
+        if line.startswith("#") or not line.strip():
+            continue
+        parts = line.split("\t")
+        if len(parts) < 3 or parts[1] not in fields:
+            continue
+        a = chr(int(parts[0][2:], 16))
+        for m in re.finditer(r"U\+([0-9A-Fa-f]{4,6})", parts[2]):
+            b = chr(int(m.group(1), 16))
+            if a != b:
+                graph[a].add(b)
+                graph[b].add(a)
+
+
+def big5_ok(ch):
+    try:
+        ch.encode("big5")
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
+def tw_chain(x, tw):
+    seen = {x}
     while x in tw:
         y = tw[x][0]
         if y == x or y in seen:
@@ -167,6 +221,59 @@ def normalize_trad(ch, tw):
         seen.add(y)
         x = y
     return x
+
+
+def build_graph(st, ts, hk, tw):
+    graph = defaultdict(set)
+
+    def link(a, b):
+        if a != b:
+            graph[a].add(b)
+            graph[b].add(a)
+
+    for table in (st, ts, hk, tw):
+        for k, vs in table.items():
+            for v in vs:
+                link(k, v)
+    load_unihan_links(graph)
+    for a, b in [("懸", "縣"), ("恤", "䘏"), ("恤", "賉"), ("䘏", "賉"),
+                 ("留", "畱"), ("磚", "甎"), ("濱", "濵"), ("鍤", "臿"), ("擡", "抬")]:
+        link(a, b)
+    return graph
+
+
+def make_normalizer(st, tw, graph, essay_w):
+    """把西表原字轉為「Rime 八股文標準」的規範繁體字；無法對應者剔除（None）。"""
+    def is_std(x):
+        return big5_ok(x) and x in essay_w
+
+    def norm(ch):
+        x = tw_chain(MANUAL_NORM.get(ch, ch), tw)
+        if is_std(x):
+            return x, ("kept" if x == ch else "mapped")
+        cands = set()
+        for t in st.get(x, ()):
+            t2 = tw_chain(t, tw)
+            if is_std(t2):
+                cands.add(t2)
+        seen = {x}
+        q = collections.deque([x])
+        while q:
+            u = q.popleft()
+            for v in graph.get(u, ()):
+                if v not in seen:
+                    seen.add(v)
+                    q.append(v)
+        for m in seen:
+            m2 = tw_chain(m, tw)
+            if is_std(m2):
+                cands.add(m2)
+        if not cands:
+            return None, "dropped"
+        best = max(cands, key=lambda z: (not (z in tw and z not in tw[z]), essay_w.get(z, 0), -ord(z)))
+        return best, "mapped"
+
+    return norm
 
 
 def weight_of(simp, ch):
@@ -185,9 +292,15 @@ def weight_of(simp, ch):
 
 
 def main():
+    st = load_opencc("STCharacters.txt")
     ts_list = load_opencc("TSCharacters.txt")
+    hk = load_opencc("HKVariants.txt")
     tw = load_opencc("TWVariants.txt")
     ts = {k: v[0] for k, v in ts_list.items()}
+    essay_w = load_essay()
+    graph = build_graph(st, ts_list, hk, tw)
+    normalize = make_normalizer(st, tw, graph, essay_w)
+    norm_map = {}
     raw = SRC.read_text(encoding="utf-8-sig").splitlines()
     reader = csv.reader(raw, delimiter="\t")
     header = next(reader)
@@ -208,7 +321,11 @@ def main():
         for ch in chars:
             if not is_han(ch):
                 continue
-            std = normalize_trad(ch, tw)
+            if ch not in norm_map:
+                norm_map[ch] = normalize(ch)
+            std, act = norm_map[ch]
+            if std is None:
+                continue
             simp = ts.get(std, std)
             w = weight_of(simp, std)
             key = (std, code)
@@ -247,7 +364,17 @@ def main():
     lua = template.replace("@@DATA@@", data)
     (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
 
-    print(f"詞條 {len(entries)}、Lua 對照 {len(disp)}（衝突 {conflicts}）")
+    # 異體字對映表：西表原字 -> 規範繁體字（保留／轉換／剔除）
+    norm_lines = ["西表原字\t規範繁體\t處理"]
+    stats = collections.Counter()
+    for ch in sorted(norm_map):
+        std, act = norm_map[ch]
+        stats[act] += 1
+        norm_lines.append(f"{ch}\t{std or ''}\t{act}")
+    (ROOT / "tools" / "char_normalization.tsv").write_text("\n".join(norm_lines) + "\n", encoding="utf-8")
+    chars_used = len({k[0] for k in entries})
+    print(f"詞條 {len(entries)}、字頭 {chars_used}、Lua 對照 {len(disp)}（衝突 {conflicts}）")
+    print(f"原字 {len(norm_map)}：保留 {stats['kept']}、轉換 {stats['mapped']}、剔除 {stats['dropped']}")
 
 
 if __name__ == "__main__":

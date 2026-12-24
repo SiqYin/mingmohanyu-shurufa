@@ -29,16 +29,9 @@
 
 The *Xiru Ermuzi* (西儒耳目資) is a late-Ming phonological work compiled by the Jesuit missionary Nicolas Trigault (金尼閣), printed in Hangzhou in 1626. It spells the initials, finals and tones of the Mandarin of its time in Roman letters, together with fanqie, xiaoyun and characters. It is an important source for the study of Ming Mandarin and early modern Chinese phonology. The “Xiru Ermuzi phonology” is the system recorded in this work.
 
-Compared with present-day Hanyu Pinyin, its notable features include:
+The scheme lists 21 initials (including the zero initial), 62 finals (45 open-syllable, 17 entering-tone) and five tones. Source readings consist of an initial letter plus a final (with tone mark); IPA follows UntPhesoca, “AWs-343 Xiru Ermuzi phonology”; pinyin marks the tone with digits 1–5 at the end of the syllable, and entering-tone syllables also take the coda q. Examples: 西 sī [si⁴⁴] si1; 江 kiām [kjaŋ⁴⁴] giang1; 國 kuĕ [kwɛʔ²³] guéq5; 八 pă [paʔ²³] baq5.
 
-- **Entering tone retained**: entering-tone characters (八, 國, 月, 出, 玉 etc.) end in a glottal stop [ʔ], written `-q` in this scheme.
-- **Unpalatalised velars**: the jian group `g k h` before front vowels remains [k kʰ x], written `gi ki hi` (江 `giang`, 去 `kyu`, 賢 `hién`); the dental `z c s` and retroflex `zh ch sh` remain distinct.
-- **Initials `v` and `ng`**: `v` [ʋ] (微 `vi`, 無 `vu`, 文 `vuen`) and `ng` [ŋ] (恩 `ngen`, 危 `nguei`).
-- **A different final system**: source `-m` stands for [ŋ] (東 `dung`, 江 `giang`, 光 `guang`); there are finals such as `eu` [əw], `ieu` [jəw], `uon` [wɔn], `yuen` [ɥɛn]; `ui/uei` and `un/uen` follow actual sound values.
-- **Five tones**: yin-ping 44, yang-ping 21, shang 53, qu 35, ru 23.
-
-The readings come from the *Xiru Ermuzi · Lieyin Yunpu*: 10,453 characters and 14,480 readings (2,983 polyphonic characters).
-
+The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,480 readings. When building the input dictionary, characters are normalised to the standard traditional set of Rime's essay.txt (八股文): the dictionary contains 8,388 characters and 12,113 readings; the other 1,999 non-standard variant and rare characters are omitted. The mapping from source characters to standard characters is in tools/char_normalization.tsv.
 ---
 
 <a id="s2"></a>
@@ -46,6 +39,10 @@ The readings come from the *Xiru Ermuzi · Lieyin Yunpu*: 10,453 characters and 
 ## 2. The pinyin scheme at a glance
 
 This is the “Xiru Ermuzi Pinyin Scheme” of this series: 21 initials (including the zero initial), 62 finals (45 open-syllable and 17 entering-tone), and tones numbered 1–5 at the end of a syllable. See the [scheme repository](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi) for full details.
+
+![Xiru Ermuzi Pinyin Scheme overview](images/scheme-overview.en.png)
+
+![Spelling rules](images/scheme-rules.en.png)
 
 ### 2.1 Initials (21)
 
@@ -73,7 +70,7 @@ This is the “Xiru Ermuzi Pinyin Scheme” of this series: 21 initials (includi
 | `j` | ɻ | r | 人 rîn、如 rû、入/日 req、熱 réq、然 rén、肉 ruq |
 | `Ø` | ∅ | 零聲母 y-/w-/∅ | 依 yi、延 yén、欲/玉 yiuq、月 yuéq、圓 yuén、雲 yun、二 yl、為 wei、斡 woq、勇 yung |
 
-Notes: `c̹`, `c̹͑` are dental [ts], [tsʰ]; `ch`, `c͑h` are retroflex [tʂ], [tʂʰ]; `g` = [ŋ], `v` = [ʋ], `x` = [ʂ], `h` = [x], `j` = [ɻ].
+Notes: the IPA values of `c̹`, `c̹͑`, `ch`, `c͑h`, `g`, `v`, `x`, `h`, `j` are [ts], [tsʰ], [tʂ], [tʂʰ], [ŋ], [ʋ], [ʂ], [x], [ɻ] respectively.
 
 ### 2.2 Finals (62)
 
@@ -98,7 +95,7 @@ Notes: `c̹`, `c̹͑` are dental [ts], [tsʰ]; `ch`, `c͑h` are retroflex [tʂ],
 | `ien` | jɛn | ién（零聲母 yén） | 堅/見 gién、天 tién、年 nién、千 cién、連 lién、面 mién、賢 hién；延/言/顏/眼 yén |
 | `ium` | juŋ | iung（零聲母 yung） | 窮/傾 kiung；勇/擁 yung |
 | `u` | u | u（零聲母 wu） | 古 gu、扶 fu、無 vu、土 tu、路 lu；烏 wu |
-| `ui`／`uei`／`oei` | uj~wəj | ui／uei（零聲母 wei） | 水 shui、眉 mui；歸 guei、回 huei、危 nguei、悲 buei；為 wei |
+| `ui`／`uei`／`oei` | uj~wəj | ui／uei（零聲母 wei） | 水 shui、眉 mui；歸 guei、回 huei、危 nguei；為 wei |
 | `un`／`uen`／`en`／`oen` | un~wən | un／uen（零聲母 wen） | 存 cun、敦 dun；奔 buen、文/問 vuen、昆/困 kuen、分 fuen、門 muen；溫 wen |
 | `um` | uŋ | ung | 東 dung、通 tung、中 zhung、風 fung、夢 mung、龍/隴 lung |
 | `uai`／`oai` | waj | uai（零聲母 wai） | 懷 huai；乖 guai、快 kuai、外 wai |
@@ -120,8 +117,8 @@ Notes: `c̹`, `c̹͑` are dental [ts], [tsʰ]; `ch`, `c͑h` are retroflex [tʂ],
 | `iue` | ɥɛ | yué | 靴 hyué、瘸 kyué |
 | `iuen` | ɥɛn | yuén | 懸 hyuén、眷 gyuén、戀 lyuén、旋 syuén、圓/願 yuén |
 | `i` | ɨ | î | 智/芝 zhî、齒 chî、時/詩 shî |
-| `in` | ɪn | în | 陳 chîn、振 zhîn、身/神/森 shîn、人 rîn |
-| `im` | ɪŋ | îng | 正 zhîng、成/盛 chîng、盛 shîng |
+| `in` | ɨn | în | 陳 chîn、振 zhîn、身/神/森 shîn、人 rîn |
+| `im` | ɨŋ | îng | 正 zhîng、成/盛 chîng、盛 shîng |
 | `u̇` | ɯ | y | 自/紫 zy、次 cy、事 sy |
 | `ul` | ɯ˞ | yl | 二 yl |
 | `ụ` | ʉ | û | 主/燭 zhû、書 shû、如 rû |
@@ -163,11 +160,11 @@ Tone digits follow the syllable; entering-tone syllables also take `q`: 八 `baq
 
 ### 2.4 Spelling notes
 
-- Apical vowels: `î` [ɨ] (i after retroflex: 知 `zhî`, 時 `shî`), `în` [ɪn] (人 `rîn`), `îng` [ɪŋ] (成 `chîng`); `y` [ɯ] (after dental initials: 自 `zy`, 次 `cy`, 事 `sy`); `û` [ʉ] (after retroflex: 書 `shû`, 主 `zhû`, 如 `rû`), `ûn` [ʊn] (唇 `chûn`), `ûq` [ɵʔ] (出 `chûq`).
+- Apical vowels: `î` [ɨ] (i after ch, c͑h, x, j: 知 `zhî`, 時 `shî`), `în` [ɨn] (人 `rîn`), `îng` [ɨŋ] (成 `chîng`); `y` [ɯ] (自 `zy`, 次 `cy`, 事 `sy`); `û` [ʉ] (after ch, c͑h, x, j: 書 `shû`, 主 `zhû`, 如 `rû`), `ûn` [ʊn] (唇 `chûn`), `ûq` [ɵʔ] (出 `chûq`).
 - `é` [ɛ] and `e` [ə] are distinct: 者 `zhé`, 白 `béq`, 川 `chuén` use `é`; 恩 `ngen`, 更 `geng`, 喉 `heu` use `e`.
 - Final `ao` is written `au`, `iao` as `iau`, `yao` as `yau`: 刀 `dau`, 蕭 `siau`, 腰 `yau`.
-- Closed finals follow actual sound: `ui` [uj] (水 `shui`, 眉 `mui`), `uei` [uei]–[wəj] (歸 `guei`, 回 `huei`, 危 `nguei`, 悲 `buei`); `un` [un] (存 `cun`), `uen` [uən]–[wən] (奔 `buen`, 文 `vuen`, 昆 `kuen`). Source `oei` (Portuguese-influenced) is written `uei`.
-- Zero-initial i-medial finals start with `y`, u-medial finals with `w` (ie→yé, ien→yén, uan→wan, uo→wo); `yi` and `wu` are kept; the only exception is `yiuq` (玉, 欲), contrasting with `yuq`; `yun`, `yué` etc. are never written `iun`, `iué`.
+- Closed finals: `ui` [uj] (水 `shui`, 眉 `mui`), `uei` [uj~wəj] (歸 `guei`, 回 `huei`, 危 `nguei`); `un` [un] (存 `cun`), `uen` [un~wən] (奔 `buen`, 文 `vuen`, 昆 `kuen`). Source `oei` is written `uei` in the pinyin column.
+- Zero-initial i-medial finals start with `y`, u-medial finals with `w` (ie→yé, ien→yén, uan→wan, uo→wo); `yi` and `wu` are kept; the exception is `yiuq` (玉, 欲), which coexists with `yuq`; `yun`, `yué` etc. are never written `iun`, `iué`. The zero-initial form of `ium` is written `yung`: here the `u` of [juŋ] does not merge with `y` (`yu`) (as with `yiuq`/`yuq`), so it would theoretically be `yiung`, but since `yiung` and `yung` do not contrast, it is abbreviated to `yung`.
 
 ---
 
@@ -277,14 +274,16 @@ The scheme has no initial `x`, so the `x` key is free and serves as the prefix f
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime schema (x-prefix Mandarin lookup, simplified/traditional, lua preedit)
 ├── xiruermuzi.dict.yaml          main dictionary (imports the reading table)
-├── xiruermuzi.word.dict.yaml     character readings (14,468 entries; code = folded pinyin + tone digit)
+├── xiruermuzi.word.dict.yaml     character readings (12,113 entries; code = folded pinyin + tone digit)
 ├── sougouciku.dict.yaml          extension dictionary (enabled by default)
 ├── luna_pinyin.sogou.dict.yaml   large extension dictionary (~16 MB, commented out by default)
+├── images/                       localized figures (overview, spelling rules)
 ├── lua/
 │   └── xiru.lua                  preedit and comment rewriting (with spelling map)
 ├── tools/
 │   ├── source.tsv                source table + Unt transcription (1,522 rows)
-│   ├── build_dict.py             builds dictionaries and lua/xiru.lua
+│   ├── build_dict.py             builds dictionaries and lua/xiru.lua (normalised to the Rime essay.txt standard)
+│   ├── char_normalization.tsv    source character → standard traditional character (kept / mapped / dropped)
 │   └── xiru_filter_template.lua  Lua filter template
 ├── README.md                     Simplified Chinese (default)
 ├── README.zh-Hant.md             Traditional Chinese
@@ -299,14 +298,14 @@ mingmohanyu-shurufa/
 ## 9. Data sources and regeneration
 
 - Readings come from the *Xiru Ermuzi · Lieyin Yunpu* in osfans/MCPDict; IPA follows UntPhesoca (phesoca), “AWs-343 *Xiru Ermuzi* phonology”; pinyin follows this series' Xiru Ermuzi Pinyin Scheme.
-- Head characters are normalised to standard traditional forms using OpenCC (simplified/traditional, Hong Kong/Taiwan forms) plus manual links; weights are based on GB2312 commonness of the simplified form.
+- Head characters follow the character set of Rime's essay.txt (八股文) and are normalised to standard traditional forms using OpenCC, Unihan variant data and manual links; non-standard variants and rare characters are omitted (see `tools/char_normalization.tsv`). Weights are based on GB2312 commonness of the simplified form.
 - Regenerate with:
 
 ```bash
 python tools/build_dict.py
 ```
 
-On first run it downloads OpenCC `TSCharacters.txt`, `TWVariants.txt`, etc. into `tools/.cache/` (network required).
+On first run it downloads the OpenCC dictionaries, Unihan variant data and Rime's essay.txt into `tools/.cache/` (network required).
 
 ---
 

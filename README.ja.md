@@ -184,6 +184,24 @@
 3. Rime を再配置します（小狼毫：トレイアイコン右クリック →「重新部署」、同文 Trime：部署／再部署）。
 4. `F4` または方案メニューから「**明末漢語**」を選びます。
 
+### Rime 展開に必要なファイルとフォルダ（Rime を自分で設定する人向け）
+
+Weasel・Squirrel・Trime・fcitx-rime のいずれでも、本方案を展開するには次のファイルを Rime のユーザーフォルダ（Weasel は `%APPDATA%\Rime`、Squirrel は `~/Library/Rime`、Trime は `/storage/emulated/0/rime`）へ示す構造のとおりに置く**だけ**です：
+
+```text
+<Rime ユーザーフォルダ>/
+├── xiruermuzi.schema.yaml      # 方案
+├── xiruermuzi.dict.yaml        # 主辞書
+├── xiruermuzi.word.dict.yaml   # 単字字音表（AI 推定字音を含む）
+├── default.custom.yaml         # 任意：既存の schema_list 先頭に - {schema: xiruermuzi} を追加でも可
+└── lua/                        # このサブフォルダは必須
+    ├── xiru.lua                # 予編集・声調/簡拼/ng 表示・短語翻訳・逆引き
+    ├── xiru_fancha.lua         # 普通話逆引き内蔵データ
+    └── xiru_phrases.lua        # 拡張語彙データ（全読音組合を即時照合・詞頻順）
+```
+
+**Rime ユーザーフォルダに置かないもの**（開発・生成・説明用）：`tools/`（`.cache/`、`source.tsv`、`ai_derived.tsv`、`char_readings.tsv`、`*build*.py` など）、`images/`、`README*.md`、`.git/`、元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml`（`xiru_phrases.lua` の生成専用）、廃止した `*.xiru.dict.yaml`。
+
 ### Android（同文 Trime）で必要なファイルとフォルダ
 
 - **置き場所**：`/storage/emulated/0/rime/`（Trime のユーザーフォルダ。`rime/build/` ではない。余分な階層も作らない）。
@@ -351,3 +369,4 @@ python tools/build_dict.py
 - **候補コメントに声調**：候補横のピンイン注記は既定で声調数字付き（丘 `kieu1`、唇 `chûn2`、八 `baq5`）。予編集コードは声調数字なしの元の全拼です。
 - **多音字語は全組み合わせで検索可能**：各字の全読音を組み合わせるため、明（meng/ming）＋末（miq/moq）は `ming'mo`・`ming'moq`・`meng'mo`・`meng'miq` の 4 通りすべてで「明末」が出ます。`lua/xiru_phrases.lua` と `phrase_translator` が即時照合するため、Rime 辞書へ展開せず、`table.bin` は約 0.35 MB のままで携帯展开も高速・安定です。
 - **候補語の並びは詞頻のみ**（Rime essay.txt の常用詞頻、未収録は各字の常用度合計）。声調や読音順は一切考慮しません。
+- 疑母 ng の省略可：`ng` 声母の音節は `ng` を省いて入力できます（`ngai`→`ai` 哀、`ngan`→`an` 岸、`ngo`→`o` 我）。予編集コードと候補コメントは元の `ngai`・`ngan`・`ngo` を保持します。

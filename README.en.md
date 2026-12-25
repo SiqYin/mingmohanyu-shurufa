@@ -184,6 +184,24 @@ This is a Rime input method schema for Weasel, Squirrel, Trime, fcitx-rime and o
 3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”; Trime: deploy/redeploy).
 4. Switch schema with `F4` or choose **明末漢語** in the schema menu.
 
+### Files and folders required for Rime deployment (self-managed Rime users)
+
+Whether you use Weasel, Squirrel, Trime or fcitx-rime, you **only** need to place the following into your Rime user folder (e.g. Weasel `%APPDATA%\Rime`, Squirrel `~/Library/Rime`, Trime `/storage/emulated/0/rime`):
+
+```text
+<Rime user folder>/
+├── xiruermuzi.schema.yaml      # schema
+├── xiruermuzi.dict.yaml        # main dictionary
+├── xiruermuzi.word.dict.yaml   # single-character readings (including AI-derived)
+├── default.custom.yaml         # optional: or add - {schema: xiruermuzi} at the top of schema_list
+└── lua/                        # this subfolder must be kept
+    ├── xiru.lua                # preedit, tone/shorthand/ng display, phrase translator, reverse lookup
+    ├── xiru_fancha.lua         # embedded Mandarin reverse-lookup data
+    └── xiru_phrases.lua        # extension lexicon data (all reading combinations, frequency-ranked)
+```
+
+**Do not put into the Rime user folder** (development/generation/docs only): `tools/` (including `.cache/`, `source.tsv`, `ai_derived.tsv`, `char_readings.tsv`, `*build*.py`, …), `images/`, `README*.md`, `.git/`, the raw dictionaries `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` (only used to generate `xiru_phrases.lua`), and the obsolete `*.xiru.dict.yaml`.
+
 ### Files and folders required on Android (Trime)
 
 - **Where**: `/storage/emulated/0/rime/` (Trime's user data folder; not `rime/build/`, and no extra nested folder).
@@ -351,3 +369,4 @@ On first run it downloads the OpenCC dictionaries, Unihan variant data and Rime'
 - **Candidate comments carry tones**: pinyin comments next to candidates include the tone digit by default (丘 `kieu1`, 唇 `chûn2`, 八 `baq5`), while the preedit keeps the toneless full spelling.
 - **All reading combinations of a word work**: every character’s full reading set is combined, so 明 (meng/ming) + 末 (miq/moq) yields 明末 for all four inputs `ming'mo`, `ming'moq`, `meng'mo`, `meng'miq`. Implemented on the fly by `lua/xiru_phrases.lua` + `phrase_translator`; no Cartesian expansion into the compiled Rime dictionary (`table.bin` stays ~0.35 MB for fast, stable mobile deployment).
 - **Word candidates are ranked purely by word frequency** (Rime essay.txt frequency, then character commonness as tiebreak), never by tone or reading order.
+- Ng-initial omission: syllables starting with `ng` may be typed without `ng`, e.g. `ngai` → `ai` (哀), `ngan` → `an` (岸), `ngo` → `o` (我); the preedit and candidate comment still show the full original `ngai`, `ngan`, `ngo`.

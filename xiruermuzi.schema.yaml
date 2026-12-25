@@ -89,6 +89,8 @@ speller:
     # 簡拼相容：ui 可代 uei、un 可代 uen（預編輯碼仍顯示原始全拼）
     - derive/uei$/ui/
     - derive/uen$/un/
+    # 疑母 ng 聲母可省略：ngai 可簡輸為 ai（如 哀 ngai、岸 ngan、我 ngo）
+    - derive/^ng([a-z])/$1/
 
 translator:
   dictionary: xiruermuzi

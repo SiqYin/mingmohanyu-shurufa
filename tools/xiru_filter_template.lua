@@ -44,6 +44,11 @@ local function parse_forms(c)
     local variant = { x }
     if x:sub(-2) == 'ui' then variant[#variant + 1] = x:sub(1, -3) .. 'uei' end
     if x:sub(-2) == 'un' then variant[#variant + 1] = x:sub(1, -3) .. 'uen' end
+    -- 疑母 ng 可省略：輸入 ai 可對應讀音 ngai
+    local vn = #variant
+    for i = 1, vn do
+      if variant[i]:sub(1, 2) ~= 'ng' then variant[#variant + 1] = 'ng' .. variant[i] end
+    end
     for _, v in ipairs(variant) do
       local k = v .. '|' .. tone
       if not forms[k] then forms[k] = { base = v, tone = tone }; forms[#forms + 1] = forms[k] end
@@ -73,8 +78,18 @@ local function map_word(text, code)
   local c = clean_code(code)
   if c == '' then return nil, nil end
   for _, f in ipairs(parse_forms(c)) do
-    local v = f.tone ~= 0 and MAP[text .. '|' .. f.base .. '|' .. f.tone] or nil
-    if not v then v = MBASE[text .. '|' .. f.base] end
+    local v = nil
+    if f.tone ~= 0 then
+      v = MAP[text .. '|' .. f.base .. '|' .. f.tone]
+    else
+      v = MBASE[text .. '|' .. f.base]
+      if not v then
+        for t = 1, 5 do
+          v = MAP[text .. '|' .. f.base .. '|' .. t]
+          if v then break end
+        end
+      end
+    end
     if v then
       local pre, com = v:match('^(.-)|(.*)$')
       return pre, com
@@ -269,6 +284,11 @@ local function base_variants(base)
   local v = { base }
   if base:sub(-2) == 'ui' then v[#v + 1] = base:sub(1, -3) .. 'uei' end
   if base:sub(-2) == 'un' then v[#v + 1] = base:sub(1, -3) .. 'uen' end
+  -- 疑母 ng 聲母可省略：打的音節（如 ai）亦可匹配 ngai 等疑母讀音
+  local n = #v
+  for i = 1, n do
+    if v[i]:sub(1, 2) ~= 'ng' then v[#v + 1] = 'ng' .. v[i] end
+  end
   return v
 end
 

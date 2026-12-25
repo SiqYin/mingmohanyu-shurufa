@@ -184,6 +184,24 @@
 3. 重新部署（小狼毫：右键托盘图标 →「重新部署」；同文 Trime：部署/重新部署）。
 4. 切换方案：按 `F4`，或在方案选单中选择「**明末漢語**」。
 
+### Rime 部署所需文件与目录（自行配置 Rime 的使用者）
+
+不论使用小狼毫（Weasel）、鼠须管（Squirrel）、同文（Trime）还是 fcitx-rime，部署本方案时**只需**把下列文件按结构放入 Rime 用户资料夹（如 Weasel `%APPDATA%\Rime`、Squirrel `~/Library/Rime`、Trime `/storage/emulated/0/rime`）：
+
+```text
+<Rime 用户资料夹>/
+├── xiruermuzi.schema.yaml      # 方案
+├── xiruermuzi.dict.yaml        # 主词典
+├── xiruermuzi.word.dict.yaml   # 单字字音表（含 AI 推导字音）
+├── default.custom.yaml         # 可选：或在自己现有的同名文件 schema_list 顶部加 - {schema: xiruermuzi}
+└── lua/                        # 必须保留此子文件夹
+    ├── xiru.lua                # 预编辑、声调/简拼/ng 显示、短语翻译、反查
+    ├── xiru_fancha.lua         # 普通话反查内嵌资料
+    └── xiru_phrases.lua        # 扩展词库资料（所有读音组合即时比对、按词频排序）
+```
+
+**不需要放进 Rime 用户资料夹**（仅开发、生成或说明用途）：`tools/`（含 `.cache/`、`source.tsv`、`ai_derived.tsv`、`char_readings.tsv`、`*build*.py` 等）、`images/`、`README*.md`、`.git/`，以及原始词库 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`（仅供生成 `xiru_phrases.lua`）和已淘汰的 `*.xiru.dict.yaml`。放入无关文件不影响 Rime，但没有必要，也容易混淆。
+
 ### 手机端（同文 Trime）所需文件与目录
 
 - **放在哪个目录**：`/storage/emulated/0/rime/`（即 Trime 的「用户资料夹」；不是 `rime/build/`，也不要多套一层子目录）。
@@ -355,3 +373,4 @@ python tools/build_dict.py
 - **候选注音带声调**：候选注释（汉字旁的拼音注音）默认带声调数字，如 丘 `kieu1`、唇 `chûn2`、八 `baq5`；预编辑码仍显示不带调号的原始全拼。
 - **多音词所有组合均可搜出**：对扩展词库中每个词，逐字枚举其全部读音组合。例如「明」有 meng/ming 两读、「末」有 miq/moq 两读，`ming'mo`、`ming'moq`、`meng'mo`、`meng'miq` 四种输入均可搜出「明末」。实现方式为 `lua/xiru_phrases.lua` + `phrase_translator` 即时比对（不再把组合展开进 Rime 词典，编译后的 `table.bin` 仅约 0.35 MB，手机部署快速稳定）。
 - **候选词排序完全按词频**：候选词的先后只取决于词频（取 Rime `essay.txt` 常用词频，未收录者再按各字常用度加总），与声调、读音顺序完全无关。
+- 疑母 ng 聲母可省略：`ngai` 可簡輸為 `ai`（哀）、`ngan`→`an`（岸）、`ngo`→`o`（我）；預編輯碼與候選注音仍會顯示 `ngai`、`ngan`、`ngo` 完整原拼。

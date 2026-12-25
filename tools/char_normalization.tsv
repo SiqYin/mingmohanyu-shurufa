@@ -892,7 +892,7 @@
 僛	僛	kept
 僜	僜	kept
 僝	僝	kept
-僞	偽	mapped
+僞	僞	mapped
 僤	僤	kept
 僥	僥	kept
 僦	僦	kept
@@ -1406,7 +1406,7 @@
 問	問	kept
 啐	啐	kept
 啑	啑	kept
-啓	啟	mapped
+啓	啓	mapped
 啕	啕	kept
 啖	啖	kept
 啗	啗	kept
@@ -1763,7 +1763,7 @@
 夌	夌	kept
 夎	夎	kept
 夏	夏	kept
-夐	夐	kept
+夐	敻	mapped
 夔	夔	kept
 夕	夕	kept
 外	外	kept
@@ -1923,7 +1923,7 @@
 婷	婷	kept
 婺	婺	kept
 婼	婼	kept
-婾	婾	kept
+婾	媮	mapped
 媆	嫩	mapped
 媊	媊	kept
 媌	媌	kept
@@ -1967,7 +1967,7 @@
 嫺	嫻	mapped
 嫽	嫽	kept
 嫿	嫿	kept
-嬀	媯	mapped
+嬀	嬀	mapped
 嬅	嬅	kept
 嬈	嬈	kept
 嬉	嬉	kept
@@ -2175,7 +2175,7 @@
 峙	峙	kept
 峨	峨	kept
 峭	峭	kept
-峯	峰	mapped
+峯	峯	mapped
 峱	峱	kept
 峴	峴	kept
 島	島	kept
@@ -2371,7 +2371,7 @@
 幷	並	mapped
 幸	幸	kept
 幹	幹	kept
-幺	么	mapped
+幺	幺	mapped
 幻	幻	kept
 幼	幼	kept
 幽	幽	kept
@@ -2381,7 +2381,7 @@
 広	広	kept
 庇	庇	kept
 庉	庉	kept
-床	床	kept
+床	牀	mapped
 庋	庋	kept
 庌	庌	kept
 序	序	kept
@@ -2980,7 +2980,7 @@
 拗	拗	kept
 拘	拘	kept
 拙	拙	kept
-拚	拚	kept
+拚	拼	mapped
 招	招	kept
 拜	拜	kept
 拫	拫	kept
@@ -3002,7 +3002,7 @@
 持	持	kept
 挂	挂	kept
 挃	挃	kept
-挅	挅	kept
+挅	挆	mapped
 指	指	kept
 挈	挈	kept
 按	按	kept
@@ -3344,7 +3344,7 @@
 斾	旆	mapped
 斿	斿	kept
 旁	旁	kept
-旂	旂	kept
+旂	旗	mapped
 旃	旃	kept
 旄	旄	kept
 旅	旅	kept
@@ -3789,7 +3789,7 @@
 楛	楛	kept
 楝	楝	kept
 楠	楠	kept
-楡	楡	kept
+楡	榆	mapped
 楣	楣	kept
 楥	楥	kept
 楦	楦	kept
@@ -3809,7 +3809,7 @@
 楹	楹	kept
 楺	楺	kept
 概	概	kept
-榅	榅	kept
+榅	榲	mapped
 榆	榆	kept
 榎	榎	kept
 榔	榔	kept
@@ -3914,7 +3914,7 @@
 檍	檍	kept
 檎	檎	kept
 檏	檏	kept
-檐	簷	mapped
+檐	檐	mapped
 檗	檗	kept
 檛	檛	kept
 檜	檜	kept
@@ -4106,7 +4106,7 @@
 汔	汔	kept
 汕	汕	kept
 汗	汗	kept
-汙	汙	kept
+汙	污	mapped
 汛	汛	kept
 汜	汜	kept
 汝	汝	kept
@@ -4159,7 +4159,7 @@
 沿	沿	kept
 況	況	kept
 泂	泂	kept
-泄	洩	mapped
+泄	泄	mapped
 泅	泅	kept
 泆	泆	kept
 泉	泉	kept
@@ -4174,7 +4174,7 @@
 泚	泚	kept
 泛	泛	kept
 泜	泜	kept
-泝	泝	kept
+泝	溯	mapped
 泞	泞	kept
 泠	泠	kept
 泡	泡	kept
@@ -4208,7 +4208,7 @@
 津	津	kept
 洧	洧	kept
 洨	洨	kept
-洩	洩	kept
+洩	泄	mapped
 洪	洪	kept
 洫	洫	kept
 洭	洭	kept
@@ -4472,7 +4472,7 @@
 潔	潔	kept
 潗	潗	kept
 潘	潘	kept
-潙	溈	mapped
+潙	潙	mapped
 潝	潝	kept
 潞	潞	kept
 潠	潠	kept
@@ -4480,7 +4480,7 @@
 潣	潣	kept
 潤	潤	kept
 潦	潦	kept
-潨	潀	mapped
+潨	潨	mapped
 潩	潩	kept
 潬	潬	kept
 潭	潭	kept
@@ -4538,7 +4538,7 @@
 濋	濋	kept
 濌	濌	kept
 濔	濔	kept
-濕	濕	kept
+濕	溼	mapped
 濘	濘	kept
 濙	濙	kept
 濛	濛	kept
@@ -4604,7 +4604,7 @@
 灌	灌	kept
 灎	灎	kept
 灑	灑	kept
-灔	灔	kept
+灔	灩	mapped
 灕	灕	kept
 灘	灘	kept
 灝	灝	kept
@@ -4752,7 +4752,7 @@
 爬	爬	kept
 爭	爭	kept
 爰	爰	kept
-爲	為	mapped
+爲	爲	mapped
 爵	爵	kept
 父	父	kept
 爹	爹	kept
@@ -4760,7 +4760,7 @@
 爻	爻	kept
 爼	爼	kept
 爾	爾	kept
-牀	床	mapped
+牀	牀	mapped
 牂	牂	kept
 牄	牄	kept
 牆	牆	kept
@@ -5150,7 +5150,7 @@
 疄	疄	kept
 疆	疆	kept
 疇	疇	kept
-疋	疋	kept
+疋	匹	mapped
 疐	疐	kept
 疑	疑	kept
 疕	疕	kept
@@ -5235,7 +5235,7 @@
 癖	癖	kept
 癙	癙	kept
 癠	癠	kept
-癡	痴	mapped
+癡	癡	mapped
 癢	癢	kept
 癥	癥	kept
 癧	癧	kept
@@ -5379,7 +5379,7 @@
 睦	睦	kept
 睨	睨	kept
 睩	睩	kept
-睪	睪	kept
+睪	睾	mapped
 睮	睮	kept
 睯	睯	kept
 睲	睲	kept
@@ -5766,13 +5766,13 @@
 竅	竅	kept
 竆	窮	mapped
 竇	竇	kept
-竈	灶	mapped
+竈	竈	mapped
 竉	竉	kept
 竊	竊	kept
 立	立	kept
 竑	竑	kept
 竒	奇	mapped
-竝	竝	kept
+竝	並	mapped
 竟	竟	kept
 章	章	kept
 竢	俟	mapped
@@ -5927,7 +5927,7 @@
 簫	簫	kept
 簬	簬	kept
 簶	簶	kept
-簷	簷	kept
+簷	檐	mapped
 簸	簸	kept
 簹	簹	kept
 簺	簺	kept
@@ -5983,7 +5983,7 @@
 精	精	kept
 糅	糅	kept
 糈	糈	kept
-糉	粽	mapped
+糉	糉	mapped
 糒	糒	kept
 糗	糗	kept
 糙	糙	kept
@@ -6058,7 +6058,7 @@
 絇	絇	kept
 絍	絍	kept
 結	結	kept
-絓	絓	kept
+絓	挂	mapped
 絕	絕	kept
 絘	絘	kept
 絙	絙	kept
@@ -6319,7 +6319,7 @@
 羜	羜	kept
 羝	羝	kept
 羞	羞	kept
-羣	群	mapped
+羣	羣	mapped
 羨	羨	kept
 義	義	kept
 羭	羭	kept
@@ -6876,7 +6876,7 @@
 葍	葍	kept
 葑	葑	kept
 葓	葓	kept
-著	著	kept
+著	着	mapped
 葚	葚	kept
 葛	葛	kept
 葠	葠	kept
@@ -6969,7 +6969,7 @@
 蔻	蔻	kept
 蔽	蔽	kept
 蔾	蔾	kept
-蔿	蒍	mapped
+蔿	蔿	mapped
 蕃	蕃	kept
 蕆	蕆	kept
 蕉	蕉	kept
@@ -7313,7 +7313,7 @@
 衁	衁	kept
 衃	衃	kept
 衄	衄	kept
-衆	眾	mapped
+衆	衆	mapped
 衈	衈	kept
 衊	衊	kept
 行	行	kept
@@ -7339,7 +7339,7 @@
 衲	衲	kept
 衵	衵	kept
 衷	衷	kept
-衹	衹	kept
+衹	只	mapped
 衺	衺	kept
 衻	衻	kept
 衽	衽	kept
@@ -7377,7 +7377,7 @@
 裁	裁	kept
 裂	裂	kept
 裊	裊	kept
-裏	裡	mapped
+裏	裏	mapped
 裒	裒	kept
 裓	裓	kept
 裔	裔	kept
@@ -7787,7 +7787,7 @@
 豆	豆	kept
 豈	豈	kept
 豉	豉	kept
-豊	豊	kept
+豊	豐	mapped
 豋	豋	kept
 豌	豌	kept
 豍	豍	kept
@@ -7996,7 +7996,7 @@
 踆	踆	kept
 踈	踈	kept
 踉	踉	kept
-踊	踴	mapped
+踊	踊	mapped
 踏	踏	kept
 踐	踐	kept
 踑	踑	kept
@@ -8227,7 +8227,7 @@
 迴	迴	kept
 迷	迷	kept
 迸	迸	kept
-迺	迺	kept
+迺	乃	mapped
 追	追	kept
 迾	迾	kept
 迿	迿	kept
@@ -8563,7 +8563,7 @@
 鉞	鉞	kept
 鉟	鉟	kept
 鉠	鉠	kept
-鉢	缽	mapped
+鉢	鉢	mapped
 鉤	鉤	kept
 鉦	鉦	kept
 鉷	鉷	kept
@@ -8805,7 +8805,7 @@
 阡	阡	kept
 阤	阤	kept
 阨	阨	kept
-阪	阪	kept
+阪	坂	mapped
 阫	阫	kept
 阬	阬	kept
 阮	阮	kept
@@ -8899,7 +8899,7 @@
 雌	雌	kept
 雍	雍	kept
 雎	雎	kept
-雑	雑	kept
+雑	雜	mapped
 雓	雓	kept
 雖	雖	kept
 雙	雙	kept
@@ -9026,7 +9026,7 @@
 鞾	靴	mapped
 鞿	鞿	kept
 韀	韀	kept
-韁	韁	kept
+韁	繮	mapped
 韂	韂	kept
 韄	韄	kept
 韅	韅	kept
@@ -9671,7 +9671,7 @@
 麥	麥	kept
 麧	麧	kept
 麩	麩	kept
-麪	麵	mapped
+麪	麪	mapped
 麮	麮	kept
 麰	麰	kept
 麴	麴	kept
@@ -9797,7 +9797,7 @@
 龜	龜	kept
 龞	龞	kept
 龠	龠	kept
-龢	龢	kept
+龢	和	mapped
 龣	龣	kept
 龥	籲	mapped
 𧻓	𧻓	kept
@@ -10112,7 +10112,7 @@
 𥽘	𥽘	kept
 𥽬	𥽬	kept
 𥿮	𥿮	kept
-𥿰	𥿰	kept
+𥿰	𦀉	mapped
 𦀚	𦀚	kept
 𦁐	𦁐	kept
 𦂄	𦂄	kept
@@ -10287,7 +10287,7 @@
 𨣧	𨣧	kept
 𨣨	𨣨	kept
 𨥂	𨥂	kept
-𨦃	𨦃	kept
+𨦃	䤪	mapped
 𨧫	𨧫	kept
 𨪆	𨪆	kept
 𨫏	𨫏	kept

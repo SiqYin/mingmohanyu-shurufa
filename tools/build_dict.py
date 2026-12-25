@@ -336,6 +336,60 @@ def make_normalizer(st, tw, graph, essay_w, sem=None, defs=None):
     return norm
 
 
+def build_oc_standard(st, ts, tw, hk, essay_w):
+    """再規範化到 Rime 官方繁體標準（OpenCC Standard Traditional）：
+    即 HKVariants / TWVariants 左側的統一標準字形（如 為→爲、群→羣、峰→峯、眾→衆、裡→裏、麵→麪），
+    並以 TSCharacters 處理眞→真、旣→既、卽→即、敎→教 等傳統異體（保護本身即為標準字者，如 才/參/著/聽）。
+    其餘港臺、吳語、雪螢、日本、簡體等標準由此標準再經 opencc/ 過濾器折合。
+    """
+    keys = set(tw) | set(hk)
+    st_targets = {x for vs in st.values() for x in vs}
+    protect = keys | st_targets
+    rev = {}
+    for d in (tw, hk):
+        for k, vs in d.items():
+            for v in vs:
+                if v not in protect:
+                    rev.setdefault(v, k)
+    extra_rev = {}
+    oc_dir = ROOT / "opencc"
+    for name in ("SWCharacters.txt", "SYCharacters.txt"):
+        fp = oc_dir / name
+        if not fp.exists():
+            continue
+        for line in fp.read_text(encoding="utf-8").splitlines():
+            q = line.split("\t")
+            if len(q) < 2 or len(q[0]) != 1:
+                continue
+            for v in q[1].split():
+                if len(v) == 1 and v != q[0] and v not in protect and v not in st:
+                    extra_rev.setdefault(v, q[0])
+
+    def canon(x):
+        seen = set()
+        while x not in seen:
+            seen.add(x)
+            if x in protect:
+                break
+            if x in rev:
+                x = rev[x]
+                continue
+            if x in extra_rev and essay_w.get(x, 0) < 1000:
+                x = extra_rev[x]
+                continue
+            t = ts.get(x)
+            if t:
+                targets = t if isinstance(t, (set, list, tuple)) else [t]
+                t0 = sorted(targets)[0] if targets else None
+                if t0 and t0 != x and t0 not in st and t0 not in protect and essay_w.get(x, 0) < 1000:
+                    x = t0
+                    continue
+            break
+        return x
+
+    return canon
+
+
 def weight_of(simp, ch):
     w = 500
     try:
@@ -361,6 +415,7 @@ def main():
     graph = build_graph(st, ts_list, hk, tw)
     sem, defs = load_unihan_extra()
     normalize = make_normalizer(st, tw, graph, essay_w, sem, defs)
+    oc_canon = build_oc_standard(st, ts_list, tw, hk, essay_w)
     norm_map = {}
     raw = SRC.read_text(encoding="utf-8-sig").splitlines()
     reader = csv.reader(raw, delimiter="\t")
@@ -383,7 +438,14 @@ def main():
             if not is_han(ch):
                 continue
             if ch not in norm_map:
-                norm_map[ch] = normalize(ch)
+                base, act = normalize(ch)
+                if base is not None:
+                    std = oc_canon(base)
+                    if std != base:
+                        act = "mapped"
+                    norm_map[ch] = (std, act)
+                else:
+                    norm_map[ch] = (None, act)
             std, act = norm_map[ch]
             if std is None:
                 continue
@@ -399,9 +461,9 @@ def main():
     ai_path = ROOT / "tools" / "ai_derived.tsv"
     if ai_path.exists():
         for r in csv.DictReader(ai_path.read_text(encoding="utf-8").splitlines(), delimiter="\t"):
-            ch = r["字"]
+            ch = oc_canon(r["字"])
             code = input_code(r["拼音"], int(r["调"]))
-            if (ch, code) in entries:
+            if (ch, code) in entries or (ch, code) in ai_entries:
                 continue
             ai_entries[(ch, code)] = (r["拼音"], 200)
 

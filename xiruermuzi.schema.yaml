@@ -39,12 +39,13 @@ switches:
     states: [半角, 全角]
   - name: ascii_punct
     states: [中文標點, 英文標點]
-  # 字形標準與 wugniu_suwu（蘇滬混合腔輸入法）完全一致，全部 OpenCC 標準原樣搬入：
-  # 0 漢字（詞庫原形）、1 吳語漢字（wugniu 預設，即大陸繁體/吳文用字標準，如 為→爲）、
-  # 2 香港漢字（t2hk）、3 臺灣漢字（t2tw）、4 日本漢字（t2jp）、5 汉字（t2s）、6 雪螢漢字（t2sy）
+  # 詞庫字頭全部規範為 Rime 官方繁體標準（OpenCC Standard Traditional，即 HK/TW/JP 變體表左側統一標準：
+  # 為→爲、群→羣、峰→峯、眾→衆、裡→裏、麵→麪、眞→真、旣→既、卽→即、敎→教…）；預設狀態 0 即此標準。
+  # 其餘標準全部原樣搬自 SiqYin/wugniu_suwu 的 OpenCC 設定，可在此選單切換：
+  # 1 吳語漢字、2 香港漢字（t2hk）、3 臺灣漢字（t2tw）、4 日本漢字（t2jp）、5 汉字（t2s）、6 雪螢漢字（t2sy）
   - options: [noop, varients_wy, variants_hk, trad_tw, varients_jp, simplification, varients_sy]
     states: [漢字, 吳語漢字, 香港漢字, 臺灣漢字, 日本漢字, 汉字, 雪螢漢字]
-    reset: 1
+    reset: 0
 
 engine:
   processors:

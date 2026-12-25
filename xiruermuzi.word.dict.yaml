@@ -405,6 +405,7 @@ sort: by_weight
 䤖	bau4	500
 䤥	guei3	500
 䤨	pi5	500
+䤪	do4	500
 䤬	so1	500
 䥈	mang3	500
 䥈	mu3	500
@@ -555,7 +556,6 @@ sort: by_weight
 乃	ngai3	100000
 乃	ngai4	100000
 久	gieu3	100000
-么	yau1	100000
 之	zhi1	100000
 乍	zha4	100000
 乎	hu2	100000
@@ -934,7 +934,6 @@ sort: by_weight
 偵	zheng4	99990
 偶	ngeu3	100000
 偷	teu1	100000
-偽	nguei4	99990
 傀	guei1	100000
 傀	guei3	100000
 傀	kuei3	100000
@@ -1011,6 +1010,7 @@ sort: by_weight
 僛	ki1	500
 僜	deng4	500
 僝	zhan3	500
+僞	nguei4	99990
 僤	dan4	490
 僤	shen3	490
 僥	giau1	99990
@@ -1442,6 +1442,8 @@ sort: by_weight
 匱	kuei4	19990
 匶	gieu4	500
 匹	pi5	100000
+匹	su1	100000
+匹	ya3	100000
 匼	ngan3	500
 匼	o5	500
 匽	yen4	500
@@ -1547,6 +1549,7 @@ sort: by_weight
 句	kyu2	100000
 另	ling4	100000
 叨	tau1	20000
+只	ki2	100000
 只	zhi3	100000
 叫	giau4	100000
 召	zhau4	100000
@@ -1772,6 +1775,7 @@ sort: by_weight
 啐	zu5	20000
 啑	sha5	500
 啑	za5	500
+啓	ki3	99990
 啕	tau2	20000
 啖	dan3	20000
 啗	dan4	500
@@ -1783,7 +1787,6 @@ sort: by_weight
 啞	nge5	99990
 啞	ya1	99990
 啞	ya3	99990
-啟	ki3	99990
 啻	chi4	20000
 啻	shi4	20000
 啼	ti2	100000
@@ -2020,6 +2023,7 @@ sort: by_weight
 圿	gia5	500
 址	zhi3	100000
 坁	zhi3	500
+坂	fan3	20000
 坄	yi5	500
 均	gyun1	100000
 均	yun4	100000
@@ -2275,8 +2279,6 @@ sort: by_weight
 夎	co4	500
 夏	hia3	100000
 夏	hia4	100000
-夐	hiung4	500
-夐	hyuen4	500
 夔	kuei2	20000
 夕	si5	100000
 外	vai4	100000
@@ -2513,7 +2515,6 @@ sort: by_weight
 婷	ting2	20000
 婺	vu4	20000
 婼	cho5	500
-婾	teu1	500
 婿	si4	100000
 媊	cien2	500
 媌	mau2	500
@@ -2533,7 +2534,7 @@ sort: by_weight
 媧	gua1	19990
 媧	guai1	19990
 媧	guo1	19990
-媯	guei1	19990
+媮	teu1	500
 媰	chu2	490
 媰	cu2	490
 媵	hing4	20000
@@ -2576,6 +2577,7 @@ sort: by_weight
 嫻	hien2	19990
 嫽	liau4	500
 嫿	hue5	490
+嬀	guei1	19990
 嬅	hua4	500
 嬈	niau3	19990
 嬈	rau2	19990
@@ -2863,7 +2865,7 @@ sort: by_weight
 峙	zhi3	100000
 峨	ngo2	100000
 峭	ciau4	100000
-峰	fung1	100000
+峯	fung1	99990
 峱	nau2	500
 峴	hien3	19990
 島	dau3	99990
@@ -3128,6 +3130,7 @@ sort: by_weight
 幸	hing3	100000
 幹	gan4	99990
 幹	han2	99990
+幺	yau1	20000
 幻	huan4	100000
 幼	yeu4	100000
 幽	yeu1	100000
@@ -3139,7 +3142,6 @@ sort: by_weight
 広	gueng1	500
 庇	bi4	100000
 庉	tun2	500
-床	chuang2	100000
 庋	gi3	20000
 庋	guei4	20000
 庌	ya3	500
@@ -3986,8 +3988,6 @@ sort: by_weight
 拘	gyu1	100000
 拙	gyue5	100000
 拙	zhue5	100000
-拚	bien4	99990
-拚	fuen4	99990
 招	kiau2	100000
 招	zhau1	100000
 拜	bai4	100000
@@ -4008,6 +4008,8 @@ sort: by_weight
 拸	chi3	500
 拹	hie5	500
 拻	buei4	500
+拼	bien4	100000
+拼	fuen4	100000
 拽	yi4	100000
 拾	gie5	100000
 拾	she5	100000
@@ -4015,7 +4017,7 @@ sort: by_weight
 持	chi2	100000
 挂	gua4	100000
 挃	zhe5	500
-挅	do3	500
+挆	do3	500
 指	zhi3	100000
 挈	ki4	20000
 挈	kie5	20000
@@ -4464,6 +4466,8 @@ sort: by_weight
 數	su3	99990
 數	su5	99990
 敹	liau2	500
+敻	hiung4	500
+敻	hyuen4	500
 敽	giau3	500
 斁	du4	500
 斁	yi5	500
@@ -4524,7 +4528,6 @@ sort: by_weight
 施	yi4	100000
 斿	yeu2	500
 旁	pang2	100000
-旂	ki2	99990
 旃	zhen1	20000
 旄	mau2	20000
 旅	lyu3	100000
@@ -5164,7 +5167,6 @@ sort: by_weight
 楝	lien4	20000
 楠	nan2	20000
 楠	ren2	20000
-楡	yeu2	500
 楣	mi2	20000
 楣	muei2	20000
 楣	mui2	20000
@@ -5194,8 +5196,8 @@ sort: by_weight
 楺	reu3	500
 概	gai4	100000
 概	hi4	100000
-榅	wen4	500
 榆	yau2	100000
+榆	yeu2	100000
 榆	yu2	100000
 榎	gia3	500
 榔	lang2	100000
@@ -5225,6 +5227,7 @@ sort: by_weight
 榱	shuai1	20000
 榱	shui1	20000
 榱	sui1	20000
+榲	wen4	490
 榲	yun4	490
 榴	lieu2	100000
 榶	tang2	500
@@ -5359,6 +5362,8 @@ sort: by_weight
 檍	yi5	500
 檎	kin2	20000
 檏	bu5	500
+檐	dan4	20000
+檐	yen2	20000
 檗	be5	20000
 檛	zha1	500
 檛	zhua1	500
@@ -5629,8 +5634,6 @@ sort: by_weight
 汕	shan4	100000
 汗	han2	100000
 汗	han4	100000
-汙	wa1	99990
-汙	wu4	99990
 汛	sin4	100000
 汜	sy3	20000
 汝	ru3	100000
@@ -5638,6 +5641,8 @@ sort: by_weight
 江	giang1	100000
 池	che5	100000
 池	chi2	100000
+污	wa1	100000
+污	wu4	100000
 汧	kien1	500
 汨	he5	20000
 汨	mi5	20000
@@ -5723,6 +5728,8 @@ sort: by_weight
 沿	yuen2	100000
 況	huang4	99990
 泂	hiung3	500
+泄	sie5	100000
+泄	yi4	100000
 泅	cieu2	100000
 泅	sieu2	100000
 泆	yi5	500
@@ -5742,7 +5749,6 @@ sort: by_weight
 泜	chi2	500
 泜	di3	500
 泜	zhi3	500
-泝	su4	99990
 泞	zhu3	100000
 泠	ling2	20000
 泡	pau1	100000
@@ -5788,8 +5794,6 @@ sort: by_weight
 洧	nguei3	20000
 洧	wei3	20000
 洨	hiau2	500
-洩	sie5	99990
-洩	yi4	99990
 洪	hung2	100000
 洫	hyu5	20000
 洭	kuang1	500
@@ -6034,7 +6038,6 @@ sort: by_weight
 湲	huan2	500
 湲	yuen2	500
 湳	nan3	500
-溈	guei1	19990
 溉	gai4	100000
 溉	gi4	100000
 溏	tang2	20000
@@ -6072,6 +6075,7 @@ sort: by_weight
 溺	ni5	100000
 溺	niau4	100000
 溺	ro5	100000
+溼	she5	99990
 溽	ru5	20000
 滀	chu5	500
 滁	chu2	100000
@@ -6184,7 +6188,6 @@ sort: by_weight
 漼	mui3	500
 漾	yang4	100000
 漿	ziang1	99990
-潀	cung2	500
 潁	ying3	19990
 潄	seu4	500
 潎	bi4	500
@@ -6199,6 +6202,7 @@ sort: by_weight
 潘	fan1	100000
 潘	puon1	100000
 潘	puon2	100000
+潙	guei1	19990
 潝	hi5	500
 潞	lu4	100000
 潠	sun4	500
@@ -6209,6 +6213,7 @@ sort: by_weight
 潦	lau2	100000
 潦	lau3	100000
 潦	lau4	100000
+潨	cung2	500
 潩	yi5	500
 潬	dan3	500
 潬	dan4	500
@@ -6295,7 +6300,6 @@ sort: by_weight
 濋	cu3	500
 濌	da5	500
 濔	ni3	500
-濕	she5	99990
 濘	ning3	99990
 濙	ying2	500
 濙	ying3	500
@@ -6400,7 +6404,6 @@ sort: by_weight
 灑	shai3	99990
 灑	shai4	99990
 灑	sien3	99990
-灔	yen4	500
 灕	li2	99990
 灘	tan1	99990
 灘	tan4	99990
@@ -6415,10 +6418,10 @@ sort: by_weight
 灨	gan3	500
 灨	gan4	500
 灨	gung4	500
+灩	yen4	19990
 火	ho3	100000
 火	huo3	100000
 灰	huei1	100000
-灶	zau4	100000
 灸	gieu3	100000
 灸	gieu4	100000
 灺	cie3	500
@@ -6441,10 +6444,6 @@ sort: by_weight
 炳	bing3	100000
 炷	zhu3	20000
 炷	zhu4	20000
-為	nguei2	99990
-為	nguei4	99990
-為	wei2	99990
-為	wei4	99990
 烋	hiau1	500
 烋	hieu1	500
 烏	wu1	99990
@@ -6629,6 +6628,10 @@ sort: by_weight
 爭	zeng1	99990
 爭	zheng1	99990
 爰	yuen2	20000
+爲	nguei2	99990
+爲	nguei4	99990
+爲	wei2	99990
+爲	wei4	99990
 爵	zio5	100000
 父	fu3	100000
 父	fu4	100000
@@ -6638,6 +6641,7 @@ sort: by_weight
 爻	yau2	20000
 爼	zhu3	500
 爾	yl3	99990
+牀	chuang2	99990
 牂	zang1	500
 牄	ciang1	500
 牆	ciang2	99990
@@ -7176,8 +7180,6 @@ sort: by_weight
 疆	kiang3	100000
 疇	cheu2	99990
 疊	die5	99990
-疋	su1	20000
-疋	ya3	20000
 疐	di4	500
 疐	zhi4	500
 疑	ni2	100000
@@ -7237,7 +7239,6 @@ sort: by_weight
 痱	buei3	20000
 痱	fi2	20000
 痱	fi4	20000
-痴	chi1	100000
 痷	ye5	500
 痻	huen1	500
 痼	gu4	20000
@@ -7297,6 +7298,7 @@ sort: by_weight
 癙	shu3	500
 癠	zi3	500
 癠	zi4	500
+癡	chi1	99990
 癢	yang3	99990
 癥	zhing1	99990
 癧	li5	19990
@@ -7468,8 +7470,9 @@ sort: by_weight
 眻	yang4	500
 眼	hen3	100000
 眼	yen3	100000
-眾	zhung1	99990
-眾	zhung4	99990
+着	chu2	100000
+着	zhu3	100000
+着	zhu4	100000
 睅	huan3	500
 睅	huon3	500
 睅	hyuen1	500
@@ -7502,7 +7505,6 @@ sort: by_weight
 睨	ni4	20000
 睨	yi4	20000
 睩	lu5	500
-睪	yi5	500
 睮	yu2	500
 睯	min3	500
 睲	sing4	500
@@ -7510,6 +7512,7 @@ sort: by_weight
 睻	hyuen1	500
 睼	ti2	500
 睽	kuei1	20000
+睾	yi5	20000
 瞀	meu2	20000
 瞀	meu4	20000
 瞀	vu4	20000
@@ -8040,12 +8043,11 @@ sort: by_weight
 竄	cuon4	99990
 竅	kiau4	99990
 竇	deu4	19990
+竈	zau4	99990
 竉	lung3	500
 竊	cie5	99990
 立	li5	100000
 竑	hung2	500
-竝	bing3	500
-竝	bing4	500
 竟	ging4	100000
 章	zhang1	100000
 竣	cyuen1	100000
@@ -8242,8 +8244,6 @@ sort: by_weight
 簫	siau1	19990
 簬	lu4	500
 簶	lu5	500
-簷	dan4	500
-簷	yen2	500
 簸	bo3	20000
 簸	bo4	20000
 簹	dang1	490
@@ -8305,7 +8305,6 @@ sort: by_weight
 粻	zhang1	500
 粼	lin2	20000
 粼	lin4	20000
-粽	zung4	20000
 精	zing1	100000
 糅	nieu4	20000
 糅	reu3	20000
@@ -8313,6 +8312,7 @@ sort: by_weight
 糈	so3	20000
 糈	su3	20000
 糈	syu1	20000
+糉	zung4	19990
 糒	bi4	500
 糕	gau1	100000
 糖	tang2	100000
@@ -8426,7 +8426,6 @@ sort: by_weight
 絇	kyu2	500
 絍	rin4	500
 結	gie5	99990
-絓	gua4	500
 絕	zyue5	99990
 絘	cy4	500
 絙	geng4	500
@@ -8694,6 +8693,7 @@ sort: by_weight
 繪	kuei4	99990
 繫	gi4	99990
 繭	gien3	99990
+繮	giang1	19990
 繯	hyuen3	19990
 繰	zau3	19990
 繲	giai4	500
@@ -8737,7 +8737,6 @@ sort: by_weight
 缸	gang1	100000
 缸	hiang2	100000
 缺	kyue5	100000
-缽	bo5	99990
 缾	ping2	500
 缿	hiang3	500
 罄	king4	20000
@@ -8812,7 +8811,7 @@ sort: by_weight
 羜	zhu3	500
 羝	di1	20000
 羞	sieu1	100000
-群	kyun2	100000
+羣	kyun2	99990
 羨	sien4	99990
 羨	yen3	99990
 羨	yen4	99990
@@ -9597,9 +9596,6 @@ sort: by_weight
 葑	fung1	20000
 葑	fung4	20000
 葓	hung2	500
-著	chu2	100000
-著	zhu3	100000
-著	zhu4	100000
 葚	shin3	20000
 葛	go5	100000
 葠	sen1	500
@@ -9626,8 +9622,6 @@ sort: by_weight
 葼	zung1	500
 葽	yau1	500
 蒂	di4	100000
-蒍	nguei3	490
-蒍	wei3	490
 蒐	seu1	99990
 蒑	yin1	500
 蒒	shi1	500
@@ -9733,6 +9727,8 @@ sort: by_weight
 蔽	fu5	100000
 蔽	fue5	100000
 蔾	li2	500
+蔿	nguei3	490
+蔿	wei3	490
 蕃	fan2	20000
 蕆	chen3	19990
 蕉	ciau2	100000
@@ -10218,6 +10214,8 @@ sort: by_weight
 衁	huang1	500
 衃	puei1	500
 衄	nu5	20000
+衆	zhung1	99990
+衆	zhung4	99990
 衈	yl4	500
 衊	mie5	99990
 行	hang2	100000
@@ -10265,7 +10263,6 @@ sort: by_weight
 衵	re5	500
 衷	zhung1	100000
 衷	zhung4	100000
-衹	ki2	500
 衺	sie2	500
 衻	ren2	500
 衽	rin3	20000
@@ -10311,6 +10308,7 @@ sort: by_weight
 裂	li4	100000
 裂	lie5	100000
 裊	niau3	19990
+裏	li3	99990
 裒	peu2	20000
 裓	ke5	500
 裔	yi4	100000
@@ -10324,7 +10322,6 @@ sort: by_weight
 裝	zhuang1	99990
 裞	shui4	500
 裟	sha1	20000
-裡	li3	99990
 裨	bi1	20000
 裨	pi2	20000
 裪	tau2	500
@@ -10884,13 +10881,13 @@ sort: by_weight
 豆	deu4	100000
 豈	ki3	99990
 豉	shi4	20000
-豊	li3	500
 豋	deng1	500
 豌	won1	100000
 豍	pi2	500
 豎	shu3	99990
 豏	hien3	500
 豐	fung1	99990
+豐	li3	99990
 豔	yen4	99990
 豕	shi3	20000
 豗	huei1	500
@@ -11154,6 +11151,7 @@ sort: by_weight
 踈	su1	500
 踉	liang2	20000
 踉	liang4	20000
+踊	yung3	100000
 踏	da5	100000
 踐	zien3	99990
 踑	gi1	500
@@ -11178,7 +11176,6 @@ sort: by_weight
 踧	di5	500
 踧	zu5	500
 踳	chun3	500
-踴	yung3	99990
 踵	zhung3	20000
 踶	di4	500
 踸	chin3	500
@@ -11483,7 +11480,6 @@ sort: by_weight
 迴	huei4	99990
 迷	mi2	100000
 迸	peng1	100000
-迺	nai3	500
 追	zhui1	100000
 迾	li4	500
 迿	syun2	500
@@ -11937,6 +11933,7 @@ sort: by_weight
 鉞	yue5	19990
 鉟	pi1	500
 鉠	yang1	500
+鉢	bo5	99990
 鉤	geu1	99990
 鉦	zhing1	19990
 鉶	hing2	490
@@ -12271,7 +12268,6 @@ sort: by_weight
 阤	zhi3	500
 阨	nge5	500
 阨	yai4	500
-阪	fan3	20000
 阫	puei2	500
 阬	keng1	500
 阮	ruen3	100000
@@ -12394,12 +12390,12 @@ sort: by_weight
 雍	yung1	100000
 雍	yung4	100000
 雎	zyu1	20000
-雑	ca5	500
 雓	yu2	500
 雖	sui1	99990
 雙	shuang1	99990
 雛	chu2	99990
 雛	cu2	99990
+雜	ca5	99990
 雜	za5	99990
 雞	gi1	99990
 離	li2	99990
@@ -12577,7 +12573,6 @@ sort: by_weight
 鞻	leu2	500
 鞿	gi1	500
 韀	zien1	500
-韁	giang1	19990
 韂	chen4	500
 韄	hue5	500
 韄	huo5	500
@@ -13426,10 +13421,10 @@ sort: by_weight
 麧	he5	500
 麧	hu5	500
 麩	fu2	19990
+麪	mien4	99990
 麮	gyu3	500
 麰	meu2	500
 麴	kiu5	99990
-麵	mien4	99990
 麷	fung1	500
 麷	fung4	500
 麻	ma2	100000
@@ -13585,8 +13580,6 @@ sort: by_weight
 龜	kieu1	99990
 龞	bie5	500
 龠	yo5	20000
-龢	ho2	500
-龢	huo2	500
 龣	gio5	500
 𧻓	beng4	500
 𠁊	shuang3	500
@@ -13918,7 +13911,7 @@ sort: by_weight
 𥽘	mie5	500
 𥽬	niang4	500
 𥿮	zhi4	500
-𥿰	do3	500
+𦀉	do3	500
 𦀚	ting1	500
 𦁐	kyue5	500
 𦂄	kiai1	500
@@ -14104,7 +14097,6 @@ sort: by_weight
 𨣧	zi4	500
 𨣨	lan4	500
 𨥂	gie5	500
-𨦃	do4	500
 𨧫	zhi4	500
 𨪆	gi3	500
 𨪆	ki2	500
@@ -15056,7 +15048,6 @@ sort: by_weight
 㛃	gie5	200
 㛄	yi1	200
 㛅	yl4	200
-㛆	do4	200
 㛇	zang1	200
 㛈	kau3	200
 㛉	yau4	200
@@ -19140,7 +19131,6 @@ sort: by_weight
 䖌	ni5	200
 䖍	kien2	200
 䖎	hia5	200
-䖏	chu4	200
 䖐	yin2	200
 䖑	mi5	200
 䖒	hi1	200
@@ -21413,6 +21403,7 @@ sort: by_weight
 丷	min2	200
 丼	dan3	200
 丽	li4	200
+举	yu2	200
 丿	pie5	200
 丿	yi4	200
 乀	fu5	200
@@ -21671,7 +21662,6 @@ sort: by_weight
 倛	ki4	200
 倝	gan4	200
 倠	zhui1	200
-値	zhi4	200
 倧	zung1	200
 倯	sung1	200
 倲	dung1	200
@@ -21719,7 +21709,6 @@ sort: by_weight
 偱	syun1	200
 偳	duon1	200
 偳	tuon1	200
-偸	teu1	200
 偹	bi4	200
 偺	zan3	200
 偼	zie5	200
@@ -21833,9 +21822,6 @@ sort: by_weight
 兂	zin1	200
 兎	tu4	200
 兏	chang2	200
-児	yl2	200
-兑	rui4	200
-兑	tui4	200
 兓	cin1	200
 兘	shi3	200
 兙	ke5	200
@@ -21996,7 +21982,6 @@ sort: by_weight
 勀	ke5	200
 勂	hau2	200
 勄	min3	200
-勅	che5	200
 勆	lang2	200
 勈	yung3	200
 勊	ke5	200
@@ -22061,17 +22046,10 @@ sort: by_weight
 卂	zhui4	200
 卄	nien4	200
 卄	re5	200
-卆	zu5	200
 卋	shi4	200
 卌	si5	200
 卍	van4	200
 卐	van4	200
-単	chen2	200
-単	dan1	200
-単	shen2	200
-単	shen3	200
-単	shen4	200
-単	zhen4	200
 卙	zhe5	200
 卙	zi5	200
 卛	gyuen4	200
@@ -22079,7 +22057,6 @@ sort: by_weight
 卟	ki3	200
 卡	ke5	200
 卥	si1	200
-卧	ngo4	200
 卨	sie5	200
 卩	zie5	200
 卪	lui3	200
@@ -22092,7 +22069,6 @@ sort: by_weight
 卶	shi4	200
 卹	syu5	200
 卻	gio5	200
-卽	zi5	200
 卾	nio5	200
 厀	si5	200
 厁	sie2	200
@@ -22124,7 +22100,6 @@ sort: by_weight
 厰	chang4	200
 厱	kien1	200
 厱	kien3	200
-厳	yen2	200
 厴	yen3	200
 厵	yuen2	200
 厶	sy1	200
@@ -22135,8 +22110,8 @@ sort: by_weight
 厾	du5	200
 叀	cyuen4	200
 叀	zhuen1	200
-叁	san1	200
 叄	can1	200
+叄	san1	200
 叄	sen1	200
 叅	can1	200
 叅	can4	200
@@ -22153,7 +22128,6 @@ sort: by_weight
 叒	ro5	200
 叓	shi4	200
 叕	zhue5	200
-叚	gia3	200
 叜	seu3	200
 叝	gi5	200
 叞	nguei4	200
@@ -22274,7 +22248,6 @@ sort: by_weight
 咯	lo5	200
 咰	shu5	200
 咱	zan3	200
-咲	siau4	200
 咳	hai2	200
 咳	ke5	200
 咴	huei1	200
@@ -22357,7 +22330,6 @@ sort: by_weight
 唻	lai2	200
 唻	zhai3	200
 唽	si5	200
-唿	hu5	200
 啀	yai2	200
 啂	neu3	200
 啃	ken3	200
@@ -22401,7 +22373,6 @@ sort: by_weight
 喂	nguei4	200
 喂	wei4	200
 喅	yiu5	200
-喆	zhe5	200
 喇	la5	200
 喌	zheu1	200
 喌	zhu5	200
@@ -22415,7 +22386,6 @@ sort: by_weight
 喗	yun3	200
 喛	huon4	200
 喛	hyuen1	200
-喞	zi5	200
 喠	chung3	200
 喠	zhung3	200
 喡	wei2	200
@@ -22425,7 +22395,6 @@ sort: by_weight
 喢	che5	200
 喢	she5	200
 喥	do5	200
-喩	yu4	200
 喯	puen1	200
 喰	can1	200
 喱	li2	200
@@ -22437,6 +22406,7 @@ sort: by_weight
 喸	fu3	200
 喹	kuei2	200
 喺	hi3	200
+喻	yu4	200
 喼	kie5	200
 喿	sau4	200
 嗀	hio5	200
@@ -22651,30 +22621,29 @@ sort: by_weight
 囦	yuen1	200
 囨	pien1	200
 囩	yun2	200
+囪	co1	200
 囫	hu5	200
 囬	huei2	200
 囬	huei4	200
 囯	gue5	200
-囱	co1	200
-囱	cung1	200
 囲	tung1	200
 図	tu2	200
 囶	gue5	200
 囸	re5	200
-囻	gue5	200
 囼	tai1	200
+国	gue5	200
 圀	gue5	200
 圁	yin2	200
 圂	huen4	200
 圄	yu3	200
 圅	han2	200
 圇	lun2	200
+圈	kyuen1	200
 圌	chuen2	200
 圌	chui2	200
 圎	syuen2	200
 圎	yun2	200
 圎	yun4	200
-圏	kyuen1	200
 圐	mien2	200
 圑	fu4	200
 圔	ya5	200
@@ -22705,7 +22674,6 @@ sort: by_weight
 圷	hia4	200
 圸	shan1	200
 圼	nie5	200
-坂	fan3	200
 坃	hyuen1	200
 坅	gin3	200
 坆	fuen2	200
@@ -22833,9 +22801,10 @@ sort: by_weight
 埲	pung3	200
 埳	kan3	200
 埶	yi4	200
+埼	ki1	200
 埼	ki2	200
+埼	ki3	200
 埾	zyu4	200
-堃	kuen1	200
 堌	gu4	200
 堍	tu4	200
 堎	leng4	200
@@ -22989,6 +22958,7 @@ sort: by_weight
 夀	tau2	200
 夁	yi5	200
 夂	zhi3	200
+处	chu4	200
 夅	hiang2	200
 夈	zhai1	200
 変	bien4	200
@@ -23273,10 +23243,8 @@ sort: by_weight
 媦	yi4	200
 媨	zieu4	200
 媩	hu2	200
-媪	ngau3	200
 媫	zie5	200
 媬	bau3	200
-媮	teu1	200
 媮	yu2	200
 媱	yau2	200
 媲	pi4	200
@@ -23654,7 +23622,6 @@ sort: by_weight
 崯	yin2	200
 崰	zy1	200
 崲	huang2	200
-崳	yu2	200
 崴	yai1	200
 崷	cieu2	200
 崸	tun2	200
@@ -23751,7 +23718,6 @@ sort: by_weight
 巆	ying2	200
 巈	giu5	200
 巊	ying3	200
-巌	yen2	200
 巎	nau2	200
 巏	guon4	200
 巐	chau3	200
@@ -23774,7 +23740,6 @@ sort: by_weight
 巷	hiang4	200
 巸	yi2	200
 巺	sun4	200
-巻	gyuen3	200
 巼	ba1	200
 巿	fu5	200
 帀	za5	200
@@ -23903,8 +23868,6 @@ sort: by_weight
 弻	bi5	200
 弽	hie5	200
 弽	she5	200
-弾	dan4	200
-弾	tan2	200
 弿	gien3	200
 彁	go1	200
 彂	fa5	200
@@ -23985,7 +23948,6 @@ sort: by_weight
 忥	hi4	200
 忦	gia5	200
 忬	yu4	200
-忰	cui4	200
 忱	shin2	200
 忴	kien2	200
 忴	kin2	200
@@ -24066,12 +24028,13 @@ sort: by_weight
 悡	li2	200
 悤	sy1	200
 悥	yi4	200
-悦	yue5	200
 悧	li2	200
 您	nai3	200
 悩	nau3	200
 悪	o5	200
+悫	kio5	200
 悳	de5	200
+悴	cui4	200
 悿	tien3	200
 惀	lun2	200
 惀	zhun3	200
@@ -24147,7 +24110,6 @@ sort: by_weight
 慜	min3	200
 慞	zhang1	200
 慡	siang3	200
-慤	kio5	200
 慦	gieu4	200
 慩	lien2	200
 慪	ngeu3	200
@@ -24204,7 +24166,6 @@ sort: by_weight
 懛	zhai1	200
 懝	ngai4	200
 懝	ni5	200
-懡	mo3	200
 懤	cheu2	200
 懤	dau3	200
 懤	zheu4	200
@@ -24233,15 +24194,12 @@ sort: by_weight
 戡	zhin3	200
 戤	gai4	200
 戥	deng3	200
-戦	zhen4	200
 戧	zhuang1	200
 戫	yiu5	200
 戱	hi1	200
 戱	hi4	200
 戲	hu1	200
 戳	cho5	200
-户	hu3	200
-戸	hu3	200
 戹	nge5	200
 戻	ti4	200
 戼	mau3	200
@@ -24349,7 +24307,6 @@ sort: by_weight
 拼	ping1	200
 挀	bi5	200
 挄	kuo5	200
-挆	do3	200
 挊	lung4	200
 挋	zhin4	200
 挎	ku1	200
@@ -24397,8 +24354,6 @@ sort: by_weight
 捚	zhai1	200
 捛	lyu3	200
 捜	seu1	200
-捝	do5	200
-捝	to5	200
 捠	beng1	200
 捤	wei3	200
 捥	won4	200
@@ -24468,15 +24423,10 @@ sort: by_weight
 揰	co4	200
 揰	dung3	200
 揶	ye2	200
-揸	cha2	200
-揸	zha1	200
 揹	buei4	200
 揺	yau4	200
 揻	wei1	200
 揼	dan3	200
-揾	wo5	200
-揾	yun3	200
-揾	zhun4	200
 搃	chan2	200
 搆	geu4	200
 搇	kin4	200
@@ -24513,6 +24463,8 @@ sort: by_weight
 搲	wa4	200
 搳	hia5	200
 搳	kia5	200
+搵	wo5	200
+搵	yun3	200
 搵	zhun4	200
 搸	zin1	200
 搹	ge5	200
@@ -24543,7 +24495,9 @@ sort: by_weight
 摠	zung3	200
 摢	chu1	200
 摢	hu4	200
+摣	cha2	200
 摣	na2	200
+摣	zha1	200
 摤	ciang3	200
 摨	nai2	200
 摪	ziang1	200
@@ -24609,7 +24563,6 @@ sort: by_weight
 擤	ceng4	200
 擥	lan3	200
 擦	ca5	200
-擧	yu2	200
 擨	ye2	200
 擩	neu4	200
 擩	ru3	200
@@ -24668,7 +24621,6 @@ sort: by_weight
 敇	ce5	200
 敊	chu5	200
 敋	go5	200
-敍	syu3	200
 敐	shin2	200
 敐	zhin3	200
 敒	chin1	200
@@ -24677,7 +24629,6 @@ sort: by_weight
 敒	shin1	200
 敒	zhin4	200
 敓	do5	200
-敚	do5	200
 敟	dien3	200
 敠	do5	200
 敠	zyue5	200
@@ -24696,7 +24647,6 @@ sort: by_weight
 敯	min3	200
 敱	zhi3	200
 敺	ngeu3	200
-敻	hiung4	200
 敼	ki3	200
 敾	shen4	200
 敿	giau3	200
@@ -24740,7 +24690,6 @@ sort: by_weight
 无	vu2	200
 旡	gi4	200
 旡	zin1	200
-旣	gi4	200
 旤	ho3	200
 旨	zhi3	200
 旪	hie5	200
@@ -24843,6 +24792,7 @@ sort: by_weight
 暣	ki4	200
 暤	hau3	200
 暥	yen4	200
+暨	gi5	200
 暪	muon3	200
 暬	nie5	200
 暭	hau3	200
@@ -24857,8 +24807,6 @@ sort: by_weight
 暽	lin2	200
 暿	hi1	200
 暿	hi3	200
-曁	gi4	200
-曁	gi5	200
 曂	hang4	200
 曆	li5	200
 曊	fi1	200
@@ -24888,7 +24836,6 @@ sort: by_weight
 曱	yue5	200
 曳	yi4	200
 曶	hu5	200
-曺	cau2	200
 曻	chuen3	200
 曽	ceng1	200
 朁	can3	200
@@ -24925,6 +24872,7 @@ sort: by_weight
 杋	fan2	200
 杋	fung1	200
 杍	zy3	200
+村	tun2	200
 杒	rin4	200
 杔	ze5	200
 杘	chi4	200
@@ -24957,6 +24905,7 @@ sort: by_weight
 枛	zhau4	200
 枟	tan2	200
 枠	zu5	200
+枡	gie5	200
 枡	shing1	200
 枤	di4	200
 枦	lu2	200
@@ -24964,10 +24913,6 @@ sort: by_weight
 枬	nan2	200
 枮	sien1	200
 枮	zhin1	200
-枱	sy2	200
-枱	sy3	200
-枱	yi2	200
-枴	giai3	200
 枺	muei4	200
 枼	ye5	200
 枽	nie5	200
@@ -24993,6 +24938,7 @@ sort: by_weight
 柟	yen2	200
 柡	yung3	200
 查	cha2	200
+查	chai2	200
 查	zha1	200
 柦	dan3	200
 柨	bu4	200
@@ -25000,9 +24946,7 @@ sort: by_weight
 柪	yau1	200
 柪	yau4	200
 柸	buei1	200
-査	cha2	200
-査	chai2	200
-査	zha1	200
+柺	giai3	200
 柾	gieu4	200
 栁	lieu3	200
 栂	muei2	200
@@ -25043,17 +24987,13 @@ sort: by_weight
 桍	ku1	200
 桏	kiung2	200
 桒	sang1	200
-桕	gieu3	200
 桖	hyue5	200
-桗	do1	200
-桗	do4	200
 桘	chui2	200
 桙	meu2	200
 桙	yu2	200
 桚	za5	200
 桛	lung4	200
 桜	ying1	200
-桝	gie5	200
 桞	lieu3	200
 桟	zhan3	200
 桪	sin2	200
@@ -25286,7 +25226,6 @@ sort: by_weight
 槣	guei1	200
 槤	lien2	200
 槦	yung2	200
-槪	gai4	200
 槫	chuen2	200
 槫	tuon2	200
 槬	hua4	200
@@ -25416,7 +25355,10 @@ sort: by_weight
 檫	cha5	200
 檬	mung2	200
 檭	yin2	200
+檯	sy2	200
+檯	sy3	200
 檯	tai2	200
+檯	yi2	200
 檰	mien2	200
 檱	gi1	200
 檲	tuon2	200
@@ -25649,7 +25591,6 @@ sort: by_weight
 氯	lu5	200
 氰	cing1	200
 氱	yang2	200
-氲	yun1	200
 氵	mi3	200
 氵	zi5	200
 氹	tan3	200
@@ -25717,7 +25658,6 @@ sort: by_weight
 沯	za5	200
 沰	to5	200
 沲	to2	200
-沵	mi2	200
 沶	yi2	200
 沷	fa5	200
 沺	tien2	200
@@ -25823,6 +25763,7 @@ sort: by_weight
 涙	lui4	200
 涜	du5	200
 涥	heng1	200
+涩	se5	200
 涭	sheu3	200
 涮	shan4	200
 涰	zhue5	200
@@ -25865,7 +25806,6 @@ sort: by_weight
 淯	yiu5	200
 淲	cieu2	200
 淴	wo5	200
-淸	cing1	200
 淽	zhi3	200
 淾	ngan3	200
 淿	bo5	200
@@ -25974,7 +25914,6 @@ sort: by_weight
 溹	si5	200
 溹	so5	200
 溻	ta5	200
-溼	she5	200
 溾	huei3	200
 溾	yai1	200
 溿	puon4	200
@@ -26002,12 +25941,9 @@ sort: by_weight
 漀	king3	200
 漃	zi5	200
 漈	zi4	200
-漋	lung2	200
 漌	gin3	200
 漍	gue5	200
 漐	che5	200
-漑	gai4	200
-漑	gi4	200
 漒	kiang2	200
 漓	li2	200
 漖	giau4	200
@@ -26029,7 +25965,6 @@ sort: by_weight
 漹	yen2	200
 漹	yen4	200
 漽	ti2	200
-潀	zhung1	200
 潂	hung2	200
 潃	sieu1	200
 潅	guon4	200
@@ -26049,6 +25984,7 @@ sort: by_weight
 潡	dun3	200
 潥	su5	200
 潧	zin1	200
+潨	zhung1	200
 潪	zhe5	200
 潪	zhi4	200
 潫	wan1	200
@@ -26065,7 +26001,6 @@ sort: by_weight
 潻	shu3	200
 潽	pu3	200
 潿	yi2	200
-澁	se5	200
 澂	ching2	200
 澃	ging4	200
 澊	cun1	200
@@ -26101,6 +26036,7 @@ sort: by_weight
 濏	se5	200
 濐	zhu3	200
 濓	lien2	200
+濔	mi2	200
 濖	shu4	200
 濗	mi5	200
 濚	ying2	200
@@ -26187,7 +26123,6 @@ sort: by_weight
 灦	hien3	200
 灦	hien4	200
 灧	yen4	200
-灩	yen4	200
 灪	yiu5	200
 灬	biau1	200
 灮	guang1	200
@@ -26208,7 +26143,6 @@ sort: by_weight
 炇	po5	200
 炈	yu5	200
 炋	puei1	200
-炌	kiai4	200
 炍	puon4	200
 炏	kiai4	200
 炐	ziang4	200
@@ -26317,7 +26251,6 @@ sort: by_weight
 焑	yen1	200
 焒	lyu3	200
 焓	han2	200
-焔	yen4	200
 焗	giu5	200
 焛	lin4	200
 焝	huen4	200
@@ -26361,7 +26294,6 @@ sort: by_weight
 煈	fung4	200
 煉	lan4	200
 煉	lien4	200
-煊	hyuen1	200
 煋	sing1	200
 煍	ziau3	200
 煐	ying1	200
@@ -26369,6 +26301,7 @@ sort: by_weight
 煔	shen4	200
 煔	tien4	200
 煕	hi1	200
+煖	hyuen1	200
 煗	nuon3	200
 煘	tien2	200
 煚	giung3	200
@@ -26538,7 +26471,6 @@ sort: by_weight
 牑	bien1	200
 牓	bang3	200
 牔	bo5	200
-牕	co1	200
 牖	yeu3	200
 牞	gieu1	200
 牠	ta1	200
@@ -26707,7 +26639,6 @@ sort: by_weight
 獞	tung2	200
 獟	yau4	200
 獡	sho5	200
-獣	sheu4	200
 獤	dun1	200
 獦	go5	200
 獦	lie5	200
@@ -26925,7 +26856,7 @@ sort: by_weight
 甛	tien2	200
 甞	shang2	200
 甠	cing2	200
-産	shan3	200
+產	shan3	200
 甦	su1	200
 甧	shin1	200
 甩	shui1	200
@@ -26934,6 +26865,7 @@ sort: by_weight
 甴	zha5	200
 甶	fi4	200
 甶	fu5	200
+画	hue5	200
 甼	ting3	200
 甽	gyuen3	200
 甽	syun2	200
@@ -26968,7 +26900,6 @@ sort: by_weight
 畮	meu3	200
 畲	she1	200
 畳	die5	200
-畵	hue5	200
 畺	giang1	200
 畻	shing2	200
 畾	lui2	200
@@ -26997,7 +26928,6 @@ sort: by_weight
 疦	hyue5	200
 疧	ki2	200
 疨	hia1	200
-疩	cui4	200
 疪	bi4	200
 疰	zhu4	200
 疱	pau4	200
@@ -27038,8 +26968,8 @@ sort: by_weight
 痵	zhui4	200
 痶	tien3	200
 痸	chi4	200
+痹	bi1	200
 痹	bi4	200
-痺	bi1	200
 痽	dui1	200
 瘂	ya3	200
 瘄	cu4	200
@@ -27195,9 +27125,6 @@ sort: by_weight
 眳	ming3	200
 眽	me5	200
 眿	me5	200
-着	chu2	200
-着	zhu3	200
-着	zhu4	200
 睂	mi2	200
 睃	cyun4	200
 睃	zyuen1	200
@@ -27321,7 +27248,6 @@ sort: by_weight
 砐	o5	200
 砒	pi1	200
 砓	zhe5	200
-砕	sui4	200
 砘	dun3	200
 砙	wa3	200
 砛	gien1	200
@@ -27408,9 +27334,6 @@ sort: by_weight
 碍	ngai4	200
 碐	leng2	200
 碐	ling2	200
-碕	ki1	200
-碕	ki2	200
-碕	ki3	200
 碖	lun4	200
 碖	zhun3	200
 碘	dien3	200
@@ -27592,7 +27515,6 @@ sort: by_weight
 秐	yun2	200
 秓	zhi1	200
 秗	yu4	200
-秘	bi4	200
 秙	ku4	200
 秚	buon3	200
 秛	pi1	200
@@ -27621,7 +27543,6 @@ sort: by_weight
 稁	gau3	200
 稆	lyu3	200
 稉	geng1	200
-税	shui4	200
 稐	guen3	200
 稐	zhun3	200
 稓	zo5	200
@@ -27636,12 +27557,12 @@ sort: by_weight
 稨	bien1	200
 稩	gi4	200
 稪	fu5	200
-稲	dau4	200
 稴	hien2	200
 稴	lien3	200
 稴	lien4	200
 稵	zieu1	200
 稵	zy1	200
+稻	dau4	200
 稾	gau3	200
 稾	kau4	200
 穁	rung2	200
@@ -27890,7 +27811,6 @@ sort: by_weight
 簊	gi1	200
 簌	su5	200
 簐	nien3	200
-簑	so1	200
 簒	cuon4	200
 簓	diau1	200
 簔	so1	200
@@ -27953,7 +27873,6 @@ sort: by_weight
 粇	kang1	200
 粈	reu3	200
 粊	bi4	200
-粋	cui4	200
 粌	yin3	200
 粍	ze5	200
 粎	mi3	200
@@ -27973,7 +27892,6 @@ sort: by_weight
 粠	hung2	200
 粡	tung2	200
 粣	san3	200
-粧	zhuang1	200
 粨	be5	200
 粩	lau3	200
 粫	yl2	200
@@ -27986,6 +27904,7 @@ sort: by_weight
 粶	lu5	200
 粷	giu5	200
 粸	ki2	200
+粹	cui4	200
 粿	go3	200
 糀	hua1	200
 糂	san3	200
@@ -28021,12 +27940,10 @@ sort: by_weight
 糪	pe5	200
 糫	huan2	200
 糬	shu2	200
-糭	zung4	200
 糮	hien3	200
 糰	tuon2	200
 糱	nie5	200
 糳	zo5	200
-糵	nie5	200
 糸	mi5	200
 糺	gieu3	200
 糼	gung1	200
@@ -28072,7 +27989,6 @@ sort: by_weight
 絬	syue5	200
 絴	ciang2	200
 絵	huei4	200
-絶	zyue5	200
 絸	gien3	200
 絼	zhin3	200
 絽	lyu3	200
@@ -28103,7 +28019,6 @@ sort: by_weight
 綧	zhun3	200
 綨	ki2	200
 綩	yuen3	200
-綫	sien4	200
 綳	beng1	200
 綶	go3	200
 綹	lieu3	200
@@ -28186,7 +28101,6 @@ sort: by_weight
 繧	huen2	200
 繨	da5	200
 繬	se5	200
-繮	giang1	200
 繱	cung1	200
 繱	zung3	200
 繵	dan3	200
@@ -28238,6 +28152,7 @@ sort: by_weight
 罯	ngan3	200
 罯	o5	200
 罱	lan3	200
+罵	ma3	200
 罸	fa5	200
 羀	lieu3	200
 羃	mi5	200
@@ -28278,7 +28193,6 @@ sort: by_weight
 翂	fuen1	200
 翄	ki2	200
 翄	shi4	200
-翆	cui4	200
 翈	hia5	200
 翉	zhuen3	200
 翋	li5	200
@@ -28405,6 +28319,7 @@ sort: by_weight
 肹	hi5	200
 肼	zing3	200
 肽	tai4	200
+胁	hie5	200
 胂	chin1	200
 胂	shin1	200
 胅	die5	200
@@ -28446,7 +28361,6 @@ sort: by_weight
 胿	guei1	200
 胿	hi2	200
 脁	tiau1	200
-脇	hie5	200
 脈	me5	200
 脉	me5	200
 脋	hie5	200
@@ -28475,8 +28389,6 @@ sort: by_weight
 脭	ching2	200
 脮	nui3	200
 脮	tui3	200
-脱	do5	200
-脱	to5	200
 脲	niau4	200
 脳	nau3	200
 脴	pi3	200
@@ -28528,7 +28440,6 @@ sort: by_weight
 腷	bi5	200
 腺	sien4	200
 腼	mien3	200
-腽	wo5	200
 膀	pang2	200
 膁	kien3	200
 膃	wo5	200
@@ -28616,7 +28527,6 @@ sort: by_weight
 舔	tien3	200
 舕	tan4	200
 舗	pu1	200
-舘	guon4	200
 舙	yu3	200
 舚	tien1	200
 舚	tien4	200
@@ -28666,7 +28576,6 @@ sort: by_weight
 艬	chan2	200
 艬	zhan4	200
 艵	ping1	200
-艶	yen4	200
 艷	yen4	200
 艸	cau3	200
 艻	le5	200
@@ -28739,7 +28648,6 @@ sort: by_weight
 苿	mo5	200
 茉	mo5	200
 茊	zy1	200
-茋	zhi3	200
 茌	chi2	200
 茍	gi5	200
 茐	cung1	200
@@ -28950,7 +28858,6 @@ sort: by_weight
 葻	lan2	200
 葾	yuen1	200
 葿	mi2	200
-蒀	yun1	200
 蒁	yu5	200
 蒃	zhuen3	200
 蒄	guon1	200
@@ -28958,8 +28865,6 @@ sort: by_weight
 蒆	hyue1	200
 蒈	kiai3	200
 蒊	hua1	200
-蒍	hua2	200
-蒍	ngo2	200
 蒎	pai4	200
 蒏	ying2	200
 蒏	ying4	200
@@ -29080,6 +28985,8 @@ sort: by_weight
 蔵	zang1	200
 蔶	ze5	200
 蔸	deu1	200
+蔿	hua2	200
+蔿	ngo2	200
 蕀	gi5	200
 蕁	tan2	200
 蕂	shing4	200
@@ -29184,8 +29091,6 @@ sort: by_weight
 藰	lieu3	200
 藱	huei2	200
 藲	ngeu1	200
-藴	yun3	200
-藴	yun4	200
 藵	bau3	200
 藶	li5	200
 藷	shu4	200
@@ -29360,8 +29265,6 @@ sort: by_weight
 蜏	yeu4	200
 蜐	gie5	200
 蜔	tien2	200
-蜕	shui4	200
-蜕	tui4	200
 蜖	huei2	200
 蜛	gyu1	200
 蜝	ki2	200
@@ -29463,7 +29366,6 @@ sort: by_weight
 螩	tiau2	200
 螪	shang1	200
 螰	lu5	200
-螱	yi4	200
 螲	zhe5	200
 螴	chin2	200
 螴	chin3	200
@@ -29578,7 +29480,6 @@ sort: by_weight
 衘	hien2	200
 衚	hu2	200
 衜	dau4	200
-衞	nguei4	200
 衟	dau3	200
 衠	zhun1	200
 衦	gan3	200
@@ -29878,7 +29779,6 @@ sort: by_weight
 誟	hiau1	200
 誢	hien3	200
 誫	zhin4	200
-説	to5	200
 読	du5	200
 誮	hua2	200
 誯	chang4	200
@@ -30184,8 +30084,6 @@ sort: by_weight
 跘	puon2	200
 跙	zyu3	200
 跤	kiau1	200
-跥	do3	200
-跥	to3	200
 跩	shi4	200
 跭	hiang2	200
 跮	che5	200
@@ -30193,7 +30091,9 @@ sort: by_weight
 跰	beng4	200
 跰	pien2	200
 跴	zy3	200
+跺	do3	200
 跺	do4	200
+跺	to3	200
 跾	shu5	200
 跿	tu2	200
 踀	chu5	200
@@ -30220,7 +30120,6 @@ sort: by_weight
 踫	ping2	200
 踭	zheng1	200
 踮	dien3	200
-踰	yu2	200
 踱	do5	200
 踲	dun3	200
 踷	zha3	200
@@ -30284,8 +30183,6 @@ sort: by_weight
 躪	lin4	200
 躭	dan1	200
 躮	fuen1	200
-躰	ti3	200
-躱	do3	200
 躲	do3	200
 躴	lang2	200
 躵	rin3	200
@@ -30464,7 +30361,6 @@ sort: by_weight
 邡	fang4	200
 邤	hin1	200
 邥	shin3	200
-邨	tun2	200
 邩	ho3	200
 邫	bang1	200
 邭	gyu4	200
@@ -30544,7 +30440,6 @@ sort: by_weight
 酑	yu1	200
 酓	yen3	200
 酓	yen4	200
-酔	zui4	200
 酕	mau2	200
 酖	dan1	200
 酙	zhin1	200
@@ -30627,7 +30522,6 @@ sort: by_weight
 鈉	rui4	200
 鈊	cin4	200
 鈌	gyue5	200
-鈎	geu1	200
 鈑	ban3	200
 鈓	rin2	200
 鈓	zhin3	200
@@ -30789,8 +30683,6 @@ sort: by_weight
 鋪	pu4	200
 鋫	li2	200
 鋬	pan4	200
-鋭	dui4	200
-鋭	rui4	200
 鋮	shing2	200
 鋯	gau4	200
 鋰	li3	200
@@ -31135,7 +31027,7 @@ sort: by_weight
 閮	ting3	200
 閯	sha4	200
 閰	giu5	200
-閲	to5	200
+閱	to5	200
 閳	chen3	200
 閴	ki5	200
 閵	lin4	200
@@ -31147,8 +31039,6 @@ sort: by_weight
 闁	bau4	200
 闂	hung4	200
 闄	yau3	200
-闅	min2	200
-闅	vuen2	200
 闆	ban3	200
 闎	cyuen1	200
 闏	fung1	200
@@ -31160,6 +31050,8 @@ sort: by_weight
 闟	hi5	200
 闦	yin2	200
 闧	gyuen3	200
+阌	min2	200
+阌	vuen2	200
 阞	le5	200
 阢	nguei2	200
 阣	gai4	200
@@ -31186,13 +31078,13 @@ sort: by_weight
 陠	bu1	200
 陠	pu1	200
 陣	zhin4	200
-陥	han4	200
 陦	dau3	200
 陭	yi1	200
 陭	yi4	200
 陮	dui3	200
 陯	lun2	200
 陱	giu5	200
+陷	han4	200
 陹	shing1	200
 険	hien3	200
 陻	yin1	200
@@ -31292,7 +31184,6 @@ sort: by_weight
 靎	kin2	200
 靏	ho5	200
 靐	bing4	200
-靑	cing1	200
 靔	tien1	200
 靕	zhin1	200
 靗	ching4	200
@@ -31394,7 +31285,6 @@ sort: by_weight
 頹	tui2	200
 頺	tui2	200
 頼	lai4	200
-頽	tui2	200
 頾	zy1	200
 頿	zy1	200
 顀	chui2	200
@@ -31406,7 +31296,7 @@ sort: by_weight
 顈	hien3	200
 顈	kiung3	200
 顊	yi2	200
-顔	ngan2	200
+顏	ngan2	200
 顕	hien3	200
 顖	sin4	200
 顛	dien1	200
@@ -31523,6 +31413,7 @@ sort: by_weight
 饡	zan4	200
 饢	nang2	200
 馀	yu2	200
+馆	guon4	200
 馚	fuen2	200
 馛	bo5	200
 馜	ni3	200
@@ -31567,8 +31458,6 @@ sort: by_weight
 駚	ngang3	200
 駚	yang3	200
 駠	lieu2	200
-駡	ma3	200
-駡	ma4	200
 駤	zhi4	200
 駦	teng2	200
 駧	dung4	200
@@ -31607,7 +31496,6 @@ sort: by_weight
 騡	cyuen2	200
 騥	reu2	200
 騦	sy1	200
-騨	to2	200
 騪	seu1	200
 騫	kien1	200
 騮	lieu2	200
@@ -31707,7 +31595,6 @@ sort: by_weight
 鬪	deu4	200
 鬫	hien3	200
 鬬	deu4	200
-鬭	deu4	200
 鬮	gieu1	200
 鬮	gieu3	200
 鬰	yiu5	200
@@ -31889,7 +31776,6 @@ sort: by_weight
 鰘	shi4	200
 鰙	ro5	200
 鰚	syuen1	200
-鰛	wen1	200
 鰞	wu1	200
 鰟	fang2	200
 鰠	sau1	200
@@ -32940,6 +32826,7 @@ sort: by_weight
 𢢭	yu2	200
 𢢶	yi4	200
 𢣁	gung1	200
+𢣗	mo3	200
 𢣷	di5	200
 𢤦	dung3	200
 𢤹	wei2	200
@@ -33080,6 +32967,8 @@ sort: by_weight
 𣐿	yi1	200
 𣑁	chung4	200
 𣑐	diau4	200
+𣑫	do1	200
+𣑫	do4	200
 𣑯	tau2	200
 𣑲	buei4	200
 𣓌	gau1	200
@@ -33876,6 +33765,7 @@ sort: by_weight
 𧏾	ni5	200
 𧏿	zhu5	200
 𧐅	zyu1	200
+𧐇	yi4	200
 𧐢	hau2	200
 𧑐	shu5	200
 𧑐	yu5	200

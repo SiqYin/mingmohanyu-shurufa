@@ -722,7 +722,7 @@ local RAW = [==[
 㙴|chen|4|chén|chén4
 㙵|hu|2|hu|hu2
 㙶|tang|2|tang|tang2
-㙷|zhe|5|zhéq|zhéq5
+㙷|zhe|5|zheq|zheq5
 㙸|po|5|poq|poq5
 㙹|mung|2|mung|mung2
 㙺|kuei|2|kuei|kuei2
@@ -814,7 +814,6 @@ local RAW = [==[
 㛃|gie|5|giéq|giéq5
 㛄|yi|1|yi|yi1
 㛅|yl|4|yl|yl4
-㛆|do|4|do|do4
 㛇|zang|1|zang|zang1
 㛈|kau|3|kau|kau3
 㛉|yau|4|yau|yau4
@@ -5223,7 +5222,6 @@ local RAW = [==[
 䖌|ni|5|niq|niq5
 䖍|kien|2|kién|kién2
 䖎|hia|5|hiaq|hiaq5
-䖏|chu|4|chû|chû4
 䖐|yin|2|yin|yin2
 䖑|mi|5|miq|miq5
 䖒|hi|1|hi|hi1
@@ -6296,6 +6294,7 @@ local RAW = [==[
 䤨|pi|5|piq|piq5
 䤩|ze|5|zéq|zéq5
 䤪|do|3|do|do3
+䤪|do|4|do|do4
 䤫|chan|2|chan|chan2
 䤬|so|1|so|so1
 䤭|she|5|sheq|sheq5
@@ -7721,6 +7720,7 @@ local RAW = [==[
 丮|gi|5|giq|giq5
 丯|giai|4|giai|giai4
 丰|fung|1|fung|fung1
+丰|li|3|li|li3
 丱|wan|4|wan|wan4
 串|chuen|4|chuén|chuén4
 串|wan|4|wan|wan4
@@ -7748,6 +7748,7 @@ local RAW = [==[
 丽|li|4|li|li4
 举|gyu|3|gyu|gyu3
 举|gyu|4|gyu|gyu4
+举|yu|2|yu|yu2
 丿|pie|5|piéq|piéq5
 丿|yi|4|yi|yi4
 乀|fu|5|fuq|fuq5
@@ -7763,7 +7764,6 @@ local RAW = [==[
 乇|ze|5|zéq|zéq5
 么|mo|2|mo|mo2
 么|mo|3|mo|mo3
-么|yau|1|yau|yau1
 义|ni|4|ni|ni4
 义|yi|4|yi|yi4
 之|zhi|1|zhî|zhî1
@@ -8427,7 +8427,6 @@ local RAW = [==[
 倡|chang|4|chang|chang4
 倢|zie|5|ziéq|ziéq5
 倣|fang|3|fang|fang3
-値|zhi|4|zhî|zhî4
 倥|kung|1|kung|kung1
 倥|kung|3|kung|kung3
 倥|kung|4|kung|kung4
@@ -8542,7 +8541,6 @@ local RAW = [==[
 偵|zheng|4|zheng|zheng4
 偶|ngeu|3|ngeu|ngeu3
 偷|teu|1|teu|teu1
-偸|teu|1|teu|teu1
 偹|bi|4|bi|bi4
 偺|zan|3|zan|zan3
 偻|leu|2|leu|leu2
@@ -8550,7 +8548,6 @@ local RAW = [==[
 偻|lyu|3|lyu|lyu3
 偻|lyu|4|lyu|lyu4
 偼|zie|5|ziéq|ziéq5
-偽|nguei|4|nguei|nguei4
 偾|fuen|4|fuen|fuen4
 偿|chang|2|chang|chang2
 偿|shang|2|shang|shang2
@@ -8685,6 +8682,7 @@ local RAW = [==[
 僛|ki|1|ki|ki1
 僜|deng|4|deng|deng4
 僝|zhan|3|zhan|zhan3
+僞|nguei|4|nguei|nguei4
 僟|gi|1|gi|gi1
 僠|bo|1|bo|bo1
 僡|huei|4|huei|huei4
@@ -8849,7 +8847,6 @@ local RAW = [==[
 免|mien|3|mién|mién3
 兎|tu|4|tu|tu4
 兏|chang|2|chang|chang2
-児|yl|2|yl|yl2
 兑|rui|4|rui|rui4
 兑|tui|4|tui|tui4
 兒|ni|2|ni|ni2
@@ -9349,7 +9346,6 @@ local RAW = [==[
 勂|hau|2|hau|hau2
 勃|pu|5|puq|puq5
 勄|min|3|min|min3
-勅|che|5|cheq|cheq5
 勆|lang|2|lang|lang2
 勇|yung|3|yung|yung3
 勈|yung|3|yung|yung3
@@ -9486,6 +9482,8 @@ local RAW = [==[
 匷|gio|5|gioq|gioq5
 匸|hi|3|hi|hi3
 匹|pi|5|piq|piq5
+匹|su|1|su|su1
+匹|ya|3|ya|ya3
 区|kieu|1|kieu|kieu1
 区|kyu|1|kyu|kyu1
 区|ngeu|1|ngeu|ngeu1
@@ -9507,7 +9505,6 @@ local RAW = [==[
 卄|nien|4|nién|nién4
 卄|re|5|req|req5
 卅|sa|5|saq|saq5
-卆|zu|5|zuq|zuq5
 升|shing|1|shîng|shîng1
 午|ngu|3|ngu|ngu3
 午|wu|3|wu|wu3
@@ -9536,12 +9533,6 @@ local RAW = [==[
 单|zhen|4|zhén|zhén4
 卖|su|5|suq|suq5
 南|nan|2|nan|nan2
-単|chen|2|chén|chén2
-単|dan|1|dan|dan1
-単|shen|2|shén|shén2
-単|shen|3|shén|shén3
-単|shen|4|shén|shén4
-単|zhen|4|zhén|zhén4
 卙|zhe|5|zheq|zheq5
 卙|zi|5|ziq|ziq5
 博|bo|5|boq|boq5
@@ -9595,7 +9586,6 @@ local RAW = [==[
 卻|gio|5|gioq|gioq5
 卻|kio|5|kioq|kioq5
 卼|nguo|5|nguoq|nguoq5
-卽|zi|5|ziq|ziq5
 卾|nio|5|nioq|nioq5
 卿|king|1|king|king1
 厀|si|5|siq|siq5
@@ -9665,7 +9655,6 @@ local RAW = [==[
 厲|lai|4|lai|lai4
 厲|lie|5|liéq|liéq5
 厲|li|4|li|li4
-厳|yen|2|yén|yén2
 厴|yen|3|yén|yén3
 厵|yuen|2|yuén|yuén2
 厶|sy|1|sy|sy1
@@ -9683,7 +9672,6 @@ local RAW = [==[
 县|hyuen|4|hyuén|hyuén4
 叀|cyuen|4|cyuén|cyuén4
 叀|zhuen|1|zhuén|zhuén1
-叁|san|1|san|san1
 参|can|1|can|can1
 参|can|4|can|can4
 参|cen|1|cen|cen1
@@ -9699,6 +9687,7 @@ local RAW = [==[
 參|sen|1|sen|sen1
 參|shin|1|shîn|shîn1
 叄|can|1|can|can1
+叄|san|1|san|san1
 叄|sen|1|sen|sen1
 叅|can|1|can|can1
 叅|can|4|can|can4
@@ -9737,7 +9726,6 @@ local RAW = [==[
 受|shieu|3|shieu|shieu3
 变|bien|4|bién|bién4
 叙|syu|3|syu|syu3
-叚|gia|3|gia|gia3
 叛|puon|4|puon|puon4
 叜|seu|3|seu|seu3
 叝|gi|5|giq|giq5
@@ -9756,6 +9744,7 @@ local RAW = [==[
 叧|go|1|go|go1
 叨|tau|1|tau|tau1
 叩|keu|3|keu|keu3
+只|ki|2|ki|ki2
 只|zhe|5|zheq|zheq5
 只|zhi|3|zhî|zhî3
 叫|giau|4|giau|giau4
@@ -10048,7 +10037,6 @@ local RAW = [==[
 咯|lo|5|loq|loq5
 咰|shu|5|shûq|shûq5
 咱|zan|3|zan|zan3
-咲|siau|4|siau|siau4
 咳|hai|2|hai|hai2
 咳|ke|5|kéq|kéq5
 咴|huei|1|huei|huei1
@@ -10217,7 +10205,6 @@ local RAW = [==[
 唽|si|5|siq|siq5
 唾|chui|2|chui|chui2
 唾|to|4|to|to4
-唿|hu|5|huq|huq5
 啀|yai|2|yai|yai2
 啁|zhau|1|zhau|zhau1
 啂|neu|3|neu|neu3
@@ -10242,6 +10229,7 @@ local RAW = [==[
 啑|za|5|zaq|zaq5
 啒|gu|5|guq|guq5
 啒|hu|5|huq|huq5
+啓|ki|3|ki|ki3
 啔|ki|3|ki|ki3
 啕|tau|2|tau|tau2
 啖|dan|3|dan|dan3
@@ -10258,7 +10246,6 @@ local RAW = [==[
 啞|nge|5|ngéq|ngéq5
 啞|ya|1|ya|ya1
 啞|ya|3|ya|ya3
-啟|ki|3|ki|ki3
 啠|zhe|5|zhéq|zhéq5
 啡|zhai|3|zhai|zhai3
 啢|liang|3|liang|liang3
@@ -10305,7 +10292,6 @@ local RAW = [==[
 善|shen|3|shén|shén3
 善|shen|4|shén|shén4
 喅|yiu|5|yiuq|yiuq5
-喆|zhe|5|zhéq|zhéq5
 喇|la|5|laq|laq5
 喈|giai|1|giai|giai1
 喉|heu|2|heu|heu2
@@ -10336,7 +10322,6 @@ local RAW = [==[
 喜|hi|4|hi|hi4
 喝|ho|5|hoq|hoq5
 喝|yai|4|yai|yai4
-喞|zi|5|ziq|ziq5
 喟|kuai|4|kuai|kuai4
 喟|kuei|4|kuei|kuei4
 喠|chung|3|chung|chung3
@@ -10356,7 +10341,6 @@ local RAW = [==[
 喦|yen|2|yén|yén2
 喧|hyuen|1|hyuén|hyuén1
 喨|liang|4|liang|liang4
-喩|yu|4|yu|yu4
 喪|sang|1|sang|sang1
 喪|sang|4|sang|sang4
 喬|kiau|2|kiau|kiau2
@@ -10381,6 +10365,7 @@ local RAW = [==[
 喹|kuei|2|kuei|kuei2
 喺|hi|3|hi|hi3
 喻|yu|2|yu|yu2
+喻|yu|4|yu|yu4
 喼|kie|5|kiéq|kiéq5
 喾|ku|5|kuq|kuq5
 喿|sau|4|sau|sau4
@@ -10745,6 +10730,7 @@ local RAW = [==[
 囧|giung|3|giung|giung3
 囨|pien|1|pién|pién1
 囩|yun|2|yun|yun2
+囪|co|1|co|co1
 囪|cung|1|cung|cung1
 囫|hu|5|huq|huq5
 囬|huei|2|huei|huei2
@@ -10753,7 +10739,6 @@ local RAW = [==[
 囮|ngo|2|ngo|ngo2
 囯|gue|5|guéq|guéq5
 困|kuen|4|kuen|kuen4
-囱|co|1|co|co1
 囱|cung|1|cung|cung1
 囲|tung|1|tung|tung1
 図|tu|2|tu|tu2
@@ -10767,7 +10752,6 @@ local RAW = [==[
 囸|re|5|req|req5
 囹|ling|2|ling|ling2
 固|gu|4|gu|gu4
-囻|gue|5|guéq|guéq5
 囼|tai|1|tai|tai1
 国|gue|5|guéq|guéq5
 图|tu|2|tu|tu2
@@ -10784,6 +10768,7 @@ local RAW = [==[
 圇|lun|2|lun|lun2
 圈|gyuen|3|gyuén|gyuén3
 圈|gyuen|4|gyuén|gyuén4
+圈|kyuen|1|kyuén|kyuén1
 圉|yu|3|yu|yu3
 圉|yu|4|yu|yu4
 圊|cing|1|cing|cing1
@@ -10797,7 +10782,6 @@ local RAW = [==[
 圎|syuen|2|syuén|syuén2
 圎|yun|2|yun|yun2
 圎|yun|4|yun|yun4
-圏|kyuen|1|kyuén|kyuén1
 圐|mien|2|mién|mién2
 圑|fu|4|fu|fu4
 園|yuen|2|yuén|yuén2
@@ -11084,7 +11068,9 @@ local RAW = [==[
 基|ki|2|ki|ki2
 埻|zhun|3|zhûn|zhûn3
 埻|zhun|4|zhûn|zhûn4
+埼|ki|1|ki|ki1
 埼|ki|2|ki|ki2
+埼|ki|3|ki|ki3
 埽|sau|4|sau|sau4
 埾|zyu|4|zyu|zyu4
 埿|ni|2|ni|ni2
@@ -11096,7 +11082,6 @@ local RAW = [==[
 堁|kuo|4|kuo|kuo4
 堁|wo|4|wo|wo4
 堂|tang|2|tang|tang2
-堃|kuen|1|kuen|kuen1
 堄|ni|4|ni|ni4
 堄|yi|4|yi|yi4
 堅|gien|1|gién|gién1
@@ -11436,8 +11421,6 @@ local RAW = [==[
 夎|co|4|co|co4
 夏|hia|3|hia|hia3
 夏|hia|4|hia|hia4
-夐|hiung|4|hiung|hiung4
-夐|hyuen|4|hyuén|hyuén4
 夑|sie|5|siéq|siéq5
 夒|nau|2|nau|nau2
 夒|nung|2|nung|nung2
@@ -11949,7 +11932,6 @@ local RAW = [==[
 婻|nan|4|nan|nan4
 婼|cho|5|choq|choq5
 婽|gia|3|gia|gia3
-婾|teu|1|teu|teu1
 婿|si|4|si|si4
 媀|yu|4|yu|yu4
 媁|wei|3|wei|wei3
@@ -12020,7 +12002,6 @@ local RAW = [==[
 媬|bau|3|bau|bau3
 媮|teu|1|teu|teu1
 媮|yu|2|yu|yu2
-媯|guei|1|guei|guei1
 媰|chu|2|chu|chu2
 媰|cu|2|cu|cu2
 媱|yau|2|yau|yau2
@@ -12120,6 +12101,7 @@ local RAW = [==[
 嫽|liau|4|liau|liau4
 嫾|ling|2|ling|ling2
 嫿|hue|5|huéq|huéq5
+嬀|guei|1|guei|guei1
 嬁|deng|1|deng|deng1
 嬂|zhe|5|zheq|zheq5
 嬃|syu|1|syu|syu1
@@ -12762,6 +12744,7 @@ local RAW = [==[
 峬|bu|1|bu|bu1
 峭|ciau|4|ciau|ciau4
 峮|kyun|1|kyun|kyun1
+峯|fung|1|fung|fung1
 峰|fung|1|fung|fung1
 峱|nau|2|nau|nau2
 峲|li|3|li|li3
@@ -12838,7 +12821,6 @@ local RAW = [==[
 崰|zy|1|zy|zy1
 崱|ze|5|zéq|zéq5
 崲|huang|2|huang|huang2
-崳|yu|2|yu|yu2
 崴|yai|1|yai|yai1
 崵|ngang|2|ngang|ngang2
 崶|fung|1|fung|fung1
@@ -13033,7 +13015,6 @@ local RAW = [==[
 巋|kuei|1|kuei|kuei1
 巋|kuei|3|kuei|kuei3
 巋|kuei|4|kuei|kuei4
-巌|yen|2|yén|yén2
 巍|nguei|2|nguei|nguei2
 巎|nau|2|nau|nau2
 巏|guon|4|guon|guon4
@@ -13092,7 +13073,6 @@ local RAW = [==[
 巸|yi|2|yi|yi2
 巹|gin|3|gin|gin3
 巺|sun|4|sun|sun4
-巻|gyuen|3|gyuén|gyuén3
 巼|ba|1|ba|ba1
 巽|sun|4|sun|sun4
 巾|gin|1|gin|gin1
@@ -13259,6 +13239,7 @@ local RAW = [==[
 幸|hing|3|hing|hing3
 幹|gan|4|gan|gan4
 幹|han|2|han|han2
+幺|yau|1|yau|yau1
 幻|huan|4|huan|huan4
 幼|yeu|4|yeu|yeu4
 幽|yeu|1|yeu|yeu1
@@ -13524,8 +13505,6 @@ local RAW = [==[
 弼|bi|5|biq|biq5
 弽|hie|5|hiéq|hiéq5
 弽|she|5|shéq|shéq5
-弾|dan|4|dan|dan4
-弾|tan|2|tan|tan2
 弿|gien|3|gién|gién3
 彀|geu|4|geu|geu4
 彁|go|1|go|go1
@@ -13752,7 +13731,6 @@ local RAW = [==[
 忭|bien|4|bién|bién4
 忮|zhi|4|zhî|zhî4
 忯|ki|2|ki|ki2
-忰|cui|4|cui|cui4
 忱|shin|2|shîn|shîn2
 忲|tai|4|tai|tai4
 忳|tun|2|tun|tun2
@@ -14011,6 +13989,7 @@ local RAW = [==[
 悲|bi|1|bi|bi1
 悲|buei|1|buei|buei1
 悳|de|5|déq|déq5
+悴|cui|4|cui|cui4
 悴|zui|4|zui|zui4
 悵|chang|4|chang|chang4
 悶|muen|4|muen|muen4
@@ -14260,7 +14239,6 @@ local RAW = [==[
 慢|man|4|man|man4
 慣|guan|4|guan|guan4
 慣|guon|4|guon|guon4
-慤|kio|5|kioq|kioq5
 慥|cau|4|cau|cau4
 慦|gieu|4|gieu|gieu4
 慧|huei|4|huei|huei4
@@ -14424,7 +14402,6 @@ local RAW = [==[
 懟|zhui|4|zhui|zhui4
 懠|zi|1|zi|zi1
 懠|zi|4|zi|zi4
-懡|mo|3|mo|mo3
 懢|lan|4|lan|lan4
 懣|muon|3|muon|muon3
 懤|cheu|2|cheu|cheu2
@@ -14508,7 +14485,6 @@ local RAW = [==[
 戣|kuei|2|kuei|kuei2
 戤|gai|4|gai|gai4
 戥|deng|3|deng|deng3
-戦|zhen|4|zhén|zhén4
 戧|zhuang|1|zhuang|zhuang1
 戨|go|1|go|go1
 戩|zien|3|zién|zién3
@@ -14534,7 +14510,6 @@ local RAW = [==[
 戵|kyu|2|kyu|kyu2
 戶|hu|3|hu|hu3
 户|hu|3|hu|hu3
-戸|hu|3|hu|hu3
 戹|nge|5|ngéq|ngéq5
 戺|shi|3|shî|shî3
 戺|sy|3|sy|sy3
@@ -14769,8 +14744,6 @@ local RAW = [==[
 拘|gyu|1|gyu|gyu1
 拙|gyue|5|gyuéq|gyuéq5
 拙|zhue|5|zhuéq|zhuéq5
-拚|bien|4|bién|bién4
-拚|fuen|4|fuen|fuen4
 招|kiau|2|kiau|kiau2
 招|zhau|1|zhau|zhau1
 拜|bai|4|bai|bai4
@@ -14825,7 +14798,6 @@ local RAW = [==[
 挂|gua|4|gua|gua4
 挃|zhe|5|zheq|zheq5
 挄|kuo|5|kuoq|kuoq5
-挅|do|3|do|do3
 挆|do|3|do|do3
 指|zhi|3|zhî|zhî3
 挈|kie|5|kiéq|kiéq5
@@ -14947,8 +14919,6 @@ local RAW = [==[
 捚|zhai|1|zhai|zhai1
 捛|lyu|3|lyu|lyu3
 捜|seu|1|seu|seu1
-捝|do|5|doq|doq5
-捝|to|5|toq|toq5
 捞|lau|2|lau|lau2
 损|sun|3|sun|sun3
 捠|beng|1|beng|beng1
@@ -15160,16 +15130,11 @@ local RAW = [==[
 揵|gien|3|gién|gién3
 揵|kien|2|kién|kién2
 揶|ye|2|yé|yé2
-揸|cha|2|cha|cha2
-揸|zha|1|zha|zha1
 揹|buei|4|buei|buei4
 揺|yau|4|yau|yau4
 揻|wei|1|wei|wei1
 揼|dan|3|dan|dan3
 揽|lan|3|lan|lan3
-揾|wo|5|woq|woq5
-揾|yun|3|yun|yun3
-揾|zhun|4|zhûn|zhûn4
 搀|can|2|can|can2
 搀|cen|1|cen|cen1
 搀|chan|2|chan|chan2
@@ -15244,6 +15209,8 @@ local RAW = [==[
 搳|kia|5|kiaq|kiaq5
 搴|gien|3|gién|gién3
 搴|kien|1|kién|kién1
+搵|wo|5|woq|woq5
+搵|yun|3|yun|yun3
 搵|zhun|4|zhûn|zhûn4
 搶|chuang|3|chuang|chuang3
 搶|ciang|1|ciang|ciang1
@@ -15299,7 +15266,9 @@ local RAW = [==[
 摡|gai|4|gai|gai4
 摢|chu|1|chû|chû1
 摢|hu|4|hu|hu4
+摣|cha|2|cha|cha2
 摣|na|2|na|na2
+摣|zha|1|zha|zha1
 摤|ciang|3|ciang|ciang3
 摥|tang|4|tang|tang4
 摦|hua|4|hua|hua4
@@ -15472,7 +15441,6 @@ local RAW = [==[
 擤|ceng|4|ceng|ceng4
 擥|lan|3|lan|lan3
 擦|ca|5|caq|caq5
-擧|yu|2|yu|yu2
 擨|ye|2|yé|yé2
 擩|neu|4|neu|neu4
 擩|rui|2|rui|rui2
@@ -15613,7 +15581,6 @@ local RAW = [==[
 敊|chu|5|chuq|chuq5
 敋|go|5|goq|goq5
 敌|di|5|diq|diq5
-敍|syu|3|syu|syu3
 敏|min|3|min|min3
 敐|shin|2|shîn|shîn2
 敐|zhin|3|zhîn|zhîn3
@@ -15631,7 +15598,6 @@ local RAW = [==[
 敘|syu|3|syu|syu3
 教|giau|1|giau|giau1
 教|giau|4|giau|giau4
-敚|do|5|doq|doq5
 敛|lien|3|lién|lién3
 敜|nie|5|niéq|niéq5
 敝|bi|4|bi|bi4
@@ -15685,6 +15651,7 @@ local RAW = [==[
 敹|liau|2|liau|liau2
 敺|ngeu|3|ngeu|ngeu3
 敻|hiung|4|hiung|hiung4
+敻|hyuen|4|hyuén|hyuén4
 敼|ki|3|ki|ki3
 敽|giau|3|giau|giau3
 敾|shen|4|shén|shén4
@@ -15782,7 +15749,6 @@ local RAW = [==[
 斿|yeu|2|yeu|yeu2
 旀|yi|3|yi|yi3
 旁|pang|2|pang|pang2
-旂|ki|2|ki|ki2
 旃|zhen|1|zhén|zhén1
 旄|mau|2|mau|mau2
 旅|lyu|3|lyu|lyu3
@@ -15823,7 +15789,6 @@ local RAW = [==[
 旡|gi|4|gi|gi4
 旡|zin|1|zin|zin1
 既|gi|4|gi|gi4
-旣|gi|4|gi|gi4
 旤|ho|3|ho|ho3
 日|re|5|req|req5
 旦|dan|4|dan|dan4
@@ -16072,6 +16037,7 @@ local RAW = [==[
 暦|li|5|liq|liq5
 暧|ngai|4|ngai|ngai4
 暨|gi|4|gi|gi4
+暨|gi|5|giq|giq5
 暩|ci|4|ci|ci4
 暪|muon|3|muon|muon3
 暫|zan|4|zan|zan4
@@ -16101,8 +16067,6 @@ local RAW = [==[
 暿|hi|3|hi|hi3
 曀|yi|1|yi|yi1
 曀|yi|4|yi|yi4
-曁|gi|4|gi|gi4
-曁|gi|5|giq|giq5
 曂|hang|4|hang|hang4
 曃|dai|4|dai|dai4
 曄|nie|5|niéq|niéq5
@@ -16167,7 +16131,6 @@ local RAW = [==[
 曷|ho|5|hoq|hoq5
 書|shu|1|shû|shû1
 曹|cau|2|cau|cau2
-曺|cau|2|cau|cau2
 曻|chuen|3|chuén|chuén3
 曼|muon|2|muon|muon2
 曼|muon|4|muon|muon4
@@ -16268,6 +16231,7 @@ local RAW = [==[
 杀|shai|4|shai|shai4
 杀|sha|5|shaq|shaq5
 杁|rin|2|rîn|rîn2
+杂|ca|5|caq|caq5
 杂|za|5|zaq|zaq5
 权|kyuen|2|kyuén|kyuén2
 杄|cien|1|cién|cién1
@@ -16289,6 +16253,7 @@ local RAW = [==[
 材|cai|2|cai|cai2
 材|zai|1|zai|zai1
 村|cun|1|cun|cun1
+村|tun|2|tun|tun2
 杒|rin|4|rîn|rîn4
 杓|biau|1|biau|biau1
 杓|sho|5|shoq|shoq5
@@ -16402,6 +16367,7 @@ local RAW = [==[
 枞|zung|1|zung|zung1
 枟|tan|2|tan|tan2
 枠|zu|5|zuq|zuq5
+枡|gie|5|giéq|giéq5
 枡|shing|1|shîng|shîng1
 枢|chu|1|chû|chû1
 枢|ngeu|1|ngeu|ngeu1
@@ -16424,13 +16390,9 @@ local RAW = [==[
 枯|ku|1|ku|ku1
 枰|bing|4|bing|bing4
 枰|ping|2|ping|ping2
-枱|sy|2|sy|sy2
-枱|sy|3|sy|sy3
-枱|yi|2|yi|yi2
 枲|si|3|si|si3
 枳|gi|3|gi|gi3
 枳|zhi|3|zhî|zhî3
-枴|giai|3|giai|giai3
 枵|hiau|1|hiau|hiau1
 架|gia|4|gia|gia4
 枷|gia|1|gia|gia1
@@ -16500,6 +16462,7 @@ local RAW = [==[
 柣|die|5|diéq|diéq5
 柣|zhe|5|zheq|zheq5
 柤|zha|1|zha|zha1
+查|chai|2|chai|chai2
 查|cha|2|cha|cha2
 查|zha|1|zha|zha1
 柦|dan|3|dan|dan3
@@ -16529,10 +16492,8 @@ local RAW = [==[
 柷|chu|5|chuq|chuq5
 柸|buei|1|buei|buei1
 柹|shi|3|shî|shî3
+柺|giai|3|giai|giai3
 柺|guai|3|guai|guai3
-査|chai|2|chai|chai2
-査|cha|2|cha|cha2
-査|zha|1|zha|zha1
 柼|yeu|4|yeu|yeu4
 柽|ching|1|chîng|chîng1
 柾|gieu|4|gieu|gieu4
@@ -16651,17 +16612,13 @@ local RAW = [==[
 桓|huan|2|huan|huan2
 桓|huon|2|huon|huon2
 桔|gie|5|giéq|giéq5
-桕|gieu|3|gieu|gieu3
 桖|hyue|5|hyuéq|hyuéq5
-桗|do|1|do|do1
-桗|do|4|do|do4
 桘|chui|2|chui|chui2
 桙|meu|2|meu|meu2
 桙|yu|2|yu|yu2
 桚|za|5|zaq|zaq5
 桛|lung|4|lung|lung4
 桜|ying|1|ying|ying1
-桝|gie|5|giéq|giéq5
 桞|lieu|3|lieu|lieu3
 桟|zhan|3|zhan|zhan3
 桠|ya|1|ya|ya1
@@ -17014,7 +16971,6 @@ local RAW = [==[
 楟|ting|2|ting|ting2
 楠|nan|2|nan|nan2
 楠|ren|2|rén|rén2
-楡|yeu|2|yeu|yeu2
 楢|chau|3|chau|chau3
 楢|yeu|2|yeu|yeu2
 楣|mi|2|mi|mi2
@@ -17066,6 +17022,7 @@ local RAW = [==[
 榅|wen|4|wen|wen4
 榅|yun|4|yun|yun4
 榆|yau|2|yau|yau2
+榆|yeu|2|yeu|yeu2
 榆|yu|2|yu|yu2
 榇|cen|4|cen|cen4
 榇|chin|4|chîn|chîn4
@@ -17129,6 +17086,7 @@ local RAW = [==[
 榱|shuai|1|shuai|shuai1
 榱|shui|1|shui|shui1
 榱|sui|1|sui|sui1
+榲|wen|4|wen|wen4
 榲|yun|4|yun|yun4
 榳|ting|2|ting|ting2
 榴|lieu|2|lieu|lieu2
@@ -17195,7 +17153,6 @@ local RAW = [==[
 槧|cien|4|cién|cién4
 槧|zan|3|zan|zan3
 槨|guo|5|guoq|guoq5
-槪|gai|4|gai|gai4
 槫|chuen|2|chuén|chuén2
 槫|tuon|2|tuon|tuon2
 槬|hua|4|hua|hua4
@@ -17417,6 +17374,8 @@ local RAW = [==[
 檍|yi|5|yiq|yiq5
 檎|kin|2|kin|kin2
 檏|bu|5|buq|buq5
+檐|dan|4|dan|dan4
+檐|yen|2|yén|yén2
 檑|lui|2|lui|lui2
 檑|lui|4|lui|lui4
 檒|fung|1|fung|fung1
@@ -17452,7 +17411,10 @@ local RAW = [==[
 檭|yin|2|yin|yin2
 檮|cheu|2|cheu|cheu2
 檮|tau|2|tau|tau2
+檯|sy|2|sy|sy2
+檯|sy|3|sy|sy3
 檯|tai|2|tai|tai2
+檯|yi|2|yi|yi2
 檰|mien|2|mién|mién2
 檱|gi|1|gi|gi1
 檲|tuon|2|tuon|tuon2
@@ -17983,8 +17945,6 @@ local RAW = [==[
 汗|han|2|han|han2
 汗|han|4|han|han4
 汘|cien|1|cién|cién1
-汙|wa|1|wa|wa1
-汙|wu|4|wu|wu4
 汚|wu|1|wu|wu1
 汛|sin|4|sin|sin4
 汜|sy|3|sy|sy3
@@ -18132,7 +18092,6 @@ local RAW = [==[
 河|ho|2|ho|ho2
 沴|dien|3|dién|dién3
 沴|li|4|li|li4
-沵|mi|2|mi|mi2
 沶|yi|2|yi|yi2
 沷|fa|5|faq|faq5
 沸|fi|4|fi|fi4
@@ -18196,7 +18155,6 @@ local RAW = [==[
 泜|chi|2|chî|chî2
 泜|di|3|di|di3
 泜|zhi|3|zhî|zhî3
-泝|su|4|su|su4
 泞|ning|3|ning|ning3
 泞|zhu|3|zhû|zhû3
 泟|ching|1|chîng|chîng1
@@ -18304,8 +18262,6 @@ local RAW = [==[
 洧|nguei|3|nguei|nguei3
 洧|wei|3|wei|wei3
 洨|hiau|2|hiau|hiau2
-洩|sie|5|siéq|siéq5
-洩|yi|4|yi|yi4
 洪|hung|2|hung|hung2
 洫|hyu|5|hyuq|hyuq5
 洬|du|5|duq|duq5
@@ -18592,7 +18548,6 @@ local RAW = [==[
 淶|lai|2|lai|lai2
 混|guen|3|guen|guen3
 混|huen|3|huen|huen3
-淸|cing|1|cing|cing1
 淹|ngan|1|ngan|ngan1
 淹|yen|1|yén|yén1
 淹|yen|4|yén|yén4
@@ -18787,7 +18742,6 @@ local RAW = [==[
 溇|leu|3|leu|leu3
 溇|lyu|2|lyu|lyu2
 溇|lyu|3|lyu|lyu3
-溈|guei|1|guei|guei1
 溉|gai|4|gai|gai4
 溉|gi|4|gi|gi4
 溊|bo|1|bo|bo1
@@ -18898,6 +18852,7 @@ local RAW = [==[
 滜|gau|1|gau|gau1
 滝|lung|2|lung|lung2
 滞|zhi|4|zhî|zhî4
+滟|yen|4|yén|yén4
 满|muon|3|muon|muon3
 滢|ying|4|ying|ying4
 滣|shun|2|shûn|shûn2
@@ -18953,15 +18908,12 @@ local RAW = [==[
 漊|leu|3|leu|leu3
 漊|lyu|2|lyu|lyu2
 漊|lyu|3|lyu|lyu3
-漋|lung|2|lung|lung2
 漌|gin|3|gin|gin3
 漍|gue|5|guéq|guéq5
 漎|chuang|2|chuang|chuang2
 漏|leu|2|leu|leu2
 漏|leu|4|leu|leu4
 漐|che|5|cheq|cheq5
-漑|gai|4|gai|gai4
-漑|gi|4|gi|gi4
 漒|kiang|2|kiang|kiang2
 漓|li|2|li|li2
 演|yen|3|yén|yén3
@@ -19034,8 +18986,6 @@ local RAW = [==[
 漽|ti|2|ti|ti2
 漾|yang|4|yang|yang4
 漿|ziang|1|ziang|ziang1
-潀|cung|2|cung|cung2
-潀|zhung|1|zhung|zhung1
 潁|ying|3|ying|ying3
 潂|hung|2|hung|hung2
 潃|sieu|1|sieu|sieu1
@@ -19067,6 +19017,7 @@ local RAW = [==[
 潘|fan|1|fan|fan1
 潘|puon|1|puon|puon1
 潘|puon|2|puon|puon2
+潙|guei|1|guei|guei1
 潚|siau|1|siau|siau1
 潚|su|5|suq|suq5
 潛|cien|2|cién|cién2
@@ -19085,6 +19036,8 @@ local RAW = [==[
 潦|lau|3|lau|lau3
 潦|lau|4|lau|lau4
 潧|zin|1|zin|zin1
+潨|cung|2|cung|cung2
+潨|zhung|1|zhung|zhung1
 潩|yi|5|yiq|yiq5
 潪|zhe|5|zheq|zheq5
 潪|zhi|4|zhî|zhî4
@@ -19124,7 +19077,6 @@ local RAW = [==[
 潾|lin|2|lin|lin2
 潿|yi|2|yi|yi2
 澀|se|5|séq|séq5
-澁|se|5|séq|séq5
 澂|ching|2|chîng|chîng2
 澃|ging|4|ging|ging4
 澄|ching|2|chîng|chîng2
@@ -19229,8 +19181,8 @@ local RAW = [==[
 濒|bin|1|bin|bin1
 濒|pin|2|pin|pin2
 濓|lien|2|lién|lién2
+濔|mi|2|mi|mi2
 濔|ni|3|ni|ni3
-濕|she|5|sheq|sheq5
 濖|shu|4|shû|shû4
 濗|mi|5|miq|miq5
 濘|ning|3|ning|ning3
@@ -19407,7 +19359,6 @@ local RAW = [==[
 灓|luon|2|luon|luon2
 灓|luon|4|luon|luon4
 灓|lyuen|4|lyuén|lyuén4
-灔|yen|4|yén|yén4
 灕|li|2|li|li2
 灖|mi|3|mi|mi3
 灗|shen|3|shén|shén3
@@ -19476,7 +19427,6 @@ local RAW = [==[
 炈|yu|5|yuq|yuq5
 炊|chui|1|chui|chui1
 炋|puei|1|puei|puei1
-炌|kiai|4|kiai|kiai4
 炍|puon|4|puon|puon4
 炎|nien|2|nién|nién2
 炎|yen|2|yén|yén2
@@ -19532,10 +19482,6 @@ local RAW = [==[
 炷|zhu|4|zhû|zhû4
 炸|che|5|chéq|chéq5
 点|dien|3|dién|dién3
-為|nguei|2|nguei|nguei2
-為|nguei|4|nguei|nguei4
-為|wei|2|wei|wei2
-為|wei|4|wei|wei4
 炻|she|5|sheq|sheq5
 炼|lien|4|lién|lién4
 炽|chi|4|chî|chî4
@@ -19643,7 +19589,6 @@ local RAW = [==[
 焑|yen|1|yén|yén1
 焒|lyu|3|lyu|lyu3
 焓|han|2|han|han2
-焔|yen|4|yén|yén4
 焕|huon|4|huon|huon4
 焗|giu|5|giuq|giuq5
 焙|buei|4|buei|buei4
@@ -19703,7 +19648,6 @@ local RAW = [==[
 煈|fung|4|fung|fung4
 煉|lan|4|lan|lan4
 煉|lien|4|lién|lién4
-煊|hyuen|1|hyuén|hyuén1
 煋|sing|1|sing|sing1
 煌|huang|2|huang|huang2
 煌|huang|3|huang|huang3
@@ -19723,6 +19667,7 @@ local RAW = [==[
 煔|shen|4|shén|shén4
 煔|tien|4|tién|tién4
 煕|hi|1|hi|hi1
+煖|hyuen|1|hyuén|hyuén1
 煖|hyuen|3|hyuén|hyuén3
 煖|nuon|3|nuon|nuon3
 煗|nuon|3|nuon|nuon3
@@ -20013,6 +19958,10 @@ local RAW = [==[
 爯|ching|1|chîng|chîng1
 爰|yuen|2|yuén|yuén2
 爱|ngai|4|ngai|ngai4
+爲|nguei|2|nguei|nguei2
+爲|nguei|4|nguei|nguei4
+爲|wei|2|wei|wei2
+爲|wei|4|wei|wei4
 爳|wei|2|wei|wei2
 爴|gio|5|gioq|gioq5
 爵|zio|5|zioq|zioq5
@@ -20029,6 +19978,7 @@ local RAW = [==[
 爽|siang|3|siang|siang3
 爾|yl|3|yl|yl3
 爿|ciang|2|ciang|ciang2
+牀|chuang|2|chuang|chuang2
 牁|go|1|go|go1
 牂|zang|1|zang|zang1
 牃|die|5|diéq|diéq5
@@ -20051,7 +20001,6 @@ local RAW = [==[
 牒|nie|5|niéq|niéq5
 牓|bang|3|bang|bang3
 牔|bo|5|boq|boq5
-牕|co|1|co|co1
 牖|yeu|3|yeu|yeu3
 牗|yeu|3|yeu|yeu3
 牘|du|5|duq|duq5
@@ -20396,7 +20345,6 @@ local RAW = [==[
 獠|zhau|3|zhau|zhau3
 獡|sho|5|shoq|shoq5
 獢|hiau|1|hiau|hiau1
-獣|sheu|4|sheu|sheu4
 獤|dun|1|dun|dun1
 獥|hi|5|hiq|hiq5
 獦|go|5|goq|goq5
@@ -20947,7 +20895,7 @@ local RAW = [==[
 甡|sin|1|sin|sin1
 產|can|3|can|can3
 產|chan|3|chan|chan3
-産|shan|3|shan|shan3
+產|shan|3|shan|shan3
 甥|seng|1|seng|seng1
 甦|su|1|su|su1
 甧|shin|1|shîn|shîn1
@@ -21049,7 +20997,6 @@ local RAW = [==[
 畲|she|1|shé|shé1
 畳|die|5|diéq|diéq5
 畴|cheu|2|cheu|cheu2
-畵|hue|5|huéq|huéq5
 當|dang|1|dang|dang1
 當|dang|4|dang|dang4
 畷|zhui|4|zhui|zhui4
@@ -21074,8 +21021,6 @@ local RAW = [==[
 疈|pi|5|piq|piq5
 疉|die|5|diéq|diéq5
 疊|die|5|diéq|diéq5
-疋|su|1|su|su1
-疋|ya|3|ya|ya3
 疌|zie|5|ziéq|ziéq5
 疍|dan|3|dan|dan3
 疎|su|1|su|su1
@@ -21112,7 +21057,6 @@ local RAW = [==[
 疦|hyue|5|hyuéq|hyuéq5
 疧|ki|2|ki|ki2
 疨|hia|1|hia|hia1
-疩|cui|4|cui|cui4
 疪|bi|4|bi|bi4
 疫|yu|5|yuq|yuq5
 疬|li|5|liq|liq5
@@ -21206,8 +21150,8 @@ local RAW = [==[
 痶|tien|3|tién|tién3
 痷|ye|5|yéq|yéq5
 痸|chi|4|chî|chî4
+痹|bi|1|bi|bi1
 痹|bi|4|bi|bi4
-痺|bi|1|bi|bi1
 痻|huen|1|huen|huen1
 痼|gu|4|gu|gu4
 痽|dui|1|dui|dui1
@@ -21331,6 +21275,7 @@ local RAW = [==[
 癟|pie|5|piéq|piéq5
 癠|zi|3|zi|zi3
 癠|zi|4|zi|zi4
+癡|chi|1|chî|chî1
 癢|yang|3|yang|yang3
 癣|sien|3|sién|sién3
 癤|zie|5|ziéq|ziéq5
@@ -21619,8 +21564,6 @@ local RAW = [==[
 眼|hen|3|hen|hen3
 眼|yen|3|yén|yén3
 眽|me|5|méq|méq5
-眾|zhung|1|zhung|zhung1
-眾|zhung|4|zhung|zhung4
 眿|me|5|méq|méq5
 着|chu|2|chû|chû2
 着|zhu|3|zhû|zhû3
@@ -21681,7 +21624,6 @@ local RAW = [==[
 睨|ni|4|ni|ni4
 睨|yi|4|yi|yi4
 睩|lu|5|luq|luq5
-睪|yi|5|yiq|yiq5
 睫|zie|5|ziéq|ziéq5
 睬|cai|3|cai|cai3
 睭|zheu|4|zheu|zheu4
@@ -21706,6 +21648,7 @@ local RAW = [==[
 睼|ti|2|ti|ti2
 睽|kuei|1|kuei|kuei1
 睾|gau|1|gau|gau1
+睾|yi|5|yiq|yiq5
 睿|rui|4|rui|rui4
 瞀|meu|2|meu|meu2
 瞀|meu|4|meu|meu4
@@ -21904,7 +21847,6 @@ local RAW = [==[
 砓|zhe|5|zhéq|zhéq5
 研|nien|2|nién|nién2
 研|yen|2|yén|yén2
-砕|sui|4|sui|sui4
 砖|zhuen|1|zhuén|zhuén1
 砗|che|1|ché|ché1
 砘|dun|3|dun|dun3
@@ -22052,9 +21994,6 @@ local RAW = [==[
 碒|yin|2|yin|yin2
 碓|dui|4|dui|dui4
 碔|vu|3|vu|vu3
-碕|ki|1|ki|ki1
-碕|ki|2|ki|ki2
-碕|ki|3|ki|ki3
 碖|lun|4|lun|lun4
 碖|zhun|3|zhûn|zhûn3
 碗|wan|3|wan|wan3
@@ -22599,7 +22538,6 @@ local RAW = [==[
 稰|syu|1|syu|syu1
 稰|syu|3|syu|syu3
 稱|ching|4|chîng|chîng4
-稲|dau|4|dau|dau4
 稳|wen|3|wen|wen3
 稳|yin|3|yin|yin3
 稳|yin|4|yin|yin4
@@ -22613,6 +22551,7 @@ local RAW = [==[
 稸|chu|5|chuq|chuq5
 稹|zhin|3|zhîn|zhîn3
 稻|dau|3|dau|dau3
+稻|dau|4|dau|dau4
 稼|gia|4|gia|gia4
 稽|gi|1|gi|gi1
 稽|ki|3|ki|ki3
@@ -22789,6 +22728,7 @@ local RAW = [==[
 竄|cuon|4|cuon|cuon4
 竅|kiau|4|kiau|kiau4
 竇|deu|4|deu|deu4
+竈|zau|4|zau|zau4
 竉|lung|3|lung|lung3
 竊|cie|5|ciéq|ciéq5
 立|li|5|liq|liq5
@@ -22809,8 +22749,6 @@ local RAW = [==[
 竚|zhu|3|zhû|zhû3
 竛|ling|2|ling|ling2
 竜|lung|2|lung|lung2
-竝|bing|3|bing|bing3
-竝|bing|4|bing|bing4
 竞|ging|4|ging|ging4
 竟|ging|4|ging|ging4
 章|zhang|1|zhang|zhang1
@@ -23174,7 +23112,6 @@ local RAW = [==[
 簎|cho|5|choq|choq5
 簏|lu|5|luq|luq5
 簐|nien|3|nién|nién3
-簑|so|1|so|so1
 簒|cuon|4|cuon|cuon4
 簓|diau|1|diau|diau1
 簔|so|1|so|so1
@@ -23217,8 +23154,6 @@ local RAW = [==[
 簴|gyu|3|gyu|gyu3
 簵|lu|4|lu|lu4
 簶|lu|5|luq|luq5
-簷|dan|4|dan|dan4
-簷|yen|2|yén|yén2
 簸|bo|3|bo|bo3
 簸|bo|4|bo|bo4
 簹|dang|1|dang|dang1
@@ -23311,7 +23246,6 @@ local RAW = [==[
 粈|reu|3|reu|reu3
 粉|fuen|3|fuen|fuen3
 粊|bi|4|bi|bi4
-粋|cui|4|cui|cui4
 粌|yin|3|yin|yin3
 粍|ze|5|zéq|zéq5
 粎|mi|3|mi|mi3
@@ -23343,7 +23277,6 @@ local RAW = [==[
 粤|yue|5|yuéq|yuéq5
 粥|yiu|5|yiuq|yiuq5
 粥|zhu|5|zhuq|zhuq5
-粧|zhuang|1|zhuang|zhuang1
 粨|be|5|béq|béq5
 粩|lau|3|lau|lau3
 粪|fi|4|fi|fi4
@@ -23362,6 +23295,7 @@ local RAW = [==[
 粶|lu|5|luq|luq5
 粷|giu|5|giuq|giuq5
 粸|ki|2|ki|ki2
+粹|cui|4|cui|cui4
 粹|sui|4|sui|sui4
 粺|bai|4|bai|bai4
 粻|zhang|1|zhang|zhang1
@@ -23383,6 +23317,7 @@ local RAW = [==[
 糈|so|3|so|so3
 糈|su|3|su|su3
 糈|syu|1|syu|syu1
+糉|zung|4|zung|zung4
 糊|hu|2|hu|hu2
 糋|zien|4|zién|zién4
 糌|zan|1|zan|zan1
@@ -23428,7 +23363,6 @@ local RAW = [==[
 糪|pe|5|péq|péq5
 糫|huan|2|huan|huan2
 糬|shu|2|shû|shû2
-糭|zung|4|zung|zung4
 糮|hien|3|hién|hién3
 糯|no|4|no|no4
 糰|tuon|2|tuon|tuon2
@@ -23439,7 +23373,6 @@ local RAW = [==[
 糳|zo|5|zoq|zoq5
 糴|diau|4|diau|diau4
 糴|di|5|diq|diq5
-糵|nie|5|niéq|niéq5
 糶|tiau|4|tiau|tiau4
 糷|lan|4|lan|lan4
 糸|mi|5|miq|miq5
@@ -23563,7 +23496,6 @@ local RAW = [==[
 結|gie|5|giéq|giéq5
 絑|zhu|1|zhû|zhû1
 絒|cheu|2|cheu|cheu2
-絓|gua|4|gua|gua4
 絔|be|5|béq|béq5
 絕|zyue|5|zyuéq|zyuéq5
 絖|gang|4|gang|gang4
@@ -23609,7 +23541,6 @@ local RAW = [==[
 絳|giang|4|giang|giang4
 絴|ciang|2|ciang|ciang2
 絵|huei|4|huei|huei4
-絶|zyue|5|zyuéq|zyuéq5
 絷|zhe|5|zheq|zheq5
 絸|gien|3|gién|gién3
 絹|gyuen|4|gyuén|gyuén4
@@ -23676,7 +23607,6 @@ local RAW = [==[
 綪|cien|4|cién|cién4
 綪|zeng|1|zeng|zeng1
 綪|zheng|1|zheng|zheng1
-綫|sien|4|sién|sién4
 綬|sheu|3|sheu|sheu3
 綬|sheu|4|sheu|sheu4
 綬|shieu|3|shieu|shieu3
@@ -24237,7 +24167,6 @@ local RAW = [==[
 缺|kyue|5|kyuéq|kyuéq5
 缻|hiang|2|hiang|hiang2
 缼|gi|5|giq|giq5
-缽|bo|5|boq|boq5
 缾|ping|2|ping|ping2
 缿|hiang|3|hiang|hiang3
 罀|zhau|3|zhau|zhau3
@@ -24308,6 +24237,7 @@ local RAW = [==[
 罴|bi|1|bi|bi1
 罴|buei|1|buei|buei1
 罴|pi|2|pi|pi2
+罵|ma|3|ma|ma3
 罵|ma|4|ma|ma4
 罶|lieu|3|lieu|lieu3
 罷|bai|3|bai|bai3
@@ -24367,6 +24297,7 @@ local RAW = [==[
 羡|yen|3|yén|yén3
 羡|yen|4|yén|yén4
 羢|yung|2|yung|yung2
+羣|kyun|2|kyun|kyun2
 群|kyun|2|kyun|kyun2
 羥|keng|1|keng|keng1
 羥|kien|1|kién|kién1
@@ -24416,7 +24347,6 @@ local RAW = [==[
 翅|chi|4|chî|chî4
 翅|shi|1|shî|shî1
 翅|shi|4|shî|shî4
-翆|cui|4|cui|cui4
 翇|fue|5|fueq|fueq5
 翇|fu|5|fuq|fuq5
 翈|hia|5|hiaq|hiaq5
@@ -24827,7 +24757,6 @@ local RAW = [==[
 脄|mui|4|mui|mui4
 脅|hie|5|hiéq|hiéq5
 脆|cui|4|cui|cui4
-脇|hie|5|hiéq|hiéq5
 脈|me|5|méq|méq5
 脉|me|5|méq|méq5
 脊|zi|5|ziq|ziq5
@@ -24988,7 +24917,6 @@ local RAW = [==[
 腻|ni|4|ni|ni4
 腼|mien|3|mién|mién3
 腼|tien|3|tién|tién3
-腽|wo|5|woq|woq5
 腾|teng|2|teng|teng2
 腿|tui|3|tui|tui3
 膀|pang|2|pang|pang2
@@ -25197,7 +25125,6 @@ local RAW = [==[
 舖|pu|1|pu|pu1
 舖|pu|4|pu|pu4
 舗|pu|1|pu|pu1
-舘|guon|4|guon|guon4
 舙|yu|3|yu|yu3
 舚|tien|1|tién|tién1
 舚|tien|4|tién|tién4
@@ -25314,7 +25241,6 @@ local RAW = [==[
 艴|fu|5|fuq|fuq5
 艴|pu|5|puq|puq5
 艵|ping|1|ping|ping1
-艶|yen|4|yén|yén4
 艷|yen|4|yén|yén4
 艸|cau|3|cau|cau3
 艺|ni|4|ni|ni4
@@ -25525,7 +25451,6 @@ local RAW = [==[
 茈|cy|2|cy|cy2
 茉|mo|5|moq|moq5
 茊|zy|1|zy|zy1
-茋|zhi|3|zhî|zhî3
 茌|chi|2|chî|chî2
 茍|gi|5|giq|giq5
 茎|heng|2|heng|heng2
@@ -25963,9 +25888,6 @@ local RAW = [==[
 葔|heu|2|heu|heu2
 葕|yen|4|yén|yén4
 葖|tu|5|tuq|tuq5
-著|chu|2|chû|chû2
-著|zhu|3|zhû|zhû3
-著|zhu|4|zhû|zhû4
 葘|zi|1|zi|zi1
 葙|siang|1|siang|siang1
 葚|shin|3|shîn|shîn3
@@ -26016,7 +25938,6 @@ local RAW = [==[
 葽|yau|1|yau|yau1
 葾|yuen|1|yuén|yuén1
 葿|mi|2|mi|mi2
-蒀|yun|1|yun|yun1
 蒁|yu|5|yuq|yuq5
 蒂|di|4|di|di4
 蒃|zhuen|3|zhuén|zhuén3
@@ -26033,10 +25954,6 @@ local RAW = [==[
 蒌|leu|2|leu|leu2
 蒌|lyu|2|lyu|lyu2
 蒌|lyu|3|lyu|lyu3
-蒍|hua|2|hua|hua2
-蒍|ngo|2|ngo|ngo2
-蒍|nguei|3|nguei|nguei3
-蒍|wei|3|wei|wei3
 蒎|pai|4|pai|pai4
 蒏|ying|2|ying|ying2
 蒏|ying|4|ying|ying4
@@ -26274,6 +26191,10 @@ local RAW = [==[
 蔽|fue|5|fueq|fueq5
 蔽|fu|5|fuq|fuq5
 蔾|li|2|li|li2
+蔿|hua|2|hua|hua2
+蔿|ngo|2|ngo|ngo2
+蔿|nguei|3|nguei|nguei3
+蔿|wei|3|wei|wei3
 蕀|gi|5|giq|giq5
 蕁|tan|2|tan|tan2
 蕂|shing|4|shîng|shîng4
@@ -26506,8 +26427,6 @@ local RAW = [==[
 藱|huei|2|huei|huei2
 藲|ngeu|1|ngeu|ngeu1
 藳|gau|3|gau|gau3
-藴|yun|3|yun|yun3
-藴|yun|4|yun|yun4
 藵|bau|3|bau|bau3
 藶|li|5|liq|liq5
 藷|shu|4|shû|shû4
@@ -27101,7 +27020,6 @@ local RAW = [==[
 螮|di|4|di|di4
 螯|ngau|2|ngau|ngau2
 螰|lu|5|luq|luq5
-螱|yi|4|yi|yi4
 螲|zhe|5|zheq|zheq5
 螳|tang|2|tang|tang2
 螴|chin|2|chîn|chîn2
@@ -27298,6 +27216,8 @@ local RAW = [==[
 衃|puei|1|puei|puei1
 衄|nu|5|nuq|nuq5
 衅|hin|4|hin|hin4
+衆|zhung|1|zhung|zhung1
+衆|zhung|4|zhung|zhung4
 衇|me|5|méq|méq5
 衈|yl|4|yl|yl4
 衉|ke|5|kéq|kéq5
@@ -27337,7 +27257,6 @@ local RAW = [==[
 衛|yue|5|yuéq|yuéq5
 衜|dau|4|dau|dau4
 衝|chung|1|chung|chung1
-衞|nguei|4|nguei|nguei4
 衟|dau|3|dau|dau3
 衠|zhun|1|zhûn|zhûn1
 衡|heng|2|heng|heng2
@@ -27373,7 +27292,6 @@ local RAW = [==[
 衷|zhung|4|zhung|zhung4
 衸|giai|4|giai|giai4
 衸|hiai|4|hiai|hiai4
-衹|ki|2|ki|ki2
 衺|sie|2|sié|sié2
 衻|ren|2|rén|rén2
 衼|zhi|1|zhî|zhî1
@@ -27480,6 +27398,7 @@ local RAW = [==[
 裍|kuen|3|kuen|kuen3
 裎|ching|2|chîng|chîng2
 裎|ching|3|chîng|chîng3
+裏|li|3|li|li3
 裐|gyuen|1|gyuén|gyuén1
 裑|shin|1|shîn|shîn1
 裒|peu|2|peu|peu2
@@ -27498,7 +27417,6 @@ local RAW = [==[
 裞|shui|4|shui|shui4
 裟|sha|1|sha|sha1
 裠|kyun|2|kyun|kyun2
-裡|li|3|li|li3
 裣|chen|4|chén|chén4
 裤|kua|3|kua|kua3
 裤|kua|4|kua|kua4
@@ -28116,7 +28034,6 @@ local RAW = [==[
 說|shui|4|shui|shui4
 說|to|5|toq|toq5
 誫|zhin|4|zhîn|zhîn4
-説|to|5|toq|toq5
 読|du|5|duq|duq5
 誮|hua|2|hua|hua2
 誯|chang|4|chang|chang4
@@ -28687,13 +28604,13 @@ local RAW = [==[
 豇|giang|1|giang|giang1
 豈|ki|3|ki|ki3
 豉|shi|4|shî|shî4
-豊|li|3|li|li3
 豋|deng|1|deng|deng1
 豌|won|1|won|won1
 豍|pi|2|pi|pi2
 豎|shu|3|shû|shû3
 豏|hien|3|hién|hién3
 豐|fung|1|fung|fung1
+豐|li|3|li|li3
 豑|zhe|5|zheq|zheq5
 豒|zhe|5|zheq|zheq5
 豓|yen|4|yén|yén4
@@ -29192,8 +29109,6 @@ local RAW = [==[
 跢|do|4|do|do4
 跣|sien|3|sién|sién3
 跤|kiau|1|kiau|kiau1
-跥|do|3|do|do3
-跥|to|3|to|to3
 跦|zhu|1|zhû|zhû1
 跧|cyuen|1|cyuén|cyuén1
 跧|zan|1|zan|zan1
@@ -29224,7 +29139,9 @@ local RAW = [==[
 跷|kiau|1|kiau|kiau1
 跸|bi|5|biq|biq5
 跹|sien|1|sién|sién1
+跺|do|3|do|do3
 跺|do|4|do|do4
+跺|to|3|to|to3
 跻|zi|1|zi|zi1
 跼|giu|5|giuq|giuq5
 跽|gi|3|gi|gi3
@@ -29285,11 +29202,9 @@ local RAW = [==[
 踭|zheng|1|zheng|zheng1
 踮|dien|3|dién|dién3
 踯|zhe|5|zheq|zheq5
-踰|yu|2|yu|yu2
 踱|do|5|doq|doq5
 踲|dun|3|dun|dun3
 踳|chun|3|chûn|chûn3
-踴|yung|3|yung|yung3
 踵|zhung|3|zhung|zhung3
 踶|di|4|di|di4
 踷|zha|3|zha|zha3
@@ -29437,8 +29352,6 @@ local RAW = [==[
 躭|dan|1|dan|dan1
 躮|fuen|1|fuen|fuen1
 躯|kyu|1|kyu|kyu1
-躰|ti|3|ti|ti3
-躱|do|3|do|do3
 躲|do|3|do|do3
 躴|lang|2|lang|lang2
 躵|rin|3|rîn|rîn3
@@ -29883,7 +29796,6 @@ local RAW = [==[
 迷|mi|2|mi|mi2
 迸|peng|1|peng|peng1
 迹|zi|5|ziq|ziq5
-迺|nai|3|nai|nai3
 迻|yi|2|yi|yi2
 迼|gie|5|giéq|giéq5
 追|zhui|1|zhui|zhui1
@@ -30116,7 +30028,6 @@ local RAW = [==[
 邥|shin|3|shîn|shîn3
 邦|bang|1|bang|bang1
 邧|yuen|2|yuén|yuén2
-邨|tun|2|tun|tun2
 邩|ho|3|ho|ho3
 邪|ye|2|yé|yé2
 邫|bang|1|bang|bang1
@@ -30333,7 +30244,6 @@ local RAW = [==[
 酒|zieu|3|zieu|zieu3
 酓|yen|3|yén|yén3
 酓|yen|4|yén|yén4
-酔|zui|4|zui|zui4
 酕|mau|2|mau|mau2
 酖|dan|1|dan|dan1
 酗|hyu|4|hyu|hyu4
@@ -30573,7 +30483,6 @@ local RAW = [==[
 鈋|ngo|2|ngo|ngo2
 鈌|gyue|5|gyuéq|gyuéq5
 鈍|dun|4|dun|dun4
-鈎|geu|1|geu|geu1
 鈏|yin|3|yin|yin3
 鈐|kien|2|kién|kién2
 鈑|ban|3|ban|ban3
@@ -30670,6 +30579,7 @@ local RAW = [==[
 鉟|pi|1|pi|pi1
 鉠|yang|1|yang|yang1
 鉡|buon|3|buon|buon3
+鉢|bo|5|boq|boq5
 鉣|gie|5|giéq|giéq5
 鉤|geu|1|geu|geu1
 鉥|shu|5|shûq|shûq5
@@ -30839,8 +30749,6 @@ local RAW = [==[
 鋪|pu|4|pu|pu4
 鋫|li|2|li|li2
 鋬|pan|4|pan|pan4
-鋭|dui|4|dui|dui4
-鋭|rui|4|rui|rui4
 鋮|shing|2|shîng|shîng2
 鋯|gau|4|gau|gau4
 鋰|li|3|li|li3
@@ -31608,8 +31516,8 @@ local RAW = [==[
 閮|ting|3|ting|ting3
 閯|sha|4|sha|sha4
 閰|giu|5|giuq|giuq5
+閱|to|5|toq|toq5
 閱|yue|5|yuéq|yuéq5
-閲|to|5|toq|toq5
 閳|chen|3|chén|chén3
 閴|ki|5|kiq|kiq5
 閵|lin|4|lin|lin4
@@ -31631,8 +31539,6 @@ local RAW = [==[
 闃|ki|5|kiq|kiq5
 闃|kyu|5|kyuq|kyuq5
 闄|yau|3|yau|yau3
-闅|min|2|min|min2
-闅|vuen|2|vuen|vuen2
 闆|ban|3|ban|ban3
 闇|han|4|han|han4
 闇|ngan|3|ngan|ngan3
@@ -31721,6 +31627,8 @@ local RAW = [==[
 阉|yen|3|yén|yén3
 阊|chang|1|chang|chang1
 阋|hi|5|hiq|hiq5
+阌|min|2|min|min2
+阌|vuen|2|vuen|vuen2
 阍|huen|1|huen|huen1
 阏|o|5|oq|oq5
 阏|ye|5|yéq|yéq5
@@ -31759,7 +31667,6 @@ local RAW = [==[
 阨|nge|5|ngéq|ngéq5
 阨|yai|4|yai|yai4
 阩|shing|1|shîng|shîng1
-阪|fan|3|fan|fan3
 阫|puei|2|puei|puei2
 阬|keng|1|keng|keng1
 阭|yen|3|yén|yén3
@@ -31833,7 +31740,6 @@ local RAW = [==[
 陣|zhin|4|zhîn|zhîn4
 除|chu|2|chû|chû2
 除|zhu|4|zhû|zhû4
-陥|han|4|han|han4
 陦|dau|3|dau|dau3
 陧|nie|5|niéq|niéq5
 陨|yuen|2|yuén|yuén2
@@ -31858,6 +31764,7 @@ local RAW = [==[
 陶|dau|4|dau|dau4
 陶|tau|2|tau|tau2
 陶|yau|2|yau|yau2
+陷|han|4|han|han4
 陷|hien|4|hién|hién4
 陸|lu|5|luq|luq5
 陹|shing|1|shîng|shîng1
@@ -31970,7 +31877,6 @@ local RAW = [==[
 雏|chu|2|chu|chu2
 雏|cu|2|cu|cu2
 雐|hu|1|hu|hu1
-雑|ca|5|caq|caq5
 雒|lo|5|loq|loq5
 雓|yu|2|yu|yu2
 雔|cheu|2|cheu|cheu2
@@ -31983,6 +31889,7 @@ local RAW = [==[
 雚|huon|2|huon|huon2
 雛|chu|2|chu|chu2
 雛|cu|2|cu|cu2
+雜|ca|5|caq|caq5
 雜|za|5|zaq|zaq5
 雝|yung|1|yung|yung1
 雞|gi|1|gi|gi1
@@ -32132,7 +32039,6 @@ local RAW = [==[
 靎|kin|2|kin|kin2
 靏|ho|5|hoq|hoq5
 靐|bing|4|bing|bing4
-靑|cing|1|cing|cing1
 青|cing|1|cing|cing1
 靓|zing|3|zing|zing3
 靓|zing|4|zing|zing4
@@ -32275,7 +32181,6 @@ local RAW = [==[
 鞽|kiau|1|kiau|kiau1
 鞿|gi|1|gi|gi1
 韀|zien|1|zién|zién1
-韁|giang|1|giang|giang1
 韂|chen|4|chén|chén4
 韃|ta|5|taq|taq5
 韄|hue|5|huéq|huéq5
@@ -32432,7 +32337,6 @@ local RAW = [==[
 頻|bin|1|bin|bin1
 頻|pin|2|pin|pin2
 頼|lai|4|lai|lai4
-頽|tui|2|tui|tui2
 頾|zy|1|zy|zy1
 頿|zy|1|zy|zy1
 顀|chui|2|chui|chui2
@@ -32456,6 +32360,7 @@ local RAW = [==[
 額|nge|5|ngéq|ngéq5
 顎|ngo|5|ngoq|ngoq5
 顎|nio|5|nioq|nioq5
+顏|ngan|2|ngan|ngan2
 顏|nien|2|nién|nién2
 顏|yen|2|yén|yén2
 顐|huen|3|huen|huen3
@@ -32463,7 +32368,6 @@ local RAW = [==[
 顑|hien|3|hién|hién3
 顒|yung|2|yung|yung2
 顓|zhuen|1|zhuén|zhuén1
-顔|ngan|2|ngan|ngan2
 顕|hien|3|hién|hién3
 顖|sin|4|sin|sin4
 顗|ni|3|ni|ni3
@@ -32941,8 +32845,6 @@ local RAW = [==[
 駟|si|5|siq|siq5
 駟|sy|4|sy|sy4
 駠|lieu|2|lieu|lieu2
-駡|ma|3|ma|ma3
-駡|ma|4|ma|ma4
 駢|pien|2|pién|pién2
 駣|dau|3|dau|dau3
 駣|zhau|3|zhau|zhau3
@@ -33027,7 +32929,6 @@ local RAW = [==[
 騧|guai|1|guai|guai1
 騧|gua|1|gua|gua1
 騧|guo|1|guo|guo1
-騨|to|2|to|to2
 騩|guei|1|guei|guei1
 騪|seu|1|seu|seu1
 騫|kien|1|kién|kién1
@@ -33347,7 +33248,6 @@ local RAW = [==[
 鬪|deu|4|deu|deu4
 鬫|hien|3|hién|hién3
 鬬|deu|4|deu|deu4
-鬭|deu|4|deu|deu4
 鬮|gieu|1|gieu|gieu1
 鬮|gieu|3|gieu|gieu3
 鬯|chang|4|chang|chang4
@@ -33631,7 +33531,6 @@ local RAW = [==[
 鰘|shi|4|shî|shî4
 鰙|ro|5|roq|roq5
 鰚|syuen|1|syuén|syuén1
-鰛|wen|1|wen|wen1
 鰜|gien|1|gién|gién1
 鰝|hau|3|hau|hau3
 鰞|wu|1|wu|wu1
@@ -34355,6 +34254,7 @@ local RAW = [==[
 麧|hu|5|huq|huq5
 麨|chau|3|chau|chau3
 麩|fu|2|fu|fu2
+麪|mien|4|mién|mién4
 麫|mien|4|mién|mién4
 麬|fu|1|fu|fu1
 麭|pau|4|pau|pau4
@@ -34365,7 +34265,6 @@ local RAW = [==[
 麲|hien|4|hién|hién4
 麳|lai|2|lai|lai2
 麴|kiu|5|kiuq|kiuq5
-麵|mien|4|mién|mién4
 麶|nien|2|nién|nién2
 麷|fung|1|fung|fung1
 麷|fung|4|fung|fung4
@@ -34671,8 +34570,6 @@ local RAW = [==[
 龟|kieu|1|kieu|kieu1
 龠|yo|5|yoq|yoq5
 龡|chui|1|chui|chui1
-龢|ho|2|ho|ho2
-龢|huo|2|huo|huo2
 龣|gio|5|gioq|gioq5
 龤|hiai|2|hiai|hiai2
 龦|shang|2|shang|shang2
@@ -35407,6 +35304,7 @@ local RAW = [==[
 𢢭|yu|2|yu|yu2
 𢢶|yi|4|yi|yi4
 𢣁|gung|1|gung|gung1
+𢣗|mo|3|mo|mo3
 𢣢|hie|5|hiéq|hiéq5
 𢣷|di|5|diq|diq5
 𢤄|sung|1|sung|sung1
@@ -35592,6 +35490,8 @@ local RAW = [==[
 𣐿|yi|1|yi|yi1
 𣑁|chung|4|chung|chung4
 𣑐|diau|4|diau|diau4
+𣑫|do|1|do|do1
+𣑫|do|4|do|do4
 𣑯|tau|2|tau|tau2
 𣑲|buei|4|buei|buei4
 𣑿|feu|2|feu|feu2
@@ -36330,7 +36230,7 @@ local RAW = [==[
 𥿡|ni|2|ni|ni2
 𥿢|hung|2|hung|hung2
 𥿮|zhi|4|zhî|zhî4
-𥿰|do|3|do|do3
+𦀉|do|3|do|do3
 𦀚|ting|1|ting|ting1
 𦀡|yu|3|yu|yu3
 𦀩|duon|4|duon|duon4
@@ -36669,6 +36569,7 @@ local RAW = [==[
 𧏾|ni|5|niq|niq5
 𧏿|zhu|5|zhuq|zhuq5
 𧐅|zyu|1|zyu|zyu1
+𧐇|yi|4|yi|yi4
 𧐢|hau|2|hau|hau2
 𧑅|yue|5|yuéq|yuéq5
 𧑐|shu|5|shûq|shûq5
@@ -36925,7 +36826,6 @@ local RAW = [==[
 𨥬|nu|2|nu|nu2
 𨥭|pi|5|piq|piq5
 𨥾|ping|2|ping|ping2
-𨦃|do|4|do|do4
 𨦉|cy|4|cy|cy4
 𨦨|buei|4|buei|buei4
 𨦪|yang|3|yang|yang3

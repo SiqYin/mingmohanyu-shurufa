@@ -321,3 +321,11 @@ python tools/build_dict.py
 - 字音データ：osfans/MCPDict『西儒耳目資·列音韻譜』（<https://github.com/osfans/MCPDict>）。
 - 音標転写：UntPhesoca（phesoca）「AWs-343『西儒耳目資』音系」（<https://phesoca.com/aws/343/>）。
 - 関連プロジェクト：本系列の [siqyin-pinyin-xiruermuzi](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi)・[xiruermuzi-ziyin](https://github.com/SiqYin/xiruermuzi-ziyin)。Rime 方案の構成と逆引きの着想は [xinganhua-fuvufa](https://github.com/SiqYin/xinganhua-fuvufa)・[wugniu_suwu](https://github.com/SiqYin/wugniu_suwu) を参考にしました。Rime 入力方式プラットフォームに感謝します。
+
+---
+
+## 十一、AI 推定読音（原表未収録の字）
+
+- 粤拼字庫（rime-cantonese）で粤語拼音を持つ 27,006 字のうち、17,208 字が原表（10,453 字）に未収録です。
+- `tools/ai_derived.tsv` がこれらに 20,229 条の理論読音（重複除去後 20,036 条）を与え、`xiruermuzi.word.dict.yaml` に低い重みで追記し（「AI 推導字音」コメントで区別）、`lua/xiru.lua` と普通話逆引きデータにも反映しています。原表 `tools/source.tsv` は変更していません。
+- 導出順序：韻書の小韻を原表字音に対応 → 異体字対応 → 粤語同音字（同一粤拼・官話音一致・韻書と整合）→ 粤拼音節対応。検索サイトでは金色の枠線と「AI推定」タグで表示します。

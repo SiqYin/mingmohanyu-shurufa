@@ -385,6 +385,17 @@ def main():
             if old is None or w > old[1]:
                 entries[key] = (py, w)
 
+    # AI 推導字音（原表未收、由韻書與粵音折合之理論讀音）：獨立於原表，權重較低
+    ai_entries = {}
+    ai_path = ROOT / "tools" / "ai_derived.tsv"
+    if ai_path.exists():
+        for r in csv.DictReader(ai_path.read_text(encoding="utf-8").splitlines(), delimiter="\t"):
+            ch = r["字"]
+            code = fold(r["拼音"]) + str(r["调"])
+            if (ch, code) in entries:
+                continue
+            ai_entries[(ch, code)] = (r["拼音"], 200)
+
     # 主詞典
     lines = [
         "# Rime dictionary", "# encoding: utf-8", "#",
@@ -396,6 +407,11 @@ def main():
     ]
     for (ch, code), (py, w) in sorted(entries.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         lines.append(f"{ch}\t{code}\t{w}")
+    if ai_entries:
+        lines.append("")
+        lines.append("# ── 以下為 AI 推導字音（原表未收；由韻書、粵音同音字等折合之理論讀音） ──")
+        for (ch, code), (py, w) in sorted(ai_entries.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+            lines.append(f"{ch}\t{code}\t{w}")
     lines.append("")
     (ROOT / "xiruermuzi.word.dict.yaml").write_text("\n".join(lines), encoding="utf-8")
 
@@ -411,6 +427,13 @@ def main():
                 conflicts += 1
                 continue
             disp[k] = py
+    for (ch, code), (py, w) in ai_entries.items():
+        bare = re.sub(r"\d+$", "", code)
+        k = f"{ch}|{bare}"
+        if k in disp and disp[k] != py:
+            conflicts += 1
+            continue
+        disp[k] = py
     data = "\n".join(f"{k}|{v}" for k, v in sorted(disp.items()))
     template = TEMPLATE.read_text(encoding="utf-8")
     lua = template.replace("@@DATA@@", data)
@@ -419,6 +442,8 @@ def main():
     # 字頭讀音表（供 tools/build_reverse.py 生成普通話反查 Lua 資料）
     readings = defaultdict(list)
     for (ch, code), (py, w) in entries.items():
+        readings[ch].append((w, py))
+    for (ch, code), (py, w) in ai_entries.items():
         readings[ch].append((w, py))
     read_lines = ["漢字\t拼音\t權重"]
     for ch in sorted(readings):

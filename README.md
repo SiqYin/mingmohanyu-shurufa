@@ -321,3 +321,11 @@ python tools/build_dict.py
 - 字音来源：osfans/MCPDict《西儒耳目资·列音韵谱》（<https://github.com/osfans/MCPDict>）。
 - 音标转写：UntPhesoca（phesoca）〈AWs-343《西儒耳目资》音系〉（<https://phesoca.com/aws/343/>）。
 - 方案参考：本系列 [siqyin-pinyin-xiruermuzi](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi)、[xiruermuzi-ziyin](https://github.com/SiqYin/xiruermuzi-ziyin)；Rime 方案结构与反查思路参考 [xinganhua-fuvufa](https://github.com/SiqYin/xinganhua-fuvufa)、[wugniu_suwu](https://github.com/SiqYin/wugniu_suwu)；感谢 Rime 输入法平台。
+
+---
+
+## 十一、AI 推導字音（原表未收之字）
+
+- 對照粵拼字庫（rime-cantonese）27,006 個有粵語拼音的漢字，其中 17,208 字為原表（10,453 字）所未收。
+- `tools/ai_derived.tsv` 為這些字折合 20,036 條理論讀音（20,229 條讀音經去重後寫入詞庫），均以較低權重併入 `xiruermuzi.word.dict.yaml`（檔內以「AI 推導字音」註解區隔）及 `lua/xiru.lua`、普通話反查資料；原表 `tools/source.tsv` 未改動。
+- 推導次序：韻書（《切韻正心》《廣韻》《集韻》）小韻對應原表字音 → 異體字映射 → 粵語同音字（同粵拼、官話音相合、與韻書對得上者優先）→ 粵拼音節對應。查詢站中同類讀音以金色框線及「AI推導」標籤標示。

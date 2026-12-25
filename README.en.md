@@ -321,3 +321,11 @@ On first run it downloads the OpenCC dictionaries, Unihan variant data and Rime'
 - Reading data: *Xiru Ermuzi · Lieyin Yunpu* in osfans/MCPDict (<https://github.com/osfans/MCPDict>).
 - IPA transcription: UntPhesoca (phesoca), “AWs-343 *Xiru Ermuzi* phonology” (<https://phesoca.com/aws/343/>).
 - Related projects: this series' [siqyin-pinyin-xiruermuzi](https://github.com/SiqYin/siqyin-pinyin-xiruermuzi) and [xiruermuzi-ziyin](https://github.com/SiqYin/xiruermuzi-ziyin); Rime schema structure and reverse lookup inspired by [xinganhua-fuvufa](https://github.com/SiqYin/xinganhua-fuvufa) and [wugniu_suwu](https://github.com/SiqYin/wugniu_suwu). Thanks to the Rime input method platform.
+
+---
+
+## 11. AI-derived readings (characters absent from the source table)
+
+- Compared with the rime-cantonese syllabary (27,006 characters with Cantonese readings), 17,208 characters are absent from the source table (10,453 characters).
+- `tools/ai_derived.tsv` provides 20,229 theoretical readings (20,036 deduplicated dictionary entries). They are merged into `xiruermuzi.word.dict.yaml` with lower weight (after an “AI 推導字音” comment), and into `lua/xiru.lua` and the Mandarin reverse-lookup data. The original `tools/source.tsv` is untouched.
+- Derivation order: rime-book small rhymes matched to source-table readings → variant-character mapping → Cantonese homophones (same jyutping, matching Mandarin, consistent with rime books) → syllable-level Cantonese correspondence. The lookup site marks such readings with a gold frame and an “AI-derived” tag.

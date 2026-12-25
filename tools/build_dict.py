@@ -531,9 +531,40 @@ def main():
     sorted_disp = sorted(disp.values(), key=lambda v: (v[4], v[5], -v[3], v[2], v[6]))
     data = "\n".join(f"{v[4]}|{v[5]}|{v[6]}|{v[0]}|{v[1]}" for v in sorted_disp)
     syls = sorted({code[:-1] for (ch, code) in list(entries.keys()) + list(ai_entries.keys())})
+
+    # 確定性變體字母折合表（僅依用戶實際輸入音節判定，絕不依賴候選詞推測補全）
+    open_sets = defaultdict(set)
+    q_sets = defaultdict(set)
+    for (ch, code), (py, w, tier, pri) in list(entries.items()) + list(ai_entries.items()):
+        base = code[:-1]
+        tone = int(code[-1])
+        py_noq = py[:-1] if py.endswith("q") else py
+        if tone == 5:
+            q_sets[base].add(py_noq)
+        else:
+            open_sets[base].add(py_noq)
+    var_open_pairs = []
+    var_q_pairs = []
+    for base in sorted(set(open_sets) | set(q_sets)):
+        oset = open_sets.get(base) or q_sets.get(base) or set()
+        if len(oset) == 1:
+            v = next(iter(oset))
+            if v != base:
+                var_open_pairs.append(f"{base}|{v}")
+        qset = q_sets.get(base) or set()
+        if len(qset) == 1:
+            v = next(iter(qset))
+            if v != base:
+                var_q_pairs.append(f"{base}|{v}")
+
     template = TEMPLATE.read_text(encoding="utf-8")
-    lua = template.replace("@@DATA@@", data).replace("@@SYLS@@", "|".join(syls))
+    lua = (template
+           .replace("@@DATA@@", data)
+           .replace("@@SYLS@@", "|".join(syls))
+           .replace("@@VAR_OPEN@@", "\n".join(var_open_pairs))
+           .replace("@@VAR_Q@@", "\n".join(var_q_pairs)))
     (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
+    print(f"確定性變體折合表：VAR_OPEN {len(var_open_pairs)} 項、VAR_Q {len(var_q_pairs)} 項")
 
     # 3. 字頭讀音表（供 tools/build_reverse.py）
     readings = defaultdict(list)

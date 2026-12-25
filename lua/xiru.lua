@@ -2,9 +2,10 @@
 -- 由 tools/build_dict.py 由 tools/xiru_filter_template.lua 與字音表生成，勿手改。
 --
 -- 功能：
---   1. 預編輯碼顯示預設候選的正確西儒拼音全拼（保留 û、î、é 等變體字母與入聲韻尾 q，不顯示聲調數字）。
---   2. 候選註釋（漢字上方／後方的拼音注音）預設帶聲調數字，如 唇 chûn2、八 baq5。
---   3. 讀音輸入相容：聲調輸入字母 j/jj/x/xx/q 可省略；ui/uei、un/uen 可作簡拼，但預編輯碼一律還原為原始全拼。
+--   1. 預編輯碼嚴格基於用戶實際輸入的字母，僅在完整音節無歧義對應變體字母（û、î、é）時自動折合顯示，
+--      絕不依賴首選候選詞推測補全未輸入的字母（如 q、ng、e）或吞掉聲調輔助鍵（j/jj/x/xx/q）。
+--   2. 候選註釋（漢字上方／後方的拼音注音）預設帶完整西儒拼音與聲調數字，如 唇 chûn2、八 baq5。
+--   3. 讀音輸入相容：聲調輸入字母 j/jj/x/xx/q 可省略；ui/uei、un/uen 可作簡拼；疑母 ng 可省略。
 --   4. 普通話拼音反查（` 前綴）：資料內嵌於 lua/xiru_fancha.lua，按需載入。
 --   5. 詞語擴展詞庫：由 lua/xiru_phrases.lua 依「字的所有讀音組合」即時比對，不依賴預先展開的龐大詞典。
 local M = {}
@@ -43209,6 +43210,193 @@ local SYL_RAW = [==[
 ba|bai|ban|bang|bau|be|beng|beu|bi|biau|bie|bien|bieu|bin|bing|bio|bo|bu|bua|buei|buen|bun|bung|buon|ca|cai|can|cang|cau|ce|cen|ceng|ceu|cha|chai|chan|chang|chau|che|chen|cheng|cheu|chi|chin|ching|cho|chu|chua|chuai|chuan|chuang|chue|chuen|chui|chun|chung|chyue|chyuen|chyun|ci|ciang|ciau|cie|cien|cieu|cin|cing|cio|co|cu|cua|cui|cun|cung|cuon|cy|cyu|cyue|cyuen|cyun|da|dai|dan|dang|dau|de|den|deng|deu|di|dia|diai|diau|die|dien|dieu|ding|do|du|dua|dui|dun|dung|duon|dyue|fa|fai|fan|fang|feng|feu|fi|fieu|fo|fu|fue|fuen|fung|ga|gai|gan|gang|gau|ge|gen|geng|geu|gi|gia|giai|giang|giau|gie|gien|gieu|gin|ging|gio|giu|giung|go|gu|gua|guai|guan|guang|gue|guei|guen|gueng|gun|gung|guo|guon|gyu|gyue|gyuen|gyun|ha|hai|han|hang|hau|he|hen|heng|heu|hi|hia|hiai|hiang|hiau|hie|hien|hieu|hin|hing|hio|hiu|hiung|ho|hu|hua|huai|huan|huang|hue|huei|huen|hun|hung|huo|huon|hyu|hyue|hyuen|hyun|ka|kai|kan|kang|kau|ke|ken|keng|keu|ki|kia|kiai|kiang|kiau|kie|kien|kieu|kin|king|kio|kiu|kiung|ko|ku|kua|kuai|kuan|kuang|kuei|kuen|kueng|kun|kung|kuo|kuon|kyu|kyue|kyuen|kyun|la|lai|lan|lang|lau|le|len|leng|leu|li|lia|liai|liang|liau|lie|lien|lieu|lin|ling|lio|lo|lu|luai|lui|lun|lung|luon|lyu|lyue|lyuen|lyun|ma|mai|man|mang|mau|me|meng|meu|mi|miau|mie|mien|mieu|min|ming|mo|mu|muei|muen|mui|mung|muon|na|nai|nan|nang|nau|ne|neng|neu|ngai|ngan|ngang|ngau|nge|ngen|ngeng|ngeu|ngia|ngiang|ngo|ngu|nguan|ngue|nguei|nguen|ngun|ngung|nguo|ngyue|ni|nia|niai|niang|niau|nie|nien|nieu|nin|ning|nio|no|nu|nua|nuai|nuan|nue|nui|nun|nung|nuo|nuon|nyu|nyuen|o|pa|pai|pan|pang|pau|pe|pen|peng|peu|pi|piau|pie|pien|pin|ping|po|pu|puei|puen|pun|pung|puon|rai|ran|rang|rau|re|ren|reng|reu|rin|ro|ru|rue|ruen|rui|run|rung|sa|sai|san|sang|sau|se|sen|seng|seu|sha|shai|shan|shang|shau|she|shen|sheu|shi|shiau|shie|shieu|shin|shing|sho|shu|shua|shuai|shuang|shue|shuei|shuen|shui|shun|shung|si|siai|siang|siau|sie|sien|sieu|sin|sing|sio|so|su|sua|sue|sui|sun|sung|suon|sy|syu|syue|syuen|syun|ta|tai|tan|tang|tau|te|ten|teng|teu|ti|tiai|tiau|tie|tien|tin|ting|to|tu|tui|tun|tung|tuon|va|vai|van|vang|vi|vu|vue|vuei|vuen|wa|wai|wan|wang|wei|wen|wo|won|wu|wung|ya|yai|yang|yau|ye|yen|yeu|yi|yin|ying|yiu|yl|yo|yu|yue|yuen|yun|yung|za|zai|zan|zang|zau|ze|zen|zeng|zeu|zha|zhai|zhan|zhang|zhau|zhe|zhen|zheng|zheu|zhi|zhia|zhie|zhin|zhing|zho|zhu|zhua|zhuai|zhuang|zhue|zhuen|zhui|zhun|zhung|zhuo|zi|ziang|ziau|zie|zien|zieu|zin|zing|zio|zo|zu|zui|zun|zung|zuo|zuon|zy|zyu|zyue|zyuen
 ]==]
 
+local VAR_OPEN_RAW = [==[
+be|bé
+bie|bié
+bien|bién
+ce|cé
+che|ché
+chen|chén
+chi|chî
+chin|chîn
+ching|chîng
+chue|chué
+chuen|chuén
+chun|chûn
+chyue|chyué
+chyuen|chyuén
+cie|cié
+cien|cién
+cyue|cyué
+cyuen|cyuén
+de|dé
+die|dié
+dien|dién
+dyue|dyué
+ge|gé
+gie|gié
+gien|gién
+gue|gué
+gyue|gyué
+gyuen|gyuén
+he|hé
+hie|hié
+hien|hién
+hue|hué
+hyue|hyué
+hyuen|hyuén
+ke|ké
+kie|kié
+kien|kién
+kyue|kyué
+kyuen|kyuén
+le|lé
+lie|lié
+lien|lién
+lyue|lyué
+lyuen|lyuén
+me|mé
+mie|mié
+mien|mién
+nge|ngé
+ngyue|ngyué
+nie|nié
+nien|nién
+nue|nué
+nyuen|nyuén
+pe|pé
+pie|pié
+pien|pién
+re|ré
+ren|rén
+rin|rîn
+ru|rû
+rue|rué
+ruen|ruén
+run|rûn
+se|sé
+she|shé
+shen|shén
+shi|shî
+shie|shié
+shin|shîn
+shing|shîng
+shu|shû
+shue|shué
+shuen|shuén
+shun|shûn
+sie|sié
+sien|sién
+syue|syué
+syuen|syuén
+te|té
+tie|tié
+tien|tién
+ye|yé
+yen|yén
+yue|yué
+yuen|yuén
+ze|zé
+zhe|zhé
+zhen|zhén
+zhi|zhî
+zhie|zhié
+zhin|zhîn
+zhing|zhîng
+zhue|zhué
+zhuen|zhuén
+zhun|zhûn
+zie|zié
+zien|zién
+zyue|zyué
+zyuen|zyuén
+]==]
+
+local VAR_Q_RAW = [==[
+be|bé
+bie|bié
+ce|cé
+chue|chué
+chyue|chyué
+cie|cié
+cyue|cyué
+de|dé
+die|dié
+ge|gé
+gie|gié
+gue|gué
+gyue|gyué
+he|hé
+hie|hié
+hue|hué
+hyue|hyué
+ke|ké
+kie|kié
+kyue|kyué
+le|lé
+lie|lié
+lyue|lyué
+me|mé
+mie|mié
+nge|ngé
+ngyue|ngyué
+nie|nié
+nue|nué
+pe|pé
+pie|pié
+rue|rué
+se|sé
+shie|shié
+shue|shué
+sie|sié
+syue|syué
+te|té
+tie|tié
+ye|yé
+yue|yué
+ze|zé
+zhie|zhié
+zhue|zhué
+zie|zié
+zyue|zyué
+]==]
+
+local VAR_OPEN, VAR_Q = {}, {}
+for line in VAR_OPEN_RAW:gmatch('[^\n]+') do
+  local b, v = line:match('^([a-z]+)|(.+)$')
+  if b and v then VAR_OPEN[b] = v end
+end
+for line in VAR_Q_RAW:gmatch('[^\n]+') do
+  local b, v = line:match('^([a-z]+)|(.+)$')
+  if b and v then VAR_Q[b] = v end
+end
+
+-- 僅將用戶實際輸入的單個音節片段中無歧義的字母折合為變體字母（û/î/é），
+-- 保留所有原始字母、前綴、簡拼與聲調輔助鍵（j/jj/x/xx/q），絕不補入未輸入的字母。
+local function fold_preedit_token(tok)
+  if not tok or tok == '' then return tok end
+  local base, suf = tok, ''
+  if #tok > 2 and (tok:sub(-2) == 'jj' or tok:sub(-2) == 'xx') then
+    base, suf = tok:sub(1, -3), tok:sub(-2)
+  elseif #tok > 1 then
+    local last = tok:sub(-1)
+    if last == 'j' or last == 'x' or last == 'q' then
+      base, suf = tok:sub(1, -2), last
+    end
+  end
+  if suf == 'q' then
+    local v = VAR_Q[base]
+    return v and (v .. 'q') or tok
+  end
+  local v = VAR_OPEN[base]
+  return v and (v .. suf) or tok
+end
+
+local function fold_preedit_str(s)
+  if not s or s == '' then return s end
+  return (s:gsub('[a-z]+', fold_preedit_token))
+end
+
 local function clean_code(code)
   code = (code or ''):lower():gsub('[^a-z0-9]', '')
   return code
@@ -43334,6 +43522,12 @@ function M.preedit_filter(input, env)
       local mc = map_comment(text, comment)
       if mc then new_comment = mc end
     else
+      -- 預編輯碼一律嚴格基於用戶實際輸入的字母，僅做無歧義的變體字母（û/î/é）折合；
+      -- 絕不以首選候選詞的完整音節覆蓋／補全預編輯碼。
+      if cand.type ~= 'xiru_phrase' and preedit ~= '' then
+        local fp = fold_preedit_str(preedit)
+        if fp ~= preedit then new_preedit = fp end
+      end
       local nchar = nchars(text)
       if nchar == 1 then
         local pre, com
@@ -43344,33 +43538,8 @@ function M.preedit_filter(input, env)
         if not pre and preedit ~= '' then
           pre, com = map_word(text, preedit)
         end
-        if pre then
-          new_preedit = pre
-          new_comment = com or pre
-        end
-      else
-        -- 多字候選：嘗試逐字取得音節碼，拼出完整西儒拼音全拼
-        local ok_s, sent = pcall(function() return genuine:to_sentence() end)
-        if ok_s and sent then
-          local ok_e, comps = pcall(function() return sent.entrys end)
-          if ok_e and type(comps) == 'table' and #comps > 0 then
-            local parts = {}
-            local all = true
-            for _, comp in ipairs(comps) do
-              local ok_t, ctext = pcall(function() return comp.text end)
-              local ok_p, cpre = pcall(function() return comp.preedit end)
-              local pre, com = map_word(ok_t and ctext or '', ok_p and cpre or '')
-              if pre then
-                parts[#parts + 1] = pre
-              else
-                all = false
-                break
-              end
-            end
-            if all and #parts > 0 then
-              new_preedit = table.concat(parts, '')
-            end
-          end
+        if com then
+          new_comment = com
         end
       end
     end
@@ -43539,17 +43708,17 @@ local function segment_chunk(chunk, out, path)
     if SYL_SET[b] then
       local rest = chunk:sub(l + 1)
       if rest == '' then
-        path[#path + 1] = { base = b, tone = 0 }
+        path[#path + 1] = { base = b, tone = 0, raw = b }
         segment_chunk(rest, out, path)
         path[#path] = nil
       else
-        path[#path + 1] = { base = b, tone = 0 }
+        path[#path + 1] = { base = b, tone = 0, raw = b }
         segment_chunk(rest, out, path)
         path[#path] = nil
       end
       for _, mk in ipairs(TONE_MARKS) do
         if rest:sub(1, #mk[1]) == mk[1] then
-          path[#path + 1] = { base = b, tone = mk[2] }
+          path[#path + 1] = { base = b, tone = mk[2], raw = b .. mk[1] }
           segment_chunk(rest:sub(#mk[1] + 1), out, path)
           path[#path] = nil
         end
@@ -43605,7 +43774,7 @@ local function match_at(P, sylls, i, L)
             end
             read_adj = read_adj + (TIER_PENALTY[tr] or -3500)
             if tr == 1 and ridx == 1 then read_adj = read_adj + 10 end
-            pres[j] = pre
+            pres[j] = fold_preedit_token(s.raw or s.base)
             coms[j] = pre .. tn
           end
           if okall then

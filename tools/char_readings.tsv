@@ -9682,8 +9682,6 @@
 丽	li	2	li	li2
 丽	li	3	li	li3
 丽	li	4	li	li4
-举	gyu	3	gyu	gyu3
-举	yu	2	yu	yu2
 丿	fu	5	fuq	fuq5
 丿	pie	5	piéq	piéq5
 丿	sie	5	siéq	siéq5
@@ -9796,6 +9794,7 @@
 亘	geng	4	geng	geng4
 亘	syuen	1	syuén	syuén1
 亙	geng	4	geng	geng4
+亙	syuen	1	syuén	syuén1
 些	sie	1	sié	sié1
 些	so	4	so	so4
 亜	ya	4	ya	ya4
@@ -12816,7 +12815,6 @@
 固	gu	4	gu	gu4
 囻	gue	5	guéq	guéq5
 囼	tai	1	tai	tai1
-国	gue	5	guéq	guéq5
 囿	hu	5	huq	huq5
 囿	yeu	4	yeu	yeu4
 圀	gue	5	guéq	guéq5
@@ -13517,8 +13515,6 @@
 夂	zhung	1	zhung	zhung1
 夃	gu	1	gu	gu1
 夃	gu	3	gu	gu3
-处	chu	3	chû	chû3
-处	chu	4	chû	chû4
 夅	giang	4	giang	giang4
 夅	hiang	2	hiang	hiang2
 夆	fung	1	fung	fung1
@@ -16223,7 +16219,6 @@
 悩	lu	3	lu	lu3
 悩	nau	3	nau	nau3
 悪	o	5	oq	oq5
-悫	kio	5	kioq	kioq5
 悰	cung	2	cung	cung2
 悱	fi	3	fi	fi3
 悲	bi	1	bi	bi1
@@ -17093,7 +17088,9 @@
 拺	se	5	séq	séq5
 拻	buei	4	buei	buei4
 拼	beng	1	beng	beng1
+拼	bien	4	bién	bién4
 拼	bing	4	bing	bing4
+拼	fuen	4	fuen	fuen4
 拼	peng	1	peng	peng1
 拽	yi	4	yi	yi4
 拾	gie	5	giéq	giéq5
@@ -20947,7 +20944,6 @@
 涚	shui	4	shui	shui4
 涜	du	5	duq	duq5
 涥	heng	1	heng	heng1
-涩	se	5	séq	séq5
 涪	feu	2	feu	feu2
 涫	guon	1	guon	guon1
 涫	guon	4	guon	guon4
@@ -23645,7 +23641,6 @@
 甹	yeu	2	yeu	yeu2
 町	hi	2	hi	hi2
 町	ting	3	ting	ting3
-画	hue	5	huéq	huéq5
 甼	ting	3	ting	ting3
 甽	gyuen	3	gyuén	gyuén3
 甽	syun	2	syun	syun2
@@ -27490,7 +27485,6 @@
 肻	keng	3	keng	keng3
 肼	zing	3	zing	zing3
 肽	tai	4	tai	tai4
-胁	hie	5	hiéq	hiéq5
 胂	chin	1	chîn	chîn1
 胂	shin	1	shîn	shîn1
 胂	yi	2	yi	yi2
@@ -34461,8 +34455,6 @@
 闦	yin	2	yin	yin2
 闧	ruen	3	ruén	ruén3
 闾	lyu	2	lyu	lyu2
-阌	min	2	min	min2
-阌	vuen	2	vuen	vuen2
 阜	feu	3	feu	feu3
 阜	fu	3	fu	fu3
 阞	le	5	léq	léq5
@@ -34669,6 +34661,7 @@
 隶	yi	4	yi	yi4
 隷	li	4	li	li4
 隸	li	4	li	li4
+隸	yi	4	yi	yi4
 隹	zhui	1	zhui	zhui1
 隺	ho	5	hoq	hoq5
 隺	hu	5	huq	huq5
@@ -35543,7 +35536,6 @@
 饦	to	5	toq	toq5
 饿	ngo	4	ngo	ngo4
 馀	yu	2	yu	yu2
-馆	guon	4	guon	guon4
 首	sheu	3	sheu	sheu3
 首	sheu	4	sheu	sheu4
 首	shieu	3	shieu	shieu3
@@ -38124,7 +38116,6 @@
 𢢭	yu	2	yu	yu2
 𢢶	yi	4	yi	yi4
 𢣁	gung	1	gung	gung1
-𢣗	mo	3	mo	mo3
 𢣢	hie	5	hiéq	hiéq5
 𢣷	di	5	diq	diq5
 𢤄	sung	1	sung	sung1
@@ -38325,8 +38316,6 @@
 𣐿	yi	1	yi	yi1
 𣑁	chung	4	chung	chung4
 𣑐	diau	4	diau	diau4
-𣑫	do	1	do	do1
-𣑫	do	4	do	do4
 𣑯	tu	2	tu	tu2
 𣑲	buei	4	buei	buei4
 𣑿	feu	2	feu	feu2
@@ -39085,7 +39074,7 @@
 𥿡	ni	2	ni	ni2
 𥿢	hung	2	hung	hung2
 𥿮	zhi	4	zhî	zhî4
-𦀉	do	3	do	do3
+𥿰	do	3	do	do3
 𦀚	ting	1	ting	ting1
 𦀡	yu	3	yu	yu3
 𦀩	duon	4	duon	duon4
@@ -39435,7 +39424,6 @@
 𧏾	ni	5	niq	niq5
 𧏿	zhu	5	zhuq	zhuq5
 𧐅	cyu	1	cyu	cyu1
-𧐇	wei	4	wei	wei4
 𧐢	hau	2	hau	hau2
 𧑅	yue	5	yuéq	yuéq5
 𧑐	shu	5	shûq	shûq5

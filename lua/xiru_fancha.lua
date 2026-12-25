@@ -1283,13 +1283,15 @@ bie|𢠳|200|biéq5 piéq5
 bin|份|100000|bin1
 bin|彬|100000|bin1
 bin|郴|100000|cen1 chîn1
+bin|濱|99990|bin1
 bin|瀕|99990|bin1 pin2
 bin|玢|20000|bin1
-bin|禀|20000|bin3
 bin|豳|20000|bin1
+bin|稟|19990|bin3 lin3
+bin|濵|1000|bin1
+bin|禀|1000|bin3
 bin|攽|500|bin1
 bin|汃|500|paq5
-bin|濵|500|bin1
 bin|虨|500|ban1 bin1
 bin|賔|500|bin1
 bin|霦|500|bin1
@@ -1311,11 +1313,9 @@ bin|檳|200|bin1
 bin|殯|200|bin4
 bin|氞|200|bing3
 bin|浜|200|bang1 beng1 beng3 bing3
-bin|濱|200|bin1
 bin|璸|200|bin1 pién2
 bin|癛|200|bin3 kin2 lin3
 bin|砏|200|bin1 fuen1 pan1 pin1
-bin|稟|200|bin3 lin3
 bin|穦|200|pin1
 bin|繽|200|pin1
 bin|臏|200|bin3 bién3 bun3 pin2
@@ -1343,12 +1343,14 @@ bing|病|100000|bing4
 bing|秉|100000|bing3
 bing|迸|100000|peng1
 bing|並|99990|buon3
+bing|併|99990|bing3 bing4
 bing|幷|99990|bing3 bing4
 bing|摒|20000|bing4
-bing|禀|20000|bin3
 bing|芮|20000|rui4
 bing|邴|20000|bing3
-bing|倂|500|bing3 bing4
+bing|稟|19990|bin3 lin3
+bing|倂|1000|bing3 bing4
+bing|禀|1000|bin3
 bing|寎|500|bing3
 bing|屛|500|bing3 bing4
 bing|怲|500|bing3 bing4
@@ -1371,7 +1373,6 @@ bing|䗒|200|beng3
 bing|䴵|200|bing3
 bing|仌|200|bing1
 bing|仒|200|bing1
-bing|併|200|bing3 bing4
 bing|偋|200|bing3 bing4
 bing|傡|200|beng3
 bing|冫|200|bing1
@@ -1385,7 +1386,6 @@ bing|梹|200|bin1
 bing|棅|200|bing3 bing4
 bing|檳|200|bin1
 bing|眪|200|bing3 fang3
-bing|稟|200|bin3 lin3
 bing|窉|200|bing3 bing4 hing4 kiung4 peng4
 bing|苪|200|bing3
 bing|鈵|200|bing3 bing4
@@ -1922,13 +1922,14 @@ ceng|䉕|200|ceng2
 ceng|曽|200|zeng1
 ceng|碀|200|ceng2
 ceng|驓|200|ceng2 zeng4
-cha|刹|100000|chaq5
 cha|叉|100000|cha1 chai1
 cha|察|100000|chaq5
 cha|差|100000|cai1 cha1 cha4 chai1 chî1 cy1
+cha|插|100000|chaq5 ciéq5 zéq5
 cha|茬|100000|cha2
 cha|茶|100000|cha2
 cha|蜡|100000|zha4
+cha|剎|99990|chaq5
 cha|詫|99990|cha4 du4
 cha|姹|20000|du4 zha3
 cha|杈|20000|cha1 chai4
@@ -1936,11 +1937,12 @@ cha|楂|20000|cha2 zha1
 cha|槎|20000|cha3
 cha|汊|20000|cha4 zha4
 cha|奼|19990|cha4
+cha|刹|1000|chaq5
+cha|揷|1000|chaq5
 cha|䕓|500|chaq5
 cha|䡨|500|cai1 chai1 cy1
 cha|䶪|500|caq5
 cha|扠|500|cha1
-cha|揷|500|chaq5
 cha|溠|500|zha4
 cha|秅|500|cha2 du4
 cha|臿|500|chaq5
@@ -1970,14 +1972,12 @@ cha|䤩|200|zéq5
 cha|仛|200|cha4 doq5 toq5 zhoq5
 cha|侘|200|cha1 cha4
 cha|偛|200|chaq5 ciq5 zaq5 zéq5
-cha|剎|200|chaq5
 cha|喳|200|zha1
 cha|嗏|200|cha1
 cha|嚓|200|chaq5
 cha|垞|200|cha2
 cha|岔|200|cha4
 cha|挿|200|chaq5
-cha|插|200|chaq5 ciéq5 zéq5
 cha|搽|200|cha2
 cha|摖|200|chaq5 ci4
 cha|查|200|cha2 chai2 zha1
@@ -2610,12 +2610,12 @@ chi|池|100000|chéq5 chî2
 chi|治|100000|chî2 zhî4
 chi|离|100000|li2
 chi|翅|100000|chî4 shî1 shî4
-chi|耻|100000|chî3
 chi|茬|100000|cha2
 chi|赤|100000|cheq5
 chi|赫|100000|hiq5 héq5 sheq5
 chi|喫|99990|kiq5
 chi|幟|99990|chî4
+chi|恥|99990|chî3
 chi|熾|99990|chî4
 chi|癡|99990|chî1
 chi|遲|99990|chî2 zhî4
@@ -2641,6 +2641,7 @@ chi|踟|20000|chî2
 chi|魑|20000|chî1
 chi|飭|19990|cheq5
 chi|鴟|19990|chî1
+chi|耻|1000|chî3
 chi|㢋|500|chî3
 chi|㶴|500|chî3
 chi|䀸|500|zhî4
@@ -2756,7 +2757,6 @@ chi|彽|200|chî2 di1 tui2
 chi|徥|200|shî2 shî3 siai3 ti3 tiai2 zhai3 zhî3
 chi|徲|200|chî2 ti2
 chi|恜|200|cheq5
-chi|恥|200|chî3
 chi|慗|200|cheq5
 chi|慸|200|chai4 chî4 di4
 chi|憏|200|chî4
@@ -3049,7 +3049,6 @@ chu|䶥|200|cha2 zha1 zu3 zyu1
 chu|傗|200|chuq5 hiuq5
 chu|儊|200|chu4
 chu|処|200|chû3
-chu|处|200|chû3 chû4
 chu|岀|200|chui4 chûq5
 chu|幮|200|chû2
 chu|廚|200|chû2
@@ -3358,6 +3357,7 @@ ci|辞|100000|cy2 sy2
 ci|雌|100000|ci1 cy1
 ci|厠|99990|chî4 cy4
 ci|廁|99990|chî4
+ci|茲|99990|cy2 zy1
 ci|詞|99990|cy2 sy2
 ci|賜|99990|sy4
 ci|辭|99990|cy2 sy2
@@ -3414,7 +3414,6 @@ ci|甆|200|cy2
 ci|皉|200|ci3 cy3
 ci|礠|200|cy2
 ci|糍|200|cy2
-ci|茲|200|cy2 zy1
 ci|莿|200|cy4
 ci|薋|200|cy2 zy1
 ci|蚝|200|cy4
@@ -3431,14 +3430,16 @@ ci|鷀|200|cy2 zy1
 ci|𩨨|200|zhî4
 ci|𪘲|200|ci1 yai2
 cong|从|100000|cung2
-cong|葱|100000|cung1
 cong|叢|99990|cung2
 cong|囪|99990|cung1
 cong|從|99990|chuang2 cung1 cung2 zung4
+cong|蔥|99990|cung1
 cong|淙|20000|chuang2 cung2 shang4 shuang4 zhuang4
 cong|琮|20000|cung2
-cong|苁|20000|cung1 zung3
 cong|樅|19990|cung1 zung1
+cong|蓯|19990|cung1 zung3 sung3
+cong|苁|1000|cung1 zung3
+cong|葱|1000|cung1
 cong|䕺|500|cung2
 cong|䡯|500|zung3
 cong|忩|500|cung1
@@ -3503,8 +3504,6 @@ cong|繱|200|cung1 zung3
 cong|聡|200|cung1
 cong|聰|200|cung1
 cong|茐|200|cung1
-cong|蓯|200|cung1 sung3 zung3
-cong|蔥|200|cung1
 cong|蟌|200|cung1
 cong|衳|200|cung3 zhung1
 cong|誴|200|cung2
@@ -3735,11 +3734,11 @@ cuo|莏|500|so1
 cuo|莝|500|co4
 cuo|蓌|500|co4
 cuo|襊|500|cui4
-cuo|酂|500|zan4
 cuo|醝|500|co2
 cuo|齰|500|zéq5
 cuo|齹|500|co2
 cuo|𥰭|500|co2
+cuo|酂|400|zan4
 cuo|㟇|200|co2 zo3 zo4
 cuo|㭫|200|co2 cuon2
 cuo|㽨|200|co2 zié1
@@ -3767,6 +3766,7 @@ cuo|齚|200|shéq5 zéq5
 da|大|100000|da4 dai4 do4 tai4 to4
 da|打|100000|ding3 ta3
 da|搭|100000|taq5
+da|留|100000|lieu2 lieu4
 da|撻|99990|taq5
 da|達|99990|daq5
 da|嗒|20000|taq5
@@ -3809,7 +3809,6 @@ da|榙|200|daq5 hoq5 taq5
 da|溚|200|daq5 zhaq5
 da|炟|200|daq5
 da|燵|200|daq5
-da|留|200|lieu2 lieu4
 da|畣|200|daq5
 da|疉|200|diéq5
 da|疊|200|diéq5
@@ -3846,7 +3845,6 @@ dai|歹|100000|dai3
 dai|殆|100000|dai3 dai4
 dai|袋|100000|dai4
 dai|逮|100000|dai3 dai4 di4
-dai|隶|100000|yi4
 dai|帶|99990|dai4
 dai|貸|99990|déq5 tai4
 dai|埭|20000|dai4
@@ -3855,6 +3853,7 @@ dai|炱|20000|tai2
 dai|黛|20000|dai4
 dai|紿|19990|tai2 tai4
 dai|駘|19990|dai3 tai1 tai2
+dai|隶|1000|yi4
 dai|㿃|500|dai4 zhî4
 dai|忕|500|shî4
 dai|汏|500|dai4 taq5
@@ -4099,25 +4098,27 @@ dao|倒|100000|dau3 dau4
 dao|刀|100000|dau1 diau1
 dao|到|100000|dau4
 dao|悼|100000|dau4
-dao|盗|100000|dau4
 dao|稻|100000|dau3
 dao|蹈|100000|dau4
 dao|道|100000|dau3 dau4
 dao|導|99990|dau4
 dao|島|99990|dau3
 dao|擣|99990|dau3
+dao|盜|99990|dau4
 dao|禱|99990|dau3 dau4
 dao|叨|20000|tau1
 dao|忉|20000|dau1
 dao|纛|20000|dau3 dau4 duq5 tau2
 dao|幬|19990|cheu2 chû2 dau4 tau2
 dao|韜|19990|tau1 tau4
+dao|盗|1000|dau4
 dao|䆃|500|dau3 dau4
 dao|幍|500|tau1
 dao|禂|500|chû2 dau3 zhû1
 dao|翿|500|dau4 tau2
 dao|舠|500|dau1
-dao|鱽|500|dau1
+dao|魛|490|dau1
+dao|鱽|400|dau1
 dao|㠀|200|dau3 diau3
 dao|㧅|200|muq5
 dao|㨶|200|dau3
@@ -4143,7 +4144,6 @@ dao|灱|200|chau1 hiau1
 dao|灲|200|hiau1
 dao|燾|200|cheu2 dau4 tau2
 dao|瓙|200|dau4
-dao|盜|200|dau4
 dao|稲|200|dau4
 dao|箌|200|dau4 zhau4 zhoq5
 dao|菿|200|dau3 dau4 zhau4 zhoq5
@@ -4156,7 +4156,6 @@ dao|陦|200|dau3
 dao|隝|200|dau3 diau3
 dao|隯|200|dau3
 dao|鞱|200|tau1
-dao|魛|200|dau1
 de|地|100000|di4
 de|底|100000|di3 zhî1 zhî3
 de|得|100000|déq5
@@ -4799,9 +4798,11 @@ dou|逗|100000|deu4
 dou|都|100000|du1
 dou|陡|100000|deu3
 dou|讀|99990|deu4 duq5
+dou|鬥|99990|deu4 kioq5
 dou|蚪|20000|deu3
 dou|竇|19990|deu4
 dou|鬩|19990|hiq5
+dou|闘|1000|deu4
 dou|䄈|500|shû4
 dou|兠|500|deu1
 dou|吺|500|deu1
@@ -4809,7 +4810,6 @@ dou|枓|500|deu3 zhû3
 dou|梪|500|shû3
 dou|脰|500|deu4
 dou|鋀|500|deu3
-dou|闘|500|deu4
 dou|𧱓|500|deu4
 dou|餖|490|deu4
 dou|㓸|200|deu1 zhoq5
@@ -4847,7 +4847,6 @@ dou|裋|200|duon3 shû3 shû4
 dou|郖|200|deu1 deu4
 dou|閗|200|deu4
 dou|阧|200|deu3
-dou|鬥|200|deu4 kioq5
 dou|鬦|200|deu4
 dou|鬪|200|deu4
 dou|鬬|200|deu4
@@ -5129,6 +5128,7 @@ duo|跢|500|do4
 duo|陊|500|zhî3
 duo|鬌|500|chui2 do3
 duo|𢜬|500|doq5
+duo|𥿰|500|do3
 duo|𨦃|500|do4
 duo|嚲|490|do3
 duo|㖼|200|meu2
@@ -5214,10 +5214,10 @@ e|遏|100000|oq5
 e|鄂|100000|ngoq5 nioq5
 e|阿|100000|o1
 e|隘|100000|yai4
-e|饿|100000|ngo4
 e|啞|99990|ngéq5 ya1 ya3
 e|惡|99990|oq5 wu1 wu4 ya4
 e|額|99990|ngéq5
+e|餓|99990|ngo4
 e|鵝|99990|ngo2
 e|呃|20000|yai4
 e|噩|20000|ngoq5 nioq5
@@ -5236,6 +5236,7 @@ e|鰐|19990|nioq5
 e|鱷|19990|ngoq5
 e|鶚|19990|ngoq5 nioq5
 e|齶|19990|ngoq5 nioq5
+e|饿|1000|ngo4
 e|㗉|500|lioq5
 e|㟧|500|nioq5
 e|㠋|500|nioq5
@@ -5360,7 +5361,6 @@ e|鑩|200|nioq5
 e|頋|200|gu4 ngo3
 e|頟|200|ngéq5
 e|顎|200|ngoq5 nioq5
-e|餓|200|ngo4
 e|餩|200|ngéq5 yiq5
 e|魤|200|hua4 ngo2
 e|鰪|200|goq5 oq5
@@ -5785,7 +5785,6 @@ fen|噴|99990|puen1 puen4
 fen|墳|99990|fuen2 fuen3
 fen|奮|99990|fuen4
 fen|憤|99990|fuen3 fuen4
-fen|拚|99990|bién4 fuen4
 fen|糞|99990|fuen4
 fen|紛|99990|fuen1
 fen|棼|20000|fuen1 fuen2
@@ -5793,6 +5792,7 @@ fen|瀵|20000|fuen4
 fen|玢|20000|bin1
 fen|鼢|20000|fuen3
 fen|僨|19990|fuen4
+fen|拚|1000|bién4 fuen4
 fen|䆏|500|fi4
 fen|坋|500|fuen3
 fen|妢|500|fuen2
@@ -6518,7 +6518,8 @@ gang|鋼|99990|gang1
 gang|缶|20000|feu3
 gang|罡|20000|gang1
 gang|舡|20000|hiang1
-gang|韁|19990|giang1
+gang|繮|19990|giang1
+gang|韁|1000|giang1
 gang|㼚|500|gang1
 gang|㽘|500|gang1 gang3
 gang|䴚|500|gang3
@@ -6551,7 +6552,6 @@ gang|疘|200|gung1
 gang|碙|200|gang1
 gang|笐|200|gang1 hang2 hang4 hiang4
 gang|筻|200|ging4
-gang|繮|200|giang1
 gang|缻|200|feu3 hiang2
 gang|罁|200|gang1
 gang|豇|200|giang1
@@ -6801,14 +6801,14 @@ ge|𩾷|200|go1 guo1
 gei|給|99990|giq5 kin2
 gen|根|100000|gen1 hen2
 gen|跟|100000|gen1
-gen|亘|20000|geng4 syuén1
 gen|艮|20000|gen4
+gen|亙|19990|geng4 syuén1
 gen|閬|19990|lang2 lang4
+gen|亘|1000|geng4 syuén1
 gen|珢|500|gen4 yin2
 gen|㫔|200|gen4
 gen|㮓|200|geng3
 gen|䫀|200|dién3 gen3 gen4 gién3 guen3
-gen|亙|200|geng4
 gen|哏|200|gin1 hen3
 gen|茛|200|gen4 gién4
 gen|蛝|200|hién2 yin2
@@ -6819,20 +6819,23 @@ geng|羹|100000|geng1
 geng|耕|100000|geng1
 geng|耿|100000|geng3 ging3
 geng|頸|99990|ging3
-geng|亘|20000|geng4 syuén1
 geng|哽|20000|geng3
+geng|亙|19990|geng4 syuén1
 geng|綆|19990|geng3
 geng|賡|19990|geng1 geng4
 geng|鯁|19990|geng3
+geng|亘|1000|geng4 syuén1
 geng|䱴|500|geng1
 geng|堩|500|geng4
 geng|挭|500|geng3
-geng|搄|500|geng1
 geng|秔|500|geng1
-geng|縆|500|geng1
+geng|緪|500|geng1 geng4
 geng|褧|500|king3 kiung3
 geng|骾|500|geng3
+geng|揯|490|geng1 geng4
 geng|鶊|490|geng1
+geng|搄|400|geng1
+geng|縆|400|geng1
 geng|㪅|200|geng4
 geng|㹴|200|geng1
 geng|㹹|200|geng1
@@ -6844,12 +6847,10 @@ geng|䢚|200|geng1
 geng|䱍|200|geng4
 geng|䱎|200|geng4
 geng|䱭|200|geng3
-geng|亙|200|geng4
 geng|刯|200|geng1
 geng|埂|200|geng1 geng3
 geng|峺|200|geng3
 geng|掶|200|ziéq5
-geng|揯|200|geng1 geng4
 geng|椩|200|geng1
 geng|浭|200|geng1
 geng|炚|200|guang1
@@ -6859,7 +6860,6 @@ geng|畊|200|geng1 ging1 ping2
 geng|稉|200|geng1
 geng|粳|200|geng1 ging1
 geng|絚|200|geng4
-geng|緪|200|geng1 geng4
 geng|羮|200|lang2
 geng|莄|200|geng3
 geng|菮|200|geng1
@@ -6872,7 +6872,6 @@ gong|供|100000|gung1 gung4
 gong|公|100000|gung1
 gong|共|100000|gung1 gung4
 gong|功|100000|gung1
-gong|宫|100000|gung1
 gong|工|100000|gung1
 gong|弓|100000|gung1
 gong|恭|100000|gung1
@@ -6880,6 +6879,7 @@ gong|拱|100000|gung3
 gong|攻|100000|gung1
 gong|汞|100000|hung3
 gong|躬|100000|gung1
+gong|宮|99990|gung1
 gong|礦|99990|gueng3 gung3
 gong|紅|99990|hung2
 gong|貢|99990|gung4
@@ -6890,6 +6890,7 @@ gong|珙|20000|gung3
 gong|肱|20000|gueng1 gung1
 gong|蚣|20000|gung1 zhung1
 gong|觥|20000|gueng1 gung1
+gong|宫|1000|gung1
 gong|㓚|500|gung1
 gong|㔶|500|gan3 gung4
 gong|䂬|500|gung3
@@ -6932,7 +6933,6 @@ gong|塨|200|gung1
 gong|妅|200|hung2
 gong|娂|200|hung2
 gong|孒|200|gung3 gyuq5 gyuéq5
-gong|宮|200|gung1
 gong|幊|200|gung1
 gong|廾|200|gung1 gung3 kiung2
 gong|愩|200|gung1 gung4 hung2 hung3
@@ -7345,7 +7345,6 @@ guan|鑵|200|guon4
 guan|関|200|guan1
 guan|闗|200|guan1
 guan|雚|200|guon1 guon4 huon2
-guan|馆|200|guon4
 guan|鱞|200|guan1
 guan|鱹|200|guon4
 guan|𠴨|200|guan1
@@ -7549,9 +7548,10 @@ gun|棍|100000|guen4 huen3
 gun|混|100000|guen3 huen3
 gun|渾|99990|huen2
 gun|輥|99990|huen3
-gun|衮|20000|guen3
 gun|緄|19990|guen3 huen2
+gun|袞|19990|guen3
 gun|鯀|19990|guen3 yau2
+gun|衮|1000|guen3
 gun|㯻|500|guen3
 gun|䃂|500|guen3
 gun|掍|500|guen3
@@ -7570,7 +7570,6 @@ gun|滾|200|guen3 guen4
 gun|璭|200|guen4
 gun|睴|200|guen3 guen4 huen3 nguen4
 gun|蔉|200|guen3
-gun|袞|200|guen3
 gun|袬|200|yiuq5
 gun|謴|200|guen4
 gun|鮌|200|guen3
@@ -7633,7 +7632,6 @@ guo|嘓|200|guéq5
 guo|囯|200|guéq5
 guo|囶|200|guéq5
 guo|囻|200|guéq5
-guo|国|200|guéq5
 guo|圀|200|guéq5
 guo|堝|200|go1 guo1
 guo|墎|200|guoq5
@@ -8035,7 +8033,6 @@ he|菏|100000|go1 go3
 he|褐|100000|hoq5
 he|豁|100000|huoq5
 he|貉|100000|hoq5
-he|贺|100000|ho4
 he|赫|100000|hiq5 héq5 sheq5
 he|郝|100000|hoq5
 he|黑|100000|héq5
@@ -8043,6 +8040,7 @@ he|嚇|99990|hia4 héq5
 he|蓋|99990|gai4 goq5 hoq5
 he|袷|99990|giaq5 hiaq5
 he|覈|99990|héq5
+he|賀|99990|ho4
 he|閡|99990|gai1 gai3 ngai4
 he|閤|99990|goq5 taq5
 he|鶴|99990|hoq5
@@ -8057,6 +8055,7 @@ he|紇|19990|huq5 héq5
 he|訶|19990|ho1
 he|闔|19990|hoq5
 he|頜|19990|goq5
+he|贺|1000|ho4
 he|㧁|500|koq5
 he|㪉|500|goq5
 he|䢔|500|hoq5
@@ -8174,7 +8173,6 @@ he|袔|200|ho4 ko4 kua3
 he|訸|200|ho2
 he|詥|200|goq5 hoq5
 he|貈|200|hoq5
-he|賀|200|ho4
 he|趷|200|giq5
 he|酠|200|gia4
 he|釛|200|baq5
@@ -8220,23 +8218,26 @@ hen|蛝|200|hién2 yin2
 hen|詪|200|gen3 gen4 hen3 hién3 ken3 kuen3
 hen|豤|200|ken3 kién3 kuen1 kuen3
 heng|亨|100000|heng1
-heng|恒|100000|geng1 geng4 heng2
 heng|慌|100000|huang1
 heng|衡|100000|heng2
+heng|恆|99990|geng1 geng4 heng2
 heng|橫|99990|hung2 hung4
 heng|桁|20000|hang2 hang4 heng2
 heng|珩|20000|heng2
 heng|蘅|20000|heng2
+heng|恒|1000|geng1 geng4 heng2
 heng|㶇|500|hung4
 heng|䬝|500|hung2
 heng|堩|500|geng4
 heng|彉|500|hoq5
 heng|彍|500|guoq5
 heng|揘|500|hung2
+heng|緪|500|geng1 geng4
 heng|脝|500|heng1
 heng|誙|500|keng1
 heng|諻|500|hung2
 heng|𣕲|500|geng4
+heng|揯|490|geng1 geng4
 heng|鐄|490|hung2
 heng|㔰|200|heng2
 heng|䬖|200|hung2
@@ -8245,16 +8246,13 @@ heng|佷|200|heng2
 heng|哼|200|heng1
 heng|啈|200|heng4 ngoq5
 heng|姮|200|heng2
-heng|恆|200|geng1 geng4 heng2
 heng|悙|200|heng1 heng4 peng1
-heng|揯|200|geng1 geng4
 heng|撔|200|hung3
 heng|楻|200|hung2
 heng|涥|200|heng1
 heng|澋|200|giung3 heng3 hung3
 heng|絎|200|heng4
 heng|絚|200|geng4
-heng|緪|200|geng1 geng4
 heng|胻|200|hang2 heng2 heng4 hing3
 heng|鑅|200|hung2
 heng|韹|200|huang2 hung2 ying1
@@ -8444,6 +8442,7 @@ hu|瑚|100000|hu2
 hu|胡|100000|hu2
 hu|虎|100000|hu3
 hu|壺|99990|hu2
+hu|戲|99990|hi1 hi4 hu1 huei1 kuei1 so1 yi1
 hu|戶|99990|hu3
 hu|穫|99990|hu4 huoq5
 hu|許|99990|hu3 hyu3
@@ -8470,6 +8469,7 @@ hu|醐|20000|hu2
 hu|滸|19990|hu3
 hu|鵠|19990|guq5 huq5
 hu|鶻|19990|huq5 héq5
+hu|戯|1000|hi1 hi4
 hu|䉉|500|gu1
 hu|䚛|500|huq5
 hu|䬍|500|hiuq5
@@ -8478,7 +8478,6 @@ hu|嫮|500|hu3
 hu|峘|500|huon2
 hu|幠|500|hu1
 hu|恗|500|ku1 kua1
-hu|戯|500|hi1 hi4
 hu|搰|500|guq5 kuq5
 hu|摦|500|hua4
 hu|昈|500|hu3
@@ -8579,7 +8578,6 @@ hu|帍|200|hu3
 hu|弖|200|gung1
 hu|惒|200|ho2
 hu|戱|200|hi1 hi4
-hu|戲|200|hi1 hi4 hu1 huei1 kuei1 so1 yi1
 hu|户|200|hu3
 hu|戸|200|hu3
 hu|戽|200|hu3 hu4
@@ -8712,7 +8710,6 @@ hua|槬|200|hua4
 hua|沎|200|ho4
 hua|澕|200|ho2
 hua|璍|200|yéq5
-hua|画|200|huéq5
 hua|畵|200|huéq5
 hua|硴|200|hua1
 hua|秳|200|haq5 huaq5 huoq5
@@ -8771,7 +8768,6 @@ huan|煥|99990|huon4
 huan|環|99990|huan2 huan4
 huan|緩|99990|huan3 huon3
 huan|還|99990|huan2 huan4 syuén2
-huan|亘|20000|geng4 syuén1
 huan|儇|20000|huan2 hyuén1
 huan|圜|20000|huan2
 huan|垸|20000|huon4
@@ -8786,6 +8782,7 @@ huan|奐|19990|huon4
 huan|繯|19990|hyuén3
 huan|諼|19990|hyuén1 hyuén3
 huan|鍰|19990|huan2
+huan|亘|1000|geng4 syuén1
 huan|䴟|500|huon2
 huan|嬛|500|hyuén1
 huan|峘|500|huon2
@@ -9002,6 +8999,7 @@ hui|虫|100000|huei3
 hui|匯|99990|huei4
 hui|墮|99990|huei1 to3
 hui|彙|99990|nguei4 wei4
+hui|戲|99990|hi1 hi4 hu1 huei1 kuei1 so1 yi1
 hui|揮|99990|huei1
 hui|會|99990|guei4 huei4
 hui|毀|99990|huei3 huei4
@@ -9035,6 +9033,7 @@ hui|膾|19990|guei4
 hui|薈|19990|nguei4 wei4
 hui|詼|19990|kuei1
 hui|鄶|19990|guei4
+hui|戯|1000|hi1 hi4
 hui|㒑|500|huei3
 hui|䃣|500|huei3
 hui|䜋|500|huei4
@@ -9045,7 +9044,6 @@ hui|廆|500|huei3
 hui|廥|500|guei4
 hui|彚|500|nguei4 wei4
 hui|憓|500|huei4
-hui|戯|500|hi1 hi4
 hui|拻|500|buei4
 hui|挼|500|no2 nui2 sui1
 hui|暳|500|huei4
@@ -9145,7 +9143,6 @@ hui|恛|200|huei2
 hui|恵|200|huei4
 hui|懳|200|huei4
 hui|戱|200|hi1 hi4
-hui|戲|200|hi1 hi4 hu1 huei1 kuei1 so1 yi1
 hui|橞|200|huei4
 hui|檓|200|huei3
 hui|殨|200|huei3 huei4 héq5
@@ -10265,12 +10262,12 @@ jiang|江|100000|giang1
 jiang|疆|100000|giang1 kiang3
 jiang|虹|100000|gang4 giang4 gung4 hiang2 hung2
 jiang|降|100000|giang4 hiang2
-jiang|奬|99990|ziang3
 jiang|將|99990|ciang1 ziang1 ziang4
 jiang|強|99990|giang4
 jiang|槳|99990|ziang1 ziang3
 jiang|殭|99990|giang1
 jiang|漿|99990|ziang1
+jiang|獎|99990|ziang3
 jiang|蔣|99990|ziang1 ziang3
 jiang|薑|99990|giang1
 jiang|講|99990|giang3
@@ -10279,9 +10276,11 @@ jiang|洚|20000|giang4 hiang2
 jiang|礓|20000|giang1
 jiang|耩|20000|giang3
 jiang|絳|19990|giang4
+jiang|繮|19990|giang1
 jiang|鏘|19990|ceng1 cheng1 ciang1
 jiang|鏹|19990|giang3
-jiang|韁|19990|giang1
+jiang|奬|1000|ziang3
+jiang|韁|1000|giang1
 jiang|嶈|500|ciang1
 jiang|弶|500|giang4
 jiang|彊|500|giang1 kiang2 kiang3
@@ -10315,13 +10314,11 @@ jiang|摾|200|giang4
 jiang|杢|200|giang4
 jiang|櫤|200|zién4
 jiang|犟|200|giang4
-jiang|獎|200|ziang3
 jiang|畕|200|giang1
 jiang|畺|200|giang1 giang4
 jiang|疅|200|giang1
 jiang|糡|200|giang4
 jiang|糨|200|giang4
-jiang|繮|200|giang1
 jiang|翞|200|giang1
 jiang|膙|200|giang3
 jiang|茳|200|giang1
@@ -10340,6 +10337,7 @@ jiao|剿|100000|ziau3
 jiao|叫|100000|giau4
 jiao|咬|100000|giau1 yau1
 jiao|嚼|100000|zioq5
+jiao|教|100000|giau1 giau4
 jiao|校|100000|giau3 giau4 hiau4
 jiao|椒|100000|ziau1
 jiao|檄|100000|hiq5
@@ -10348,7 +10346,6 @@ jiao|狡|100000|giau3
 jiao|确|100000|gioq5 hioq5
 jiao|窖|100000|giau4
 jiao|窟|100000|kuq5
-jiao|脚|100000|gioq5
 jiao|蕉|100000|ciau2 ziau1
 jiao|蘸|100000|zhan4
 jiao|角|100000|gioq5
@@ -10357,11 +10354,11 @@ jiao|僥|99990|giau1 shau4 yau2
 jiao|喬|99990|kiau2
 jiao|嬌|99990|giau1
 jiao|攪|99990|giau3
-jiao|敎|99990|giau1 giau4
 jiao|澆|99990|giau1 yau4
 jiao|矯|99990|giau1 giau3 giau4
 jiao|絞|99990|giau3
 jiao|繳|99990|giau3
+jiao|腳|99990|gioq5
 jiao|膠|99990|giau1 giau3 liau2
 jiao|覈|99990|héq5
 jiao|覺|99990|giau4 gioq5
@@ -10386,6 +10383,8 @@ jiao|嶠|19990|giau4 kiau2
 jiao|撟|19990|giau4
 jiao|鮫|19990|giau1
 jiao|鷦|19990|ziau1
+jiao|敎|1000|giau1 giau4
+jiao|脚|1000|gioq5
 jiao|䡈|500|gioq5
 jiao|俶|500|chuq5 tiq5
 jiao|勦|500|chau1 chau4 ziau3 zuq5
@@ -10481,7 +10480,6 @@ jiao|摎|200|giau1 giau3 gieu1 liau2 lieu2 nau3
 jiao|摷|200|chau1 lau2 liau2 zhau1 ziau3
 jiao|撹|200|giau3
 jiao|撽|200|giau1 giq5 kiau4
-jiao|教|200|giau1 giau4
 jiao|敫|200|giau1 giau3 giau4 giq5 kiau1 yoq5
 jiao|敿|200|giau3
 jiao|斍|200|giau4 gioq5
@@ -10505,7 +10503,6 @@ jiao|礄|200|kiau2
 jiao|窌|200|giau4 lau4 liau2 lieu4 pau4
 jiao|簥|200|giau1 kiau2
 jiao|纐|200|hiau1
-jiao|腳|200|gioq5
 jiao|臫|200|giau3
 jiao|茮|200|niau3 ziau1
 jiao|藠|200|yau3
@@ -10537,7 +10534,6 @@ jie|价|100000|giai4
 jie|借|100000|ziq5 zié4
 jie|劫|100000|giéq5
 jie|姐|100000|zié3
-jie|届|100000|giai4
 jie|戒|100000|giai4
 jie|截|100000|ziéq5
 jie|捷|100000|chaq5 ziéq5
@@ -10559,6 +10555,7 @@ jie|解|100000|giai3 giai4 hiai3 hiai4
 jie|隔|100000|géq5
 jie|傑|99990|giéq5
 jie|價|99990|gia4
+jie|屆|99990|giai4
 jie|潔|99990|giéq5
 jie|節|99990|ziéq5
 jie|結|99990|giéq5
@@ -10584,6 +10581,7 @@ jie|訐|19990|giéq5
 jie|詰|19990|kiq5
 jie|鋏|19990|giéq5
 jie|頡|19990|giaq5 hiéq5
+jie|届|1000|giai4
 jie|㝏|500|giai4
 jie|㠹|500|giai4
 jie|㡇|500|zhéq5
@@ -10689,7 +10687,6 @@ jie|媘|200|giai1
 jie|媫|200|ziéq5
 jie|嫅|200|so3 zié1
 jie|尬|200|giai4
-jie|屆|200|giai4
 jie|岊|200|ziéq5
 jie|岕|200|giai4
 jie|崨|200|ziéq5
@@ -11379,7 +11376,6 @@ ju|䳔|200|gieu3 gieu4 giuq5
 ju|䵕|200|gyu4
 ju|䶙|200|gyu3 kyu3
 ju|䶥|200|cha2 zha1 zu3 zyu1
-ju|举|200|gyu3 yu2
 ju|乬|200|gyu4
 ju|佝|200|geu4 gyu1 gyu4 heu4
 ju|佢|200|gyu3 kyu2
@@ -11577,10 +11573,10 @@ jue|掘|100000|gyuq5 gyuéq5
 jue|撅|100000|guei4
 jue|攫|100000|gioq5 huéq5
 jue|爵|100000|zioq5
-jue|脚|100000|gioq5
 jue|角|100000|gioq5
 jue|決|99990|gyuéq5 hyuéq5
 jue|絕|99990|zyuéq5
+jue|腳|99990|gioq5
 jue|覺|99990|giau4 gioq5
 jue|訣|99990|gyuéq5
 jue|較|99990|boq5 giau4 gioq5
@@ -11601,6 +11597,7 @@ jue|蹶|20000|guei4 gyuéq5
 jue|譎|19990|gyuéq5
 jue|钁|19990|gioq5
 jue|鱖|19990|guei4
+jue|脚|1000|gioq5
 jue|㔃|500|zyuéq5
 jue|㤜|500|hyuq5
 jue|䘿|500|gyuq5
@@ -11714,7 +11711,6 @@ jue|疦|200|gyuéq5 hyuéq5
 jue|矡|200|gioq5
 jue|砄|200|gyuéq5
 jue|絶|200|zyuéq5
-jue|腳|200|gioq5
 jue|芵|200|gyuéq5
 jue|蟩|200|gyuéq5
 jue|蠼|200|gioq5 kyu2
@@ -12400,8 +12396,9 @@ kuai|瞺|200|wei4
 kuai|筷|200|kuai4
 kuai|鱠|200|guei4
 kuan|款|100000|kuon3
+kuan|寬|99990|kuon1
 kuan|髖|19990|kuon1
-kuan|寛|500|kuon1
+kuan|寛|1000|kuon1
 kuan|梡|500|kuon3
 kuan|窽|500|kuon3
 kuan|㯘|200|kan3 kuon3 nan4
@@ -12409,7 +12406,6 @@ kuan|㱁|200|shui4
 kuan|䕀|200|kan3
 kuan|䥗|200|kan3 kuon3 kuon4 nan4
 kuan|䲌|200|kan3 kuon3 kuon4 nan4
-kuan|寬|200|kuon1
 kuan|欵|200|kuon3
 kuan|歀|200|kan3 kuon3
 kuan|窾|200|kan3 ko1 kung1 kuon3
@@ -12746,9 +12742,10 @@ lai|籟|19990|lai4
 lai|賚|19990|lai4
 lai|䄤|500|lai4
 lai|䅘|500|lai2 li2
-lai|俫|500|lai2 lai4
 lai|藾|500|lai4
 lai|騋|500|lai2
+lai|倈|490|lai2 lai4 li2
+lai|俫|400|lai2 lai4
 lai|㚓|200|lai2
 lai|㥎|200|li2
 lai|㸊|200|lai4 laq5
@@ -12759,7 +12756,6 @@ lai|䚅|200|lai2 lai4
 lai|䠭|200|lai4
 lai|䧒|200|lai2
 lai|䲚|200|lai4 taq5
-lai|倈|200|lai2 lai4 li2
 lai|唻|200|lai2 lai3 lai4 liai2
 lai|娕|200|choq5 cuq5 lai4
 lai|婡|200|lai2
@@ -13205,12 +13201,13 @@ li|礼|100000|li3
 li|离|100000|li2
 li|立|100000|liq5
 li|粒|100000|liq5
+li|荔|100000|li4
 li|里|100000|li3
-li|隶|100000|yi4
 li|黎|100000|li2
 li|勵|99990|li4
 li|厲|99990|lai4 li4 liéq5
 li|慄|99990|liq5
+li|曆|99990|liq5
 li|歷|99990|liq5
 li|瀝|99990|liq5
 li|灕|99990|li2
@@ -13220,12 +13217,12 @@ li|籬|99990|li2
 li|裏|99990|li3
 li|貍|99990|li2 mai2 yiuq5
 li|釐|99990|hi1 li2
+li|隸|99990|yi4 li4
 li|離|99990|li2 li4
 li|鯉|99990|li3
 li|麗|99990|li2 li3 li4
 li|仂|20000|léq5
 li|俚|20000|li3
-li|俪|20000|li4
 li|唳|20000|li4
 li|娌|20000|li3
 li|嫠|20000|li2
@@ -13246,6 +13243,7 @@ li|霾|20000|li2 mai2 mai4
 li|鬲|20000|géq5 liq5
 li|魑|20000|chî1
 li|黧|20000|li2
+li|儷|19990|li4 li2
 li|櫟|19990|liq5 loq5
 li|櫪|19990|liq5
 li|氂|19990|li2
@@ -13266,6 +13264,10 @@ li|靂|19990|liq5
 li|驪|19990|li2
 li|鱧|19990|li3
 li|鸝|19990|li2
+li|俪|1000|li4
+li|暦|1000|liq5
+li|茘|1000|li4
+li|隶|1000|yi4
 li|㮚|500|liq5
 li|㰚|500|li2
 li|㾐|500|li4
@@ -13287,7 +13289,6 @@ li|攡|500|chî1
 li|攦|500|li4
 li|攭|500|li2 li4 lo3
 li|斄|500|lai2 tai1
-li|暦|500|liq5
 li|朸|500|léq5
 li|栵|500|li4 liéq5
 li|梩|500|li2 li3
@@ -13309,7 +13310,6 @@ li|禲|500|li4
 li|穲|500|li2
 li|綟|500|li4
 li|苙|500|liq5
-li|茘|500|li4
 li|蔾|500|li2
 li|襹|500|shî1
 li|豊|500|li3
@@ -13403,7 +13403,6 @@ li|丽|200|li2 li3 li4
 li|俐|200|li4
 li|傈|200|liq5
 li|儮|200|liq5
-li|儷|200|li2 li4
 li|兣|200|kéq5 li2
 li|刕|200|li2
 li|剓|200|li2
@@ -13438,7 +13437,6 @@ li|戻|200|dai4 di4 tai4 ti4
 li|捚|200|zhai1
 li|擽|200|lioq5 liq5 loq5 yoq5
 li|攊|200|liq5
-li|曆|200|liq5
 li|曞|200|li4
 li|栃|200|li4
 li|栛|200|li4
@@ -13482,7 +13480,6 @@ li|糎|200|li2 mi3
 li|纅|200|liq5 shoq5 yoq5
 li|脷|200|li4
 li|艃|200|li2 li3
-li|荔|200|li4
 li|荲|200|cheq5 chuq5 hiuq5 li2
 li|莅|200|li4 liq5 lui4
 li|莉|200|chî2 li2 li4
@@ -13513,7 +13510,6 @@ li|錅|200|li2
 li|鎘|200|géq5 liq5
 li|鏫|200|li2
 li|鑗|200|li2
-li|隸|200|li4
 li|靋|200|liq5
 li|飀|200|lieu2
 li|騹|200|ki2
@@ -13873,25 +13869,29 @@ lie|鱲|200|liéq5
 lie|鴷|200|liéq5
 lie|𠷈|200|lyuq5
 lie|𤢪|200|liéq5
-lin|凛|100000|lin3
 lin|吝|100000|lin4
 lin|林|100000|lin2
 lin|淋|100000|lin2
 lin|琳|100000|lin2
 lin|磷|100000|lin4 ling2
 lin|霖|100000|lin2
+lin|凜|99990|lin3 kin2
 lin|臨|99990|lin2 lin4
 lin|賃|99990|min4 rîn4
 lin|鄰|99990|lin2 lin4
 lin|鱗|99990|lin2
 lin|嶙|20000|lin2 lin3
-lin|廪|20000|lin3
-lin|懔|20000|lin3
-lin|禀|20000|bin3
 lin|粼|20000|lin2 lin4
 lin|遴|20000|lin4
+lin|廩|19990|lin3 lan3
+lin|懍|19990|lin3 gin4 lan3
+lin|稟|19990|bin3 lin3
 lin|藺|19990|lin4
 lin|轔|19990|lin2 lin3
+lin|凛|1000|lin3
+lin|廪|1000|lin3
+lin|懔|1000|lin3
+lin|禀|1000|bin3
 lin|悋|500|lin4
 lin|潾|500|lin2
 lin|燐|500|lin2 lin3
@@ -13927,16 +13927,13 @@ lin|䮼|200|lin2
 lin|亃|200|lin3
 lin|僯|200|lin3 lin4
 lin|冧|200|lin1 lin2
-lin|凜|200|kin2 lin3
 lin|厸|200|lin2 mién3
 lin|吅|200|hyuén1 sung4 syuén1
 lin|啉|200|lan2
 lin|壣|200|lin2 lién2
 lin|崊|200|lin2
-lin|廩|200|lan3 lin3
 lin|恡|200|lin4
 lin|惏|200|lan2 lan3 lin2
-lin|懍|200|gin4 lan3 lin3
 lin|拎|200|gin4 ling2
 lin|撛|200|lin3 lin4
 lin|斴|200|lin2 lin4
@@ -13956,7 +13953,6 @@ lin|癛|200|bin3 kin2 lin3
 lin|癝|200|lin3
 lin|瞵|200|lin2 lin3 lin4 lién2
 lin|碄|200|lin2
-lin|稟|200|bin3 lin3
 lin|箖|200|lin2 lin3 lin4
 lin|繗|200|lin2
 lin|翷|200|lin2
@@ -14109,12 +14105,14 @@ liu|六|100000|luq5
 liu|柳|100000|lieu3
 liu|流|100000|lieu2
 liu|溜|100000|lieu4
+liu|留|100000|lieu2 lieu4
 liu|劉|99990|lieu2
 liu|陸|99990|luq5
 liu|旒|20000|lieu2
 liu|遛|20000|lieu4
 liu|瀏|19990|lieu2 lieu3 lieu4
 liu|鷚|19990|lieu4
+liu|畱|1000|lieu2 lieu4
 liu|塯|500|lieu4
 liu|嬼|500|lieu3
 liu|廇|500|lieu4
@@ -14123,7 +14121,6 @@ liu|橀|500|hi1
 liu|橊|500|lieu2
 liu|熮|500|liau2 liau4
 liu|瑠|500|lieu2
-liu|畱|500|lieu2 lieu4
 liu|疁|500|lieu2
 liu|癅|500|lieu2
 liu|罶|500|lieu3
@@ -14172,7 +14169,6 @@ liu|琉|200|lieu2
 liu|瑬|200|lieu2
 liu|璢|200|lieu2
 liu|畄|200|lieu2
-liu|留|200|lieu2 lieu4
 liu|瘤|200|lieu2 lieu4
 liu|硫|200|chu4 lieu2
 liu|磂|200|lieu2 lieu4
@@ -14708,11 +14704,12 @@ lv|驢|99990|lyu2
 lv|捋|20000|loq5 lyuéq5
 lv|膂|20000|lyu3
 lv|莒|20000|gyu3
-lv|闾|20000|lyu2
 lv|僂|19990|leu2 leu4 lyu3 lyu4
 lv|櫚|19990|lyu2
 lv|褸|19990|lyu3
 lv|鏤|19990|leu4
+lv|閭|19990|lyu2
+lv|闾|1000|lyu2
 lv|㠥|500|lui3 lyuq5 lyuéq5
 lv|儢|500|lyu3
 lv|勴|500|lyu4
@@ -14722,7 +14719,6 @@ lv|梠|500|lyu3
 lv|氀|500|lyu2
 lv|爈|500|lyu4
 lv|祣|500|lyu3
-lv|穞|500|lyu3
 lv|筥|500|gyu3
 lv|繂|500|lyuq5
 lv|膟|500|lyuq5 lyuéq5
@@ -14733,7 +14729,9 @@ lv|𥰠|500|lyu3
 lv|𧭜|500|lyu4
 lv|慺|490|leu2 lyu2
 lv|漊|490|leu3 lyu3
+lv|穭|490|lyu3
 lv|膢|490|leu2 lyu2
+lv|穞|400|lyu3
 lv|㔧|200|lu2 lyu4
 lv|㛎|200|lyu3
 lv|㜢|200|leu2 lyu3
@@ -14758,7 +14756,6 @@ lv|氯|200|luq5
 lv|焒|200|lyu3
 lv|珒|200|zin1
 lv|稆|200|lyu3
-lv|穭|200|lyu3
 lv|箻|200|lyuq5
 lv|絽|200|lyu3
 lv|緑|200|luq5
@@ -14768,7 +14765,6 @@ lv|貗|200|gyu3 leu2 yu2
 lv|郘|200|lyu3
 lv|鋁|200|lyu3 lyu4
 lv|鋶|200|lieu3
-lv|閭|200|lyu2
 lv|馿|200|lyu2
 lv|𠷈|200|lyuq5
 lv|𤝽|200|sy4
@@ -15785,13 +15781,14 @@ mo|狢|500|méq5
 mo|瞙|500|moq5
 mo|貃|500|méq5
 mo|鄚|500|moq5
-mo|霡|500|méq5
 mo|鬕|500|ma4
 mo|𥂓|500|mo2
 mo|𥽘|500|miéq5
 mo|𩎟|500|mai4
 mo|𩢷|500|méq5
 mo|纆|490|méq5
+mo|霢|490|méq5 miq5
+mo|霡|400|méq5
 mo|㱄|200|héq5 méq5
 mo|㱳|200|méq5
 mo|㵹|200|méq5
@@ -15862,7 +15859,6 @@ mo|謩|200|mu2
 mo|譕|200|mu2 vu2 vu3
 mo|貈|200|hoq5
 mo|銆|200|méq5
-mo|霢|200|miq5 méq5
 mo|靺|200|moq5
 mo|頮|200|huei4
 mo|饃|200|mo2
@@ -15873,13 +15869,13 @@ mo|魹|200|mu2
 mo|麼|200|mi2 mo3
 mo|麿|200|lui3
 mo|黙|200|méq5
-mo|𢣗|200|mo3
 mo|𤣻|200|muq5
 mo|𧻙|200|méq5 péq5
 mou|某|100000|mu3
 mou|牟|100000|meu2
 mou|牡|100000|meu3 mu3
 mou|茂|100000|meu3 meu4
+mou|畝|99990|meu3
 mou|謀|99990|meu2
 mou|侔|20000|meu2
 mou|眸|20000|meu2
@@ -15912,7 +15908,6 @@ mou|柕|200|meu4
 mou|洠|200|meu2
 mou|畂|200|gieu4 lieu4
 mou|畆|200|meu3
-mou|畝|200|meu3
 mou|畞|200|meu3
 mou|畮|200|meu3
 mou|譕|200|mu2 vu2 vu3
@@ -15922,7 +15917,6 @@ mou|踎|200|mau1
 mou|鉾|200|meu2
 mou|鴾|200|meu2
 mou|𦳑|200|meu3
-mu|亩|100000|meu3
 mu|募|100000|mu4
 mu|墓|100000|mu2 mu4
 mu|姆|100000|meu4 mu3
@@ -15943,6 +15937,7 @@ mu|睦|100000|muq5
 mu|穆|100000|muq5
 mu|莫|100000|moq5 méq5
 mu|冪|99990|miq5
+mu|畝|99990|meu3
 mu|坶|20000|muq5
 mu|沐|20000|muq5
 mu|苜|20000|muq5
@@ -15950,6 +15945,7 @@ mu|嘸|19990|vu3
 mu|繆|19990|liau4 meu2 mieu2 mieu4 muq5
 mu|驀|19990|méq5
 mu|鶩|19990|vu4
+mu|亩|1000|meu3
 mu|䥈|500|mang3 mu3
 mu|恈|500|meu2
 mu|慔|500|mu4
@@ -15988,7 +15984,6 @@ mu|牳|200|meu3
 mu|狇|200|muq5
 mu|畂|200|gieu4 lieu4
 mu|畆|200|meu3
-mu|畝|200|meu3
 mu|畞|200|meu3
 mu|畮|200|meu3
 mu|砪|200|meu3
@@ -16000,18 +15995,19 @@ mu|鉬|200|muq5
 mu|雮|200|muq5
 mu|𠺖|200|meu3 ying1
 mu|𧿹|200|meu3
-na|内|100000|naq5 nui4
 na|南|100000|nan2
 na|呐|100000|ruéq5 réq5
 na|娜|100000|no3
 na|拿|100000|na3
 na|那|100000|na2 na4 no2 no4
+na|內|99990|naq5 nui4
 na|吶|99990|naq5
 na|納|99990|naq5
 na|捺|20000|naq5
 na|肭|20000|nuq5
 na|衲|20000|naq5
 na|訥|19990|nuq5
+na|内|1000|naq5 nui4
 na|㨥|500|naq5
 na|䏧|500|ba3
 na|妠|500|naq5
@@ -16040,7 +16036,6 @@ na|䟜|200|naq5 nuq5
 na|䪏|200|naq5
 na|䫱|200|nyu2
 na|乸|200|na3
-na|內|200|naq5 nui4
 na|哪|200|niéq5 no2 no3 no4
 na|嗱|200|na2
 na|蒳|200|naq5
@@ -16213,9 +16208,10 @@ ne|䭆|200|néq5
 ne|哪|200|niéq5 no2 no3 no4
 ne|抐|200|naq5 neq5 nui4 nun4 nuq5 rui4
 ne|疒|200|chuang2 néq5
-nei|内|100000|naq5 nui4
 nei|那|100000|na2 na4 no2 no4
+nei|內|99990|naq5 nui4
 nei|餒|99990|nui3
+nei|内|1000|naq5 nui4
 nei|汭|500|rui4
 nei|鯘|500|nui3
 nei|㐻|200|nui4
@@ -16223,7 +16219,6 @@ nei|㖠|200|no4
 nei|㨅|200|nui4 rui4
 nei|㼏|200|nui3
 nei|䲎|200|nui3
-nei|內|200|naq5 nui4
 nei|哪|200|niéq5 no2 no3 no4
 nei|娞|200|nui3 sui1
 nei|氝|200|nui4
@@ -16464,10 +16459,11 @@ nie|鑷|99990|niéq5
 nie|齧|99990|niéq5
 nie|埝|20000|niéq5
 nie|臬|20000|guei4 niéq5
-nie|蘖|20000|nioq5 niéq5 yaq5
 nie|囁|19990|niéq5
+nie|櫱|19990|nioq5 niéq5 yaq5
 nie|躡|19990|niéq5
 nie|隉|19990|niéq5
+nie|蘖|1000|nioq5 niéq5 yaq5
 nie|㜸|500|niéq5
 nie|䡾|500|ngoq5 nioq5 niéq5 yaq5
 nie|喦|500|nién2 niéq5 yén2
@@ -16527,7 +16523,6 @@ nie|揑|200|niéq5
 nie|摰|200|chî4
 nie|暬|200|niéq5 siéq5
 nie|槷|200|niéq5 siéq5
-nie|櫱|200|nioq5 niéq5 yaq5
 nie|湼|200|niéq5
 nie|疌|200|ciéq5 zan3 zhî4 ziéq5
 nie|痆|200|niq5 nién3 niéq5
@@ -16903,7 +16898,6 @@ pan|盼|100000|pan4
 pan|磐|100000|puon2
 pan|胖|100000|pang4 puon2 puon4
 pan|般|100000|ban1 buon1 puon2
-pan|拚|99990|bién4 fuen4
 pan|盤|99990|puon2
 pan|弁|20000|bién4 puon2
 pan|泮|20000|puon4
@@ -16911,6 +16905,7 @@ pan|蟠|20000|fan2 puon2
 pan|袢|20000|fan2
 pan|襻|20000|pan4
 pan|蹣|19990|muon2
+pan|拚|1000|bién4 fuen4
 pan|䈲|500|buon1
 pan|䰉|500|puon2
 pan|冸|500|puon4
@@ -17002,14 +16997,15 @@ pang|龎|200|pang2
 pang|𤧭|200|pang2
 pao|剖|100000|peu3
 pao|咆|100000|pau2
-pao|抛|100000|pau1
 pao|泡|100000|pau1 pau4
 pao|袍|100000|pau2
 pao|跑|100000|pau2
+pao|拋|99990|pau1 pau4
 pao|匏|20000|pau2
 pao|庖|20000|pau2
 pao|皰|19990|pau4
 pao|颮|19990|poq5
+pao|抛|1000|pau1
 pao|砲|500|pau4
 pao|礮|500|pau2
 pao|藨|500|piau3
@@ -17028,7 +17024,6 @@ pao|䶌|200|pau4
 pao|刨|200|pau2
 pao|垉|200|pau2
 pao|奅|200|pau4
-pao|拋|200|pau1 pau4
 pao|炮|200|pau2 pau4
 pao|炰|200|feu3 pau2
 pao|爮|200|boq5 pau2
@@ -17494,8 +17489,9 @@ pie|蟞|200|biq5 biéq5 siéq5
 pie|鐅|200|piéq5
 pie|𢳂|200|siéq5
 pin|品|100000|pin3
+pin|拼|100000|bién4 fuen4 beng1 bing4 peng1
 pin|聘|100000|ping4
-pin|拚|99990|bién4 fuen4
+pin|濱|99990|bin1
 pin|瀕|99990|bin1 pin2
 pin|蘋|99990|pin2
 pin|貧|99990|pin2
@@ -17503,8 +17499,9 @@ pin|頻|99990|bin1 pin2
 pin|騁|99990|chîng3
 pin|牝|20000|bin3 pin3 shîn3
 pin|顰|19990|pin2
+pin|拚|1000|bién4 fuen4
+pin|濵|1000|bin1
 pin|嚬|500|pin2
-pin|濵|500|bin1
 pin|㡦|200|pin1
 pin|㰋|200|pin2
 pin|䎙|200|pin1
@@ -17512,12 +17509,10 @@ pin|嘂|200|giau4
 pin|姘|200|bing1 peng1 pin2 ping2 zing4
 pin|娦|200|pin2
 pin|嬪|200|pin2
-pin|拼|200|beng1 bing4 peng1
 pin|朩|200|muq5
 pin|榀|200|pin3
 pin|浜|200|bang1 beng1 beng3 bing3
 pin|涄|200|ping2
-pin|濱|200|bin1
 pin|煰|200|zau4
 pin|玭|200|pi2 pin2 pién2
 pin|琕|200|pién2
@@ -17805,7 +17800,6 @@ qi|揭|100000|giéq5 ki4
 qi|旗|100000|gi1 ki2
 qi|期|100000|ki2
 qi|枝|100000|shî4 zhî1
-qi|栖|100000|si1 si4 sy4
 qi|棋|100000|gi1
 qi|欺|100000|ki1
 qi|沂|100000|ni2 yi2
@@ -17827,6 +17821,7 @@ qi|慼|99990|ciq5
 qi|旂|99990|ki2
 qi|棄|99990|ki4
 qi|棊|99990|ki2
+qi|棲|99990|si1 si4 sy4 ci1
 qi|氣|99990|ki4
 qi|淒|99990|ci1
 qi|緝|99990|ciq5
@@ -17873,6 +17868,7 @@ qi|霽|19990|zi4
 qi|餼|19990|hi4
 qi|騏|19990|ki2
 qi|鰭|19990|ki2
+qi|栖|1000|si1 si4 sy4
 qi|䄫|500|ki3
 qi|䏠|500|kiq5
 qi|䔇|500|huei4 ki3
@@ -18066,7 +18062,6 @@ qi|暣|200|ki4
 qi|柒|200|ciq5
 qi|桼|200|ciq5
 qi|棨|200|ki3 kién4
-qi|棲|200|ci1 si1 si4 sy4
 qi|榿|200|ki1
 qi|檱|200|gi1
 qi|檵|200|gi4
@@ -19104,7 +19099,6 @@ qu|去|100000|kyu1 kyu4
 qu|取|100000|ceu3 cyu1 cyu3
 qu|娶|100000|cyu4
 qu|屈|100000|gyuq5 kyuq5 kyuéq5
-qu|届|100000|giai4
 qu|曲|100000|kiuq5
 qu|渠|100000|kyu2
 qu|漆|100000|ciq5 ciéq5
@@ -19113,6 +19107,7 @@ qu|蛆|100000|cyu1 cyu4 zyu1
 qu|蜡|100000|zha4
 qu|趣|100000|cyu4
 qu|區|99990|kieu1 kyu1 ngeu1
+qu|屆|99990|giai4
 qu|摳|99990|keu1 kyu1
 qu|趨|99990|cyu1
 qu|軀|99990|kyu1
@@ -19134,6 +19129,7 @@ qu|衢|20000|kyu2
 qu|嶇|19990|kyu1
 qu|詘|19990|kyuq5
 qu|闃|19990|kiq5 kyuq5
+qu|届|1000|giai4
 qu|㠊|500|kyu1
 qu|㧁|500|koq5
 qu|㩴|500|kyu2
@@ -19212,7 +19208,6 @@ qu|厺|200|kyu1 kyu4
 qu|唟|200|kyu4
 qu|唿|200|huq5
 qu|啒|200|guq5 huq5
-qu|屆|200|giai4
 qu|岴|200|kyu1
 qu|忂|200|gyu4 kyu2
 qu|憈|200|kyu1
@@ -19351,7 +19346,6 @@ quan|鰁|200|cyuén2
 quan|齤|200|kyuén2 lyuén2
 quan|𡿨|200|gyuén3
 quan|𨟠|200|gioq5 kioq5 kyuén1
-que|却|100000|kioq5
 que|怯|100000|kiéq5
 que|榷|100000|giau4 gioq5
 que|爵|100000|zioq5
@@ -19360,6 +19354,7 @@ que|瘸|100000|kuan2 kyué2
 que|确|100000|gioq5 hioq5
 que|缺|100000|kyuéq5
 que|雀|100000|zioq5
+que|卻|99990|kioq5
 que|殼|99990|hioq5
 que|確|99990|kioq5
 que|鵲|99990|cioq5
@@ -19368,6 +19363,7 @@ que|祛|20000|kyu1
 que|愨|19990|kioq5
 que|闋|19990|kyuéq5
 que|闕|19990|kyuéq5
+que|却|1000|kioq5
 que|㲉|500|kioq5
 que|傕|500|gioq5
 que|埆|500|kioq5
@@ -19400,13 +19396,11 @@ que|䦬|200|kyuéq5
 que|䧿|200|cioq5 siq5
 que|䲵|200|zioq5
 que|佉|200|ko1
-que|卻|200|kioq5
 que|塙|200|kiau1 kioq5
 que|墧|200|kiau2 kioq5
 que|壳|200|hioq5
 que|寉|200|hoq5 kioq5
 que|崅|200|gioq5
-que|悫|200|kioq5
 que|愙|200|koq5
 que|慤|200|kioq5
 que|殻|200|kioq5
@@ -19494,15 +19488,16 @@ ran|髯|200|rén2 rén4
 rang|壤|100000|rang3
 rang|攘|100000|neng2 rang2 rang3 rang4
 rang|瓤|100000|rang2
+rang|讓|99990|rang4
 rang|禳|20000|rang2
 rang|穰|20000|rang2
+rang|譲|1000|rang4
 rang|䑋|500|rang3
 rang|勷|500|rang2
 rang|懹|500|rang4
 rang|瀼|500|rang2
 rang|穣|500|rang3
 rang|蠰|500|shang4
-rang|譲|500|rang4
 rang|𨟚|500|rang2
 rang|䉴|200|rang2 rang3
 rang|儴|200|rang2 siang1
@@ -19512,7 +19507,6 @@ rang|爙|200|rang3
 rang|獽|200|rang2
 rang|蘘|200|nang2 rang2 siang1
 rang|誏|200|lang3 lang4
-rang|讓|200|rang4
 rang|躟|200|rang2 rang3
 rang|鬤|200|neng2 rang2 rang3
 rang|𧟄|200|rang2
@@ -19944,9 +19938,10 @@ sa|蔡|100000|cai4 saq5
 sa|灑|99990|sha3 shai3 shai4
 sa|薩|99990|saq5
 sa|卅|20000|saq5
+sa|挲|20000|so1
 sa|趿|20000|saq5
-sa|挱|19990|so1
 sa|颯|19990|liq5 saq5
+sa|挱|1000|so1
 sa|摋|500|saq5
 sa|攃|500|caq5
 sa|躠|500|saq5
@@ -19963,7 +19958,6 @@ sa|䛽|200|chaq5 shéq5 zaq5 zéq5
 sa|䬃|200|liq5 saq5
 sa|仨|200|sa1 san1
 sa|弎|200|san1
-sa|挲|200|so1
 sa|櫒|200|caq5 saq5
 sa|脎|200|saq5
 sa|蕯|200|saq5
@@ -20116,7 +20110,6 @@ se|䨛|200|siq5 soq5 séq5
 se|懎|200|séq5
 se|歮|200|giéq5
 se|歰|200|shaq5 séq5
-se|涩|200|séq5
 se|渋|200|giéq5
 se|澁|200|séq5
 se|濇|200|séq5
@@ -20148,22 +20141,24 @@ seng|僧|100000|seng1
 seng|鬙|500|seng1
 seng|䒏|200|ceng4 seng1
 sha|傻|100000|shua3
-sha|刹|100000|chaq5
 sha|杉|100000|san1 shan1
 sha|沙|100000|ba4 sha1 sha4 so1
 sha|莎|100000|so1
+sha|剎|99990|chaq5
 sha|廈|99990|hia3
 sha|殺|99990|saq5 shai4 shaq5
 sha|紗|99990|sha1
 sha|唼|20000|ciéq5 shaq5
 sha|嗄|20000|ba4 sha4 yai4
+sha|挲|20000|so1
 sha|桫|20000|so1
 sha|歃|20000|shaq5 shéq5
 sha|裟|20000|sha1
 sha|霎|20000|shaq5 shéq5
-sha|挱|19990|so1
 sha|鎩|19990|shai4 shaq5
 sha|鯊|19990|sha1
+sha|刹|1000|chaq5
+sha|挱|1000|so1
 sha|㲚|500|sha1
 sha|䤬|500|so1
 sha|啑|500|shaq5 zaq5
@@ -20191,13 +20186,11 @@ sha|䬊|200|shaq5 shéq5
 sha|乷|200|sha1
 sha|倽|200|sha1
 sha|儍|200|co2
-sha|剎|200|chaq5
 sha|厦|200|hia3 sha4
 sha|唦|200|sha1
 sha|啥|200|han4
 sha|喢|200|chaq5 chéq5 shéq5
 sha|帹|200|ciéq5 shaq5
-sha|挲|200|so1
 sha|桬|200|sha1
 sha|檆|200|san1 shan1
 sha|毮|200|chau1
@@ -20758,7 +20751,7 @@ shi|實|99990|sheq5
 shi|屍|99990|shî1
 shi|師|99990|shî1 sy1
 shi|時|99990|shî2
-shi|濕|99990|sheq5
+shi|溼|99990|sheq5
 shi|獅|99990|shî1 sy1
 shi|碩|99990|sheq5
 shi|籮|99990|lo2
@@ -20772,7 +20765,6 @@ shi|適|99990|diq5 sheq5
 shi|釋|99990|sheq5
 shi|飾|99990|sheq5
 shi|駛|99990|shî3 sy3 sy4
-shi|弑|20000|shî4
 shi|筮|20000|shî4
 shi|蓍|20000|shî1
 shi|螫|20000|sheq5
@@ -20781,6 +20773,7 @@ shi|豕|20000|shî3
 shi|醍|20000|ti3
 shi|隰|20000|siq5
 shi|塒|19990|shî2
+shi|弒|19990|shî4
 shi|紲|19990|siéq5
 shi|蒔|19990|shî2 shî4
 shi|螄|19990|shî1
@@ -20788,6 +20781,8 @@ shi|謚|19990|shî4
 shi|貰|19990|shé4 shî4
 shi|釃|19990|shî1 si3 su1
 shi|鰣|19990|shî2
+shi|弑|1000|shî4
+shi|濕|1000|sheq5
 shi|䌳|500|shî1
 shi|䙾|500|shî1
 shi|䟗|500|shî3
@@ -20892,7 +20887,6 @@ shi|峕|200|shî2
 shi|崼|200|shî3
 shi|嵵|200|zhî4
 shi|巿|200|fuq5
-shi|弒|200|shî4
 shi|徥|200|shî2 shî3 siai3 ti3 tiai2 zhai3 zhî3
 shi|戠|200|chî4 shî4 zheq5
 shi|揓|200|shî4
@@ -20905,7 +20899,6 @@ shi|湁|200|cheq5
 shi|湤|200|shî1
 shi|溡|200|shî2
 shi|溮|200|shî1
-shi|溼|200|sheq5
 shi|炻|200|sheq5
 shi|烒|200|sheq5
 shi|煶|200|sheq5
@@ -21234,9 +21227,10 @@ shui|蛻|99990|shui4 tui4
 shui|說|99990|shui4 shuéq5 toq5
 shui|誰|99990|shui2
 shui|帨|500|shui4
-shui|涚|500|shui4
 shui|脽|500|shui2
 shui|裞|500|shui4
+shui|涗|490|shui4 sui4
+shui|涚|400|shui4
 shui|㥨|200|shui3 wei3 zhui3
 shui|㽷|200|shui4
 shui|䬽|200|huei1 lui4 nui2 shui4
@@ -21247,7 +21241,6 @@ shui|挩|200|doq5 shui4 toq5
 shui|捝|200|toq5
 shui|氵|200|shui3
 shui|氺|200|shui3
-shui|涗|200|shui4 sui4
 shui|祱|200|lui4 rui4 shui4
 shui|税|200|shui4 toq5 tui4
 shui|蜕|200|shui4 tui4
@@ -21275,6 +21268,7 @@ shun|䴄|200|shûn4
 shun|橓|200|shûn4
 shun|賰|200|shûn3
 shuo|朔|100000|soq5
+shuo|溯|100000|su4 soq5
 shuo|率|100000|lyuq5 lyuéq5 sueq5 suq5
 shuo|芍|100000|cioq5 diq5 roq5 yau3
 shuo|帥|99990|shui4 sueq5 sui4 suq5
@@ -21301,7 +21295,6 @@ shuo|卛|200|gyuén4 syuq5
 shuo|哾|200|shuéq5
 shuo|嗍|200|soq5
 shuo|搠|200|soq5
-shuo|溯|200|soq5 su4
 shuo|獡|200|cioq5 shoq5 siq5
 shuo|蒴|200|soq5
 shuo|蕱|200|shiau3
@@ -21553,19 +21546,18 @@ sou|𥈟|200|seu3
 su|俗|100000|suq5
 su|塑|100000|su4
 su|宿|100000|sieu4 suq5
+su|溯|100000|su4 soq5
 su|粟|100000|suq5
 su|素|100000|su4
 su|蔬|100000|su1
 su|速|100000|suq5
 su|酥|100000|su1
 su|數|99990|cuq5 soq5 su3 suq5
-su|泝|99990|su4
 su|縮|99990|suq5
 su|肅|99990|suq5
 su|薊|99990|gi4
 su|蘇|99990|su1
 su|訴|99990|su4
-su|遡|99990|su4
 su|嗉|20000|su4
 su|夙|20000|suq5
 su|愫|20000|su4
@@ -21575,6 +21567,8 @@ su|蓿|20000|suq5
 su|觫|20000|suq5
 su|穌|19990|su1
 su|謖|19990|suq5
+su|泝|1000|su4
+su|遡|1000|su4
 su|㔄|500|syuq5
 su|㢝|500|su1
 su|䎘|500|suq5
@@ -21630,7 +21624,6 @@ su|橚|200|cieu1 seu1 shiau3 siau1 suq5
 su|櫯|200|su1
 su|殐|200|soq5 suq5
 su|洬|200|soq5 suq5
-su|溯|200|soq5 su4
 su|溸|200|su4
 su|溹|200|soq5 séq5
 su|潚|200|siau1 suq5 zuq5
@@ -21786,10 +21779,11 @@ sun|遜|99990|sun4
 sun|隕|99990|yun3 yuén2
 sun|巽|20000|sun4
 sun|隼|20000|syun3
+sun|飧|20000|sun1
 sun|塤|19990|hyuén1
 sun|猻|19990|sun1
 sun|蓀|19990|sun1
-sun|飱|19990|sun1
+sun|飱|1000|sun1
 sun|噀|500|fuen4
 sun|潠|500|sun4
 sun|簨|500|syun3
@@ -21815,23 +21809,24 @@ sun|箰|200|syun3
 sun|蕵|200|sun1
 sun|鎨|200|syun3
 sun|顨|200|sun4
-sun|飧|200|sun1
 suo|些|100000|sié1 so4
 suo|唆|100000|so1
 suo|塑|100000|su4
 suo|所|100000|so3 su3
 suo|梭|100000|so1
+suo|溯|100000|su4 soq5
 suo|索|100000|soq5 séq5
 suo|莎|100000|so1
 suo|蓑|100000|so1
 suo|瑣|99990|so3
 suo|縮|99990|suq5
-suo|遡|99990|su4
 suo|鎖|99990|so3
 suo|嗾|20000|ceu3 seu3 seu4
 suo|娑|20000|so1 so4
+suo|挲|20000|so1
 suo|桫|20000|so1
-suo|挱|19990|so1
+suo|挱|1000|so1
+suo|遡|1000|su4
 suo|㮦|500|soq5
 suo|㱔|500|so1
 suo|䵀|500|so3
@@ -21862,13 +21857,11 @@ suo|乺|200|so3
 suo|嗦|200|so1 soq5
 suo|嗩|200|so3
 suo|惢|200|so3 zui1 zui3 zy1
-suo|挲|200|so1
 suo|摍|200|suq5
 suo|擌|200|séq5
 suo|暛|200|so3
 suo|桬|200|sha1
 suo|溑|200|so3
-suo|溯|200|soq5 su4
 suo|琑|200|ciau4
 suo|簑|200|so1
 suo|簔|200|so1
@@ -21996,13 +21989,13 @@ ta|𪘁|200|goq5 hiaq5 hoq5 taq5
 tai|台|100000|tai1 yi2
 tai|大|100000|da4 dai4 do4 tai4 to4
 tai|太|100000|tai4
+tai|抬|100000|tai2 chî1
 tai|殆|100000|dai3 dai4
 tai|汰|100000|tai4
 tai|泰|100000|tai4
 tai|胎|100000|tai1
 tai|苔|100000|tai2
 tai|態|99990|tai4
-tai|擡|99990|tai2
 tai|臺|99990|hu2
 tai|薹|99990|tai2
 tai|炱|20000|tai2
@@ -22010,6 +22003,7 @@ tai|笞|20000|chî1
 tai|跆|20000|tai2
 tai|邰|20000|tai1
 tai|駘|19990|dai3 tai1 tai2
+tai|擡|1000|tai2
 tai|䈚|500|dai3 dai4 tai2
 tai|儓|500|tai2
 tai|忕|500|shî4
@@ -22040,7 +22034,6 @@ tai|夳|200|tai4
 tai|奤|200|pan3 poq5
 tai|嬯|200|tai1 tai2
 tai|孡|200|tai1
-tai|抬|200|chî1 tai2
 tai|旲|200|tai2 ying3
 tai|枱|200|sy2 sy3 yi2
 tai|檯|200|tai2
@@ -22531,6 +22524,7 @@ ti|𣧂|200|ti4
 ti|𧼮|200|tang1
 ti|𩮜|200|diéq5 sheq5 tiq5
 tian|佃|100000|dién4 tién2
+tian|填|100000|chîn2 dién3 dién4 zhîn1 zhîn3 tién2 zhîn4 zhûn4
 tian|天|100000|tién1
 tian|恬|100000|tién2
 tian|添|100000|tién1
@@ -22545,10 +22539,10 @@ tian|畋|20000|tién2
 tian|鈿|19990|dién4 tién2
 tian|闐|19990|dién4 tién2
 tian|靦|19990|tién3
+tian|塡|1000|chîn2 dién3 dién4 zhîn1 zhîn3
 tian|㥏|500|tién3
 tian|㮇|500|tién4
 tian|䬯|500|nién2
-tian|塡|500|chîn2 dién3 dién4 zhîn1 zhîn3
 tian|搷|500|zhîn4
 tian|淟|500|tién3
 tian|琠|500|tién3
@@ -22588,7 +22582,6 @@ tian|䧃|200|tién2
 tian|䵺|200|ding3 ting3 tién3
 tian|倎|200|tién3
 tian|兲|200|tién1
-tian|填|200|chîn2 dién3 dién4 tién2 zhîn1 zhîn3 zhîn4 zhûn4
 tian|婖|200|tién1 tién3
 tian|屇|200|tién2
 tian|悿|200|tién3
@@ -23173,13 +23166,14 @@ tuo|詑|500|to1
 tuo|阤|500|do3 to2 zhî3
 tuo|陁|500|to2
 tuo|鞁|500|bi4
-tuo|饦|500|toq5
 tuo|馲|500|zéq5
 tuo|駞|500|sy3
 tuo|驒|500|tan2 to2
 tuo|𡇈|500|dang4
 tuo|蘀|490|toq5
+tuo|飥|490|toq5
 tuo|鮀|490|to2
+tuo|饦|400|toq5
 tuo|㟎|200|to3 tui3
 tuo|㨊|200|do3 to3 wei3
 tuo|㸰|200|ko1 kuo1 to2
@@ -23232,7 +23226,6 @@ tuo|跅|200|cha4 cheq5 toq5
 tuo|踻|200|gua1 to2
 tuo|鉇|200|shî1
 tuo|鋖|200|si1 sy1
-tuo|飥|200|toq5
 tuo|馱|200|dai4 do4 to2
 tuo|駄|200|do4
 tuo|騨|200|to2
@@ -23249,10 +23242,10 @@ wa|洼|100000|wa1
 wa|瓦|100000|wa3
 wa|畦|100000|hi2 huei2
 wa|蛙|100000|wa1 wai1
-wa|汙|99990|wa1 wu4
 wa|窪|99990|wa1
 wa|呱|20000|gu1
 wa|媧|19990|go1 gua1 guai1 guo1
+wa|汙|1000|wa1 wu4
 wa|嗗|500|waq5
 wa|瓨|500|gang1 hiang2
 wa|瓻|500|chî1
@@ -23859,7 +23852,6 @@ wen|閺|200|min2
 wen|閿|200|vuen2
 wen|闅|200|min2 vuen2
 wen|闦|200|yin2
-wen|阌|200|min2 vuen2
 wen|馼|200|vuen2
 wen|駇|200|vuen2
 wen|魰|200|vuen2
@@ -23968,6 +23960,7 @@ wu|晤|100000|wu4
 wu|梧|100000|ngu2 ngu4 wu2
 wu|武|100000|fu1 vu2 vu3
 wu|毋|100000|vu2
+wu|污|100000|wa1 wu4 wu1
 wu|沃|100000|wuq5
 wu|物|100000|vueq5 vuq5
 wu|舞|100000|vu3
@@ -23977,7 +23970,6 @@ wu|嗚|99990|wu4
 wu|惡|99990|oq5 wu1 wu4 ya4
 wu|撫|99990|fu3 mu2
 wu|於|99990|wu1 yu1 yu2
-wu|汙|99990|wa1 wu4
 wu|烏|99990|wu1
 wu|無|99990|vu2
 wu|蕪|99990|vu2
@@ -24006,6 +23998,7 @@ wu|騖|19990|muq5 vu4
 wu|鵡|19990|vu3
 wu|鶩|19990|vu4
 wu|齬|19990|ngu2 wu2 yu2 yu3
+wu|汙|1000|wa1 wu4
 wu|㻍|500|ngu2 wu2
 wu|䍢|500|vu2
 wu|䎸|500|wu4
@@ -24115,7 +24108,6 @@ wu|曶|200|huq5
 wu|歍|200|wu1
 wu|殟|200|wen1 wuq5 yin1
 wu|汚|200|wu1 yu1
-wu|污|200|wa1 wu1 wu4
 wu|汻|200|hang3 huang3
 wu|洖|200|ngu2
 wu|溩|200|wu3
@@ -24174,7 +24166,6 @@ xi|惜|100000|siq5
 xi|撕|100000|si1
 xi|昔|100000|coq5 siq5
 xi|析|100000|siq5 sy1
-xi|栖|100000|si1 si4 sy4
 xi|檄|100000|hiq5
 xi|汐|100000|siq5
 xi|洒|100000|cui3 muei3 mui3 sién3
@@ -24191,8 +24182,9 @@ xi|膝|100000|siq5
 xi|西|100000|si1 sién1
 xi|隙|100000|hiq5
 xi|係|99990|hi4
+xi|戲|99990|hi1 hi4 hu1 huei1 kuei1 so1 yi1
 xi|攜|99990|huei2
-xi|濕|99990|sheq5
+xi|棲|99990|si1 si4 sy4 ci1
 xi|犧|99990|hi1
 xi|細|99990|si4
 xi|繫|99990|gi4
@@ -24240,6 +24232,9 @@ xi|璽|19990|si3
 xi|覡|19990|hiq5
 xi|餼|19990|hi4
 xi|鬩|19990|hiq5
+xi|戯|1000|hi1 hi4
+xi|栖|1000|si1 si4 sy4
+xi|濕|1000|sheq5
 xi|㕧|500|hi1 shî1
 xi|㘊|500|zhaq5
 xi|㜎|500|hi1 hi2
@@ -24262,7 +24257,6 @@ xi|巇|500|hi1
 xi|庴|500|ziq5
 xi|慴|500|zhéq5
 xi|憙|500|hi4
-xi|戯|500|hi1 hi4
 xi|扢|500|gai4
 xi|捿|500|si1
 xi|摡|500|gai4
@@ -24457,7 +24451,6 @@ xi|慀|200|hi4 hiai2
 xi|憇|200|ki4
 xi|憘|200|hi1 hi3 hi4
 xi|戱|200|hi1 hi4
-xi|戲|200|hi1 hi4 hu1 huei1 kuei1 so1 yi1
 xi|扱|200|chaq5 ciq5 ciéq5 giq5 hiq5 kiq5 niq5
 xi|携|200|huei2
 xi|敼|200|hi3
@@ -24467,7 +24460,6 @@ xi|暿|200|hi1 hi3
 xi|桸|200|hi1
 xi|梊|200|chî4 di4 diéq5 saq5
 xi|棤|200|cioq5 siq5
-xi|棲|200|ci1 si1 si4 sy4
 xi|椞|200|sheq5
 xi|榽|200|hi2 hi4 hiai2
 xi|槢|200|diéq5 siq5
@@ -25121,7 +25113,6 @@ xiao|蕭|99990|siau1 suq5
 xiao|銷|99990|siau1
 xiao|枵|20000|hiau1
 xiao|爻|20000|hiau2 yau2
-xiao|肴|20000|hiau2 yau2
 xiao|蛸|20000|shau1 shiau1 siau1
 xiao|逍|20000|siau1
 xiao|嘵|19990|hiau1
@@ -25129,7 +25120,9 @@ xiao|梟|19990|giau1 hiau1
 xiao|瀟|19990|siau1
 xiao|簫|19990|siau1
 xiao|綃|19990|siau1
+xiao|餚|19990|hiau2 yau2 hau2
 xiao|驍|19990|giau1 hiau1
+xiao|肴|1000|hiau2 yau2
 xiao|㵿|500|hiau3 yau3
 xiao|傚|500|hiau4
 xiao|効|500|hiau4
@@ -25241,7 +25234,6 @@ xiao|郩|200|hiau2 ngau3
 xiao|鄡|200|giau1 kiau1
 xiao|鄥|200|kiau1
 xiao|酵|200|giau4
-xiao|餚|200|hau2 hiau2 yau2
 xiao|髐|200|hiau1 kiau1
 xiao|魈|200|siau1
 xiao|鴵|200|kiau1
@@ -25273,7 +25265,6 @@ xie|蠍|99990|hiéq5
 xie|諧|99990|hiai2
 xie|謝|99990|sié4
 xie|駭|99990|hiai3
-xie|亵|20000|siéq5
 xie|偈|20000|gi4 giéq5
 xie|偕|20000|giai1
 xie|廨|20000|giai4
@@ -25291,8 +25282,10 @@ xie|邂|20000|hiai4
 xie|擷|19990|hiéq5
 xie|紲|19990|siéq5
 xie|纈|19990|hiéq5
+xie|褻|19990|siéq5
 xie|頡|19990|giaq5 hiéq5
 xie|鮭|19990|hiai2
+xie|亵|1000|siéq5
 xie|㒠|500|hiai4
 xie|㢵|500|hiéq5
 xie|㱔|500|so1
@@ -25439,7 +25432,6 @@ xie|綇|200|sieu3
 xie|緤|200|siéq5 yéq5
 xie|缷|200|sié4
 xie|翓|200|hiéq5
-xie|胁|200|hiéq5
 xie|脇|200|hiéq5
 xie|脋|200|hiéq5
 xie|脥|200|giéq5 hiéq5 kién3 kiéq5
@@ -25450,7 +25442,6 @@ xie|蝎|200|goq5 hoq5 hung2 héq5
 xie|蝢|200|hiéq5
 xie|蠏|200|hiai3 hiai4
 xie|衸|200|giai4 hiai4
-xie|褻|200|siéq5
 xie|觧|200|giai3 giai4
 xie|鞋|200|gua1 hiai2 huei2
 xie|鞢|200|siéq5 zhaq5
@@ -25577,7 +25568,6 @@ xing|矎|500|hiung4
 xing|篂|500|sing1 sing3
 xing|莕|500|hing3
 xing|觪|500|sing1
-xing|铏|500|hing2
 xing|雃|500|kién1
 xing|鯹|500|sing1
 xing|𣢝|500|hiung4
@@ -25585,7 +25575,9 @@ xing|𤬐|500|ying2
 xing|𩈡|500|hiung4
 xing|娙|490|hing2
 xing|鈃|490|gién1 hing2
+xing|鉶|490|hing2
 xing|騂|490|sing1
+xing|铏|400|hing2
 xing|㐩|200|hing2
 xing|㓝|200|chuang1 hing2
 xing|㚔|200|hing3 niéq5 req5
@@ -25630,7 +25622,6 @@ xing|裄|200|hang2
 xing|觲|200|sing1
 xing|謃|200|sing1
 xing|郉|200|kién1
-xing|鉶|200|hing2
 xing|銒|200|tién2
 xing|鋞|200|heng2 hing2 hing3 hing4
 xing|餳|200|sing2 tang2
@@ -25643,6 +25634,7 @@ xiong|熊|100000|hiung2
 xiong|酗|100000|hyu4
 xiong|雄|100000|hiung2
 xiong|兇|99990|hiung1
+xiong|勳|99990|hyun1
 xiong|洶|99990|hiung1 hiung3
 xiong|芎|20000|kiung1
 xiong|哅|500|hiung1 hiung4
@@ -25656,7 +25648,6 @@ xiong|㐫|200|hiung1
 xiong|㚾|200|hiung1
 xiong|䠗|200|hiung4 kieu4 yeu4
 xiong|䧺|200|hiung2
-xiong|勳|200|hyun1
 xiong|忷|200|hiung1 hiung3
 xiong|恟|200|hiung1
 xiong|敻|200|hiung4 hyuén4
@@ -25743,12 +25734,12 @@ xu|嘘|100000|hyu1
 xu|墟|100000|hyu1 kyu1
 xu|序|100000|syu3
 xu|徐|100000|cyu2 syu2
+xu|恤|100000|suq5 syuq5
 xu|戌|100000|syuq5
 xu|旭|100000|hiuq5
 xu|畜|100000|cheu4 hieu4 hiuq5
 xu|絮|100000|chû4 syu4
 xu|蓄|100000|chuq5
-xu|虚|100000|hyu1
 xu|邪|100000|yé2
 xu|酗|100000|hyu4
 xu|需|100000|syu1
@@ -25757,13 +25748,13 @@ xu|噓|99990|hyu4
 xu|敘|99990|syu3
 xu|緒|99990|syu3
 xu|續|99990|suq5
+xu|虛|99990|hyu1 kyu1
 xu|許|99990|hu3 hyu3
 xu|須|99990|ban1 syu1
 xu|鬚|99990|syu1
 xu|咻|20000|hieu1 hyu3
 xu|栩|20000|hyu3 siq5
 xu|洫|20000|hyuq5
-xu|溆|20000|syu3
 xu|煦|20000|hyu4
 xu|盱|20000|hyu1
 xu|砉|20000|huéq5 hyuq5
@@ -25773,9 +25764,13 @@ xu|蓿|20000|suq5
 xu|醑|20000|syu3
 xu|馘|20000|guéq5
 xu|滸|19990|hu3
+xu|漵|19990|syu3
 xu|詡|19990|hyu3
 xu|頊|19990|hiuq5
-xu|䘏|500|suq5
+xu|䘏|1000|suq5
+xu|溆|1000|syu3
+xu|虚|1000|hyu1
+xu|賉|1000|syuq5
 xu|䙒|500|chuq5
 xu|侐|500|hi4 hyuq5
 xu|冔|500|hyu1 hyu3
@@ -25809,7 +25804,6 @@ xu|衺|500|sié2
 xu|覰|500|cyu4
 xu|訹|500|syuq5
 xu|謣|500|yu2
-xu|賉|500|syuq5
 xu|驉|500|hyu1
 xu|魖|500|hyu1
 xu|鱮|500|syu3
@@ -25873,7 +25867,6 @@ xu|嬃|200|syu1
 xu|嬬|200|neu4 rû2 syu1
 xu|幁|200|syu1
 xu|怴|200|hyuq5 hyuéq5
-xu|恤|200|suq5 syuq5
 xu|惐|200|hyuq5 yiuq5 yuq5
 xu|扝|200|ku1 wu1
 xu|揟|200|syu1 zyu1
@@ -25889,7 +25882,6 @@ xu|欨|200|hyu1 hyu3 hyu4
 xu|欰|200|syuq5
 xu|汿|200|syu3
 xu|沀|200|syu3
-xu|漵|200|syu3
 xu|潊|200|syu4
 xu|烅|200|hyuq5
 xu|盢|200|hyuq5
@@ -25907,7 +25899,6 @@ xu|肷|200|kién3 kiéq5
 xu|蒣|200|chû2 syu2
 xu|蕦|200|syu1
 xu|虗|200|hyu1
-xu|虛|200|hyu1 kyu1
 xu|裇|200|syuq5
 xu|覷|200|cyu4
 xu|覻|200|cyu1 cyu4
@@ -25936,7 +25927,6 @@ xuan|縣|99990|hién4 hyuén2 hyuén4
 xuan|軒|99990|hién1
 xuan|選|99990|syuén3 syuén4
 xuan|還|99990|huan2 huan4 syuén2
-xuan|亘|20000|geng4 syuén1
 xuan|儇|20000|huan2 hyuén1
 xuan|暄|20000|hyuén1
 xuan|楦|20000|hyuén4
@@ -25948,6 +25938,7 @@ xuan|塤|19990|hyuén1
 xuan|璿|19990|syuén2
 xuan|諼|19990|hyuén1 hyuén3
 xuan|鉉|19990|hyuén3
+xuan|亘|1000|geng4 syuén1
 xuan|㳙|500|gyuén1
 xuan|䁔|500|huan3 huon3 hyuén1 hyuén3
 xuan|䝮|500|hyuén4
@@ -26170,6 +26161,7 @@ xun|汛|100000|sin4
 xun|浚|100000|syun4
 xun|熏|100000|hyun1
 xun|迅|100000|sin4
+xun|勳|99990|hyun1
 xun|孫|99990|sun1
 xun|尋|99990|cin2 sin2
 xun|葷|99990|huen1 hyun1 kyun2
@@ -26194,8 +26186,8 @@ xun|塤|19990|hyuén1
 xun|潯|19990|cin2 sin2
 xun|璿|19990|syuén2
 xun|鱘|19990|cin2 sin2
+xun|勲|1000|hyun1
 xun|㽦|500|gyun1
-xun|勲|500|hyun1
 xun|噀|500|fuen4
 xun|奞|500|sui1
 xun|廵|500|yén2
@@ -26237,7 +26229,6 @@ xun|伨|200|syun2
 xun|侚|200|hyuén4 syun2 syun4
 xun|偱|200|syun1
 xun|勛|200|hyun1 hyun4
-xun|勳|200|hyun1
 xun|卂|200|sin4 syun4 zhui4
 xun|咰|200|syun1 syuq5
 xun|噚|200|sin2 zen4
@@ -26859,7 +26850,7 @@ yao|窯|99990|yau2
 yao|約|99990|yau4 yoq5
 yao|葯|99990|yoq5
 yao|藥|99990|yoq5
-yao|謡|99990|yau2
+yao|謠|99990|yau2
 yao|躍|99990|yoq5
 yao|遙|99990|yau2
 yao|鑰|99990|yoq5
@@ -26876,13 +26867,15 @@ yao|爻|20000|hiau2 yau2
 yao|珧|20000|yau2
 yao|窈|20000|yau3
 yao|繇|20000|yau2 yeu2 zheu4
-yao|肴|20000|hiau2 yau2
 yao|嘵|19990|hiau1
 yao|嬈|19990|niau3 rau2 rau3
 yao|軺|19990|yau2
 yao|銚|19990|diau4 yau2
+yao|餚|19990|hiau2 yau2 hau2
 yao|鰩|19990|yau2
 yao|鷂|19990|yau2 yau4
+yao|肴|1000|hiau2 yau2
+yao|謡|1000|yau2
 yao|㑾|500|yau2
 yao|㠙|500|hau2
 yao|䁘|500|yau3
@@ -27006,7 +26999,6 @@ yao|蓔|200|guq5 yau3
 yao|薬|200|yoq5
 yao|覞|200|chau4 cheq5 sheq5 yau4
 yao|訤|200|hiau2 na2
-yao|謠|200|yau2
 yao|讑|200|yau4
 yao|邎|200|yeu2
 yao|郩|200|hiau2 ngau3
@@ -27014,7 +27006,6 @@ yao|鎐|200|yau2 zuq5
 yao|鑃|200|diau4
 yao|闄|200|yau3
 yao|餆|200|yau2
-yao|餚|200|hau2 hiau2 yau2
 yao|騕|200|yau3
 yao|鴁|200|ngau3 wuq5 yau1
 yao|鼼|200|giau4 yau3 yau4 yeu4
@@ -27900,6 +27891,7 @@ ying|櫻|99990|ying1
 ying|熒|99990|ying2 yung2
 ying|營|99990|ying2 yung2
 ying|瑩|99990|ying2 ying3 ying4 yung2 yung3
+ying|穎|99990|ying3
 ying|纓|99990|ying1
 ying|螢|99990|ying2 yung2
 ying|蠅|99990|ying2
@@ -27928,6 +27920,7 @@ ying|贗|19990|yén4
 ying|鎣|19990|ying4
 ying|鶯|19990|ying1
 ying|鸚|19990|ying1
+ying|頴|1000|ying3
 ying|㑞|500|hing4 king4
 ying|㜲|500|ying2
 ying|㯋|500|ying3
@@ -27955,7 +27948,6 @@ ying|韺|500|ying1
 ying|𧕄|500|ying1
 ying|熲|490|giung3
 ying|醟|490|ying2 ying4 yung4
-ying|頴|490|ying3
 ying|㕲|200|vuq5
 ying|㡕|200|yang1 ying1
 ying|㢍|200|ying1 ying3
@@ -28024,7 +28016,6 @@ ying|盁|200|ying2
 ying|矨|200|ning3
 ying|碤|200|ying1
 ying|礯|200|ying1
-ying|穎|200|ying3
 ying|籝|200|ying2
 ying|緓|200|ying1
 ying|绬|200|ying1
@@ -28350,6 +28341,7 @@ yu|愉|100000|yu2
 yu|愚|100000|yu2
 yu|榆|100000|yau2 yu2
 yu|欲|100000|yiuq5 yu4
+yu|污|100000|wa1 wu4 wu1
 yu|淤|100000|yu1 yu4
 yu|渝|100000|yu2
 yu|澳|100000|ngau4 yiuq5
@@ -28376,10 +28368,10 @@ yu|郁|100000|yiuq5
 yu|隅|100000|yu2
 yu|雨|100000|yu3 yu4
 yu|奧|99990|ngau4
+yu|娛|99990|yu2 wu4
 yu|嶼|99990|syu3
 yu|慾|99990|yiuq5
 yu|於|99990|wu1 yu1 yu2
-yu|汙|99990|wa1 wu4
 yu|漁|99990|yu2
 yu|獄|99990|yiuq5
 yu|禦|99990|yu3 yu4
@@ -28440,6 +28432,8 @@ yu|飫|19990|yu4
 yu|鵒|19990|yiuq5
 yu|鷸|19990|yuq5
 yu|齬|19990|ngu2 wu2 yu2 yu3
+yu|娯|1000|yu2
+yu|汙|1000|wa1 wu4
 yu|㥚|500|yu2 yu3
 yu|㼶|500|yeu2 yu2
 yu|䁩|500|yu2
@@ -28453,7 +28447,6 @@ yu|唹|500|yu1
 yu|堉|500|yiuq5
 yu|堣|500|yu2
 yu|堬|500|yu2
-yu|娯|500|yu2
 yu|嫮|500|hu3
 yu|嵎|500|yu2
 yu|彧|500|yiuq5
@@ -28636,7 +28629,6 @@ yu|噊|200|shûq5 yuq5
 yu|噳|200|yu3
 yu|圄|200|yu3
 yu|圩|200|kyu1 yu2
-yu|娛|200|wu4 yu2
 yu|媀|200|ngeu3 yu2 yu4 yung2
 yu|嬩|200|yu2 yu3
 yu|寙|200|yu3
@@ -28667,7 +28659,6 @@ yu|毓|200|yiuq5
 yu|毹|200|chû1 su1 yu2
 yu|毺|200|shû1 yu2
 yu|汚|200|wu1 yu1
-yu|污|200|wa1 wu1 wu4
 yu|浴|200|yiuq5
 yu|淯|200|yiuq5
 yu|淿|200|boq5
@@ -29053,7 +29044,6 @@ yun|䵴|500|hing4 king4
 yun|奫|500|yun1 yun2
 yun|妘|500|yun2
 yun|愪|500|yun3
-yun|沄|500|huen2 yun2
 yun|渷|500|yén3
 yun|煴|500|yun1
 yun|熉|500|yun2
@@ -29067,12 +29057,14 @@ yun|鈗|500|yun3
 yun|餫|500|yun4
 yun|𪍝|500|wen4 yun4
 yun|溳|490|yun2
+yun|澐|490|huen2 yun2
 yun|熅|490|wen4 yun4
 yun|緼|490|yun3
 yun|縕|490|wen1 wen3 wen4 yun4
 yun|貟|490|yuén2
 yun|贇|490|bin1
 yun|鵾|490|guen1 kuen1
+yun|沄|400|huen2 yun2
 yun|㚃|200|wen4 yin1 yun1 yun3 yéq5
 yun|㚺|200|yin4 ying4
 yun|㜏|200|yun2
@@ -29106,7 +29098,6 @@ yun|橒|200|yun2
 yun|氲|200|yun1
 yun|沇|200|wei3 yun3 yén3
 yun|涒|200|gyun1 tun1 yun1
-yun|澐|200|huen2 yun2
 yun|玧|200|muen2 yun3 yuén2
 yun|璭|200|guen4
 yun|盷|200|hién2 hyuén2 min2 tién2
@@ -29224,6 +29215,7 @@ zan|櫕|500|cuon2
 zan|濽|500|zan4
 zan|賛|500|zan4
 zan|鄼|500|cuon2 zuon3
+zan|酇|490|zan4 co2 cuon2 zuon3
 zan|㑑|200|zheq5
 zan|㔆|200|can2 san4 zan3 zhan1
 zan|㜺|200|zan4
@@ -29258,20 +29250,20 @@ zan|臢|200|zan1 zan4 zhén4 ziq5 zién1
 zan|襸|200|cuon2 zan4
 zan|讃|200|zan4
 zan|趲|200|zan3 zan4 zu1
-zan|酇|200|co2 cuon2 zan4 zuon3
 zan|鏩|200|can2 zién3
 zan|鐕|200|san4 zan1
 zan|鐟|200|zan1
 zan|𠼗|200|zhan1
 zang|葬|100000|zang1 zang4
 zang|藏|100000|cang2 zang4
+zang|臟|99990|zang4
 zang|贓|99990|zang1
 zang|髒|99990|zang4
 zang|奘|20000|zang3 zang4 zhuang3
 zang|臧|20000|zang1
 zang|駔|19990|zang3
+zang|臓|1000|zang4
 zang|牂|500|zang1
-zang|臓|500|zang4
 zang|𨌄|500|zang4
 zang|㘸|200|zang1 zang4
 zang|㮜|200|zang1
@@ -29279,7 +29271,6 @@ zang|匨|200|cang2 zang1
 zang|塟|200|zang4
 zang|弉|200|zang4
 zang|羘|200|zang1
-zang|臟|200|zang4
 zang|臢|200|zan1 zan4 zhén4 ziq5 zién1
 zang|蔵|200|cang2 zang4
 zang|賍|200|zang1
@@ -29792,9 +29783,9 @@ zhao|沼|100000|zhau3
 zhao|淖|100000|nau4
 zhao|照|100000|zhau4
 zhao|爪|100000|zhau3
+zhao|着|100000|chû2 zhû3 zhû4 diq5 zhoq5
 zhao|罩|100000|zhau4
 zhao|肇|100000|zhau3
-zhao|著|100000|chû2 zhû3 zhû4
 zhao|迢|100000|tiau2
 zhao|趙|99990|zhau3 zhau4
 zhao|怊|20000|chau1
@@ -29804,6 +29795,7 @@ zhao|髫|20000|tiau2
 zhao|詔|19990|shau2 shau3 zhau4
 zhao|釗|19990|zhau1
 zhao|銚|19990|diau4 yau2
+zhao|著|1000|chû2 zhû3 zhû4
 zhao|㕚|500|zau3
 zhao|㨄|500|zhau3
 zhao|䜈|500|chau1 chau4
@@ -29843,7 +29835,6 @@ zhao|爫|200|zhau3
 zhao|狣|200|chau2 dau3 dau4 zhau3 zhau4
 zhao|瑵|200|zau3 zhau3
 zhao|盄|200|zhau1
-zhao|着|200|chû2 diq5 zhoq5 zhû3 zhû4
 zhao|瞾|200|zhau4
 zhao|窼|200|zhau1
 zhao|箌|200|dau4 zhau4 zhoq5
@@ -29867,9 +29858,9 @@ zhe|宅|100000|zéq5
 zhe|折|100000|shéq5 ti2 zhéq5
 zhe|摘|100000|tiq5 zéq5
 zhe|浙|100000|zhéq5 zhî4
+zhe|着|100000|chû2 zhû3 zhû4 diq5 zhoq5
 zhe|翟|100000|diq5 zéq5
 zhe|者|100000|zhé3
-zhe|著|100000|chû2 zhû3 zhû4
 zhe|蔗|100000|zhé4
 zhe|遮|100000|zhé1
 zhe|摺|99990|zhéq5
@@ -29888,6 +29879,7 @@ zhe|謫|19990|zéq5
 zhe|輒|19990|zhéq5
 zhe|鏑|19990|diq5
 zhe|鷓|19990|zhé4
+zhe|著|1000|chû2 zhû3 zhû4
 zhe|㡇|500|zhéq5
 zhe|䐑|500|zhéq5
 zhe|䐲|500|zheq5
@@ -29952,7 +29944,6 @@ zhe|烢|200|choq5 zéq5
 zhe|烲|200|chéq5 hiéq5
 zhe|焎|200|hiéq5
 zhe|瓋|200|tiq5
-zhe|着|200|chû2 diq5 zhoq5 zhû3 zhû4
 zhe|砓|200|zhéq5
 zhe|礋|200|doq5
 zhe|籷|200|zhoq5
@@ -29974,17 +29965,17 @@ zhen|枕|100000|tan3 zhîn3 zhîn4
 zhen|珍|100000|zhîn1
 zhen|甄|100000|gién1 zhîn1 zhîn4
 zhen|疹|100000|chîn4 zhîn3
+zhen|真|100000|zhîn1
 zhen|砧|100000|zhîn1
 zhen|臻|100000|zen1 zhîn1 zién1
 zhen|震|100000|zhîn1 zhîn4
 zhen|偵|99990|chîng1 chîng4 zeng4 zheng4
-zhen|眞|99990|zhîn1
 zhen|診|99990|zhîn3 zhîn4
 zhen|貞|99990|zhîng1
 zhen|針|99990|zhîn4
 zhen|鉆|99990|sién1
 zhen|鍼|99990|kién2 zhîn1 zhîn4
-zhen|鎭|99990|zhîn1 zhîn3 zhîn4
+zhen|鎮|99990|zhîn1 zhîn3 zhîn4
 zhen|陳|99990|chîn2 zhîn4
 zhen|朕|20000|zhîn3
 zhen|椹|20000|zhîn1
@@ -30003,6 +29994,8 @@ zhen|縝|19990|chîn1 zhîn3
 zhen|賑|19990|zhîn3 zhîn4
 zhen|軫|19990|zhîn3
 zhen|鴆|19990|zhîn4
+zhen|眞|1000|zhîn1
+zhen|鎭|1000|zhîn1 zhîn3 zhîn4
 zhen|䂦|500|zhîn3
 zhen|䟴|500|zhîn1 zhîn4
 zhen|侲|500|zhîn1 zhîn4
@@ -30089,7 +30082,6 @@ zhen|瀙|200|cen1 cen4 cin1 zin1
 zhen|獉|200|zen1
 zhen|珎|200|zhîn1
 zhen|瑧|200|zen1
-zhen|真|200|zhîn1
 zhen|磡|200|kan4
 zhen|祳|200|shîn3 zhîn4
 zhen|禛|200|zhîn1
@@ -30115,7 +30107,6 @@ zhen|鋴|200|zhûn4
 zhen|錱|200|zhîn1
 zhen|鍖|200|cen2 chîn3 zhîn1
 zhen|鍞|200|keng1
-zhen|鎮|200|zhîn1 zhîn3 zhîn4
 zhen|陣|200|zhîn4
 zhen|靕|200|zhîn1
 zhen|頳|200|chîng1
@@ -30652,6 +30643,7 @@ zhong|鴤|200|dung1 zhung1
 zhong|𦬕|200|chung2 zhung1
 zhong|𩅞|200|zhung1
 zhou|周|100000|zheu1
+zhou|咒|100000|zheu4
 zhou|宙|100000|zheu4
 zhou|州|100000|zheu1
 zhou|帚|100000|zheu3
@@ -30676,10 +30668,10 @@ zhou|酎|20000|zheu4
 zhou|冑|19990|zheu4
 zhou|紂|19990|fu1 zheu3 zheu4
 zhou|縐|19990|zeu4
+zhou|呪|1000|zheu4
 zhou|䈙|500|zheu3
 zhou|侜|500|zheu1
 zhou|僽|500|zeu4
-zhou|呪|500|zheu4
 zhou|咮|500|zheu1 zheu4 zhû1 zhû4
 zhou|婤|500|fu4
 zhou|棁|500|rui4
@@ -30687,12 +30679,13 @@ zhou|甃|500|zeu4
 zhou|盩|500|zheu1
 zhou|詋|500|zheu4
 zhou|詶|500|cheu2 zheu4
-zhou|赒|500|zheu1
 zhou|輖|500|zheu1
 zhou|鯞|500|zheu3
 zhou|譸|490|zheu1
+zhou|賙|490|zheu1
 zhou|輈|490|zheu1
 zhou|鵃|490|zheu1
+zhou|赒|400|zheu1
 zhou|㑳|200|cu2 naq5 niéq5 zeu4 zu1
 zhou|㖄|200|zheu1
 zhou|㗙|200|chu1 naq5 niéq5
@@ -30715,7 +30708,6 @@ zhou|䧓|200|zheu1
 zhou|䩜|200|zheu4
 zhou|䶇|200|zheu4
 zhou|伷|200|zheu4
-zhou|咒|200|zheu4
 zhou|喌|200|zheu1 zhuq5
 zhou|噣|200|deu4 duq5 zheu4 zhoq5 zhuq5
 zhou|嚋|200|cheu2 zheu1
@@ -30735,7 +30727,6 @@ zhou|籒|200|zheu4
 zhou|籕|200|zheu4
 zhou|菷|200|zheu3
 zhou|葤|200|meu3 zheu3
-zhou|賙|200|zheu1
 zhou|週|200|zheu1
 zhou|郮|200|zheu1
 zhou|銂|200|zheu1
@@ -30759,7 +30750,6 @@ zhu|祝|100000|zheu4 zhuq5 zhû4
 zhu|竹|100000|zhuq5
 zhu|筑|100000|zhuq5
 zhu|粥|100000|yiuq5 zhuq5
-zhu|著|100000|chû2 zhû3 zhû4
 zhu|蛛|100000|zhû1
 zhu|逐|100000|zhuq5
 zhu|屬|99990|shuq5 zhuq5 zhû4
@@ -30798,6 +30788,7 @@ zhu|櫫|19990|zhû1
 zhu|瀦|19990|zhû1
 zhu|苧|19990|zhû3
 zhu|銖|19990|shû2
+zhu|著|1000|chû2 zhû3 zhû4
 zhu|䃴|500|zhû1
 zhu|䪒|500|zhû4
 zhu|坾|500|zhû3
@@ -30946,6 +30937,7 @@ zhuan|撰|100000|nuon3 syuén3 zhuén4
 zhuan|篆|100000|zhuén3
 zhuan|傳|99990|chuén2 zhuén4
 zhuan|專|99990|zhuén1
+zhuan|磚|99990|zhuén1
 zhuan|賺|99990|zhan4
 zhuan|轉|99990|zhuén3 zhuén4
 zhuan|沌|20000|dun3
@@ -30953,10 +30945,10 @@ zhuan|囀|19990|zhuén4
 zhuan|蓴|19990|shûn2
 zhuan|顓|19990|zhuén1
 zhuan|饌|19990|syuén3 zhuén4
+zhuan|甎|1000|zhuén1
 zhuan|僎|500|cyun1 zhuén4 zun1
 zhuan|剸|500|tuon2 zhuén3 zhuén4
 zhuan|瑑|500|zhuén3 zhuén4
-zhuan|甎|500|zhuén1
 zhuan|篹|500|nuon3
 zhuan|篿|500|tuon2 zhuén1
 zhuan|籑|500|zhuén3
@@ -30982,7 +30974,6 @@ zhuan|灷|200|zhuén4
 zhuan|瑃|200|chûn1
 zhuan|瑼|200|zhuén1
 zhuan|磗|200|zhuén1
-zhuan|磚|200|zhuén1
 zhuan|竱|200|duon1 duon4 zhuén3 zhuén4
 zhuan|耑|200|chuén1 duon1
 zhuan|腞|200|chuén3 diéq5 dun3 dun4 zhuén3
@@ -31087,8 +31078,8 @@ zhuo|捉|100000|zhoq5
 zhuo|淖|100000|nau4
 zhuo|灼|100000|shoq5
 zhuo|琢|100000|zhoq5
+zhuo|着|100000|chû2 zhû3 zhû4 diq5 zhoq5
 zhuo|茁|100000|gyuq5 zhaq5 zhuéq5 zyuéq5
-zhuo|著|100000|chû2 zhû3 zhû4
 zhuo|酌|100000|shoq5
 zhuo|濁|99990|zhoq5
 zhuo|繳|99990|giau3
@@ -31106,6 +31097,7 @@ zhuo|絀|19990|chûq5
 zhuo|詘|19990|kyuq5
 zhuo|諑|19990|zhoq5
 zhuo|鐲|19990|shuq5 zhoq5
+zhuo|著|1000|chû2 zhû3 zhû4
 zhuo|㧻|500|zhoq5
 zhuo|䶂|500|shoq5
 zhuo|墌|500|zheq5
@@ -31178,7 +31170,6 @@ zhuo|烵|200|zheq5
 zhuo|烼|200|hiuq5
 zhuo|犳|200|yau1 zheq5 zhoq5
 zhuo|琸|200|zhoq5
-zhuo|着|200|chû2 diq5 zhoq5 zhû3 zhû4
 zhuo|硺|200|zhoq5
 zhuo|窧|200|zhoq5
 zhuo|罬|200|gyuéq5 zhuéq5 zhûq5
@@ -31202,7 +31193,6 @@ zhuo|𥼚|200|zhoq5
 zhuo|𧰵|200|duq5 zhoq5
 zhuo|𨧧|200|zhoq5
 zi|仔|100000|zy1 zy3
-zi|兹|100000|cy2 zy1
 zi|咨|100000|zy1
 zi|姿|100000|zy1
 zi|子|100000|zy3
@@ -31216,6 +31206,7 @@ zi|紫|100000|zy3
 zi|自|100000|zy4
 zi|茬|100000|cha2
 zi|漬|99990|zy4
+zi|茲|99990|cy2 zy1
 zi|資|99990|zy1
 zi|齊|99990|ci2 zi3 zi4
 zi|姊|20000|zy3
@@ -31240,6 +31231,7 @@ zi|貲|19990|zy1
 zi|輜|19990|zhî1 zy1
 zi|錙|19990|zhî1 zy1
 zi|鶿|19990|cy2
+zi|兹|1000|cy2 zy1
 zi|㧗|500|ci3
 zi|䆅|500|zy1
 zi|倳|500|zhî4
@@ -31316,7 +31308,6 @@ zi|胔|200|cy1 cy2 zhai4 zi4 ziq5 zy4
 zi|芓|200|zy1 zy3 zy4
 zi|茊|200|zy1
 zi|茡|200|zy4
-zi|茲|200|cy2 zy1
 zi|葘|200|zai1 zhî1 zy4
 zi|薋|200|cy2 zy1
 zi|虸|200|zy3
@@ -31347,11 +31338,12 @@ zong|綜|99990|zung4
 zong|縱|99990|zung1 zung3 zung4
 zong|總|99990|chan2
 zong|蹤|99990|zung1
-zong|偬|20000|zung3 zung4
 zong|淙|20000|chuang2 cung2 shang4 shuang4 zhuang4
 zong|琮|20000|cung2
-zong|苁|20000|cung1 zung3
+zong|傯|19990|zung3 zung4
 zong|糉|19990|zung4
+zong|偬|1000|zung3 zung4
+zong|苁|1000|cung1 zung3
 zong|㚇|500|zung1 zung4
 zong|䙕|500|sung3
 zong|䡯|500|zung3
@@ -31402,7 +31394,6 @@ zong|䢨|200|cung1
 zong|䰌|200|cung1 zung3
 zong|倊|200|zung4
 zong|倧|200|zung1
-zong|傯|200|zung3 zung4
 zong|嵕|200|zung1
 zong|従|200|cung2
 zong|惣|200|zung3

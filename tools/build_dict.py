@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""由 tools/source.tsv 生成 Rime 詞庫與 Lua 預編輯資料。
+"""由 tools/source.tsv（＋ tools/ai_derived.tsv）生成 Rime 詞庫與 Lua 預編輯資料。
+
+字形標準化原則（純淨 OpenCC Standard Traditional 單步轉寫）：
+  - 直接對齊 Rime 內建繁體標準（OpenCC Standard Traditional，即 HKVariants / TWVariants / JPVariants 左側原字體）；
+  - 徹底廢棄「先轉台灣正體 → Big5/essay → Unihan kSemanticVariant BFS → SW/SY 吳語表」的舊拼湊鏈；
+  - 嚴格排除條件詞組異體與不同義字（TW: 參/睪；JP: 缶/緒/遙；ST: 咤/戯）；
+  - 原表同時收錄正體與異體時，兩字皆保留原表高權重與自身讀音；
+  - 原表僅收異體、未收標準正體時，標準正體獲得原表高權重與全部讀音，同時保留原異體字形（較低權重）不丟失；
+  - 嚴格阻止 AI 推導字與規範字之間的跨音合併（兩字形並存、各自保留自身讀音）。
 
 輸出：
   xiruermuzi.word.dict.yaml   單字字音表（碼＝本體字母折合後的拼音＋調號數字）
-  lua/xiru.lua                預編輯過濾器（含 漢字|字母碼 -> 正確寫法 對照）
-用法（在倉庫根目錄）：python tools/build_dict.py
-首次執行會下載 OpenCC TSCharacters.txt 到 tools/.cache/（需網路）。
+  lua/xiru.lua                預編輯過濾器（含 漢字|基礎碼|聲調 -> 預編輯碼|帶調注音 對照）
+  tools/readings.tsv          字頭讀音表（供 tools/build_reverse.py）
+  tools/char_readings.tsv     字音全表（供 tools/build_ext.py）
+  tools/char_normalization.tsv 西表原字 -> Rime 官方標準繁體對映表
 """
-import csv
-import io
 import collections
+import csv
 import re
-import unicodedata
+import shutil
 import urllib.request
-import zipfile
+import zipfile  # noqa: F401
 from collections import defaultdict
 from pathlib import Path
 
@@ -58,6 +66,26 @@ _ZERO_ENTER = {
     "ia": "yaq", "ie": "yéq", "iė": "yiq", "io": "yoq", "iȯ": "yiuq",
     "iue": "yuéq", "iụ": "yuq", "o": "oq", "ua": "waq", "uo": "woq", "uȯ": "wuq",
 }
+
+# 明確同音異體白名單（原表舊字形／異體字形 → Rime 常用標準繁體字）
+MANUAL_STD_NORM = {
+    "甎": "磚", "塼": "磚", "𫭞": "磚",
+    "畱": "留", "畄": "留",
+    "䘏": "恤", "賉": "恤", "卹": "恤",
+    "畆": "畝", "𤱈": "畝",
+    "濵": "濱",
+    "鎭": "鎮",
+    "塡": "填",
+    "娯": "娛",
+    "奬": "獎",
+    "揷": "插",
+    "倂": "併",
+}
+
+# 排除條件詞組異體與不同義字（避免誤改獨立正字）
+TW_EXCLUDE = {"參", "睪"}
+JP_EXCLUDE = {"缶", "緒", "遙"}
+ST_EXCLUDE = {"咤", "戯"}
 
 
 def strip_tone(f):
@@ -127,8 +155,7 @@ def fold(s):
 
 
 def input_code(py, tone):
-    """聲調輸入字母之前的字典碼：本體字母折合、去掉入聲韻尾 q，再加聲調數字。
-    入聲的 q 改由 speller.algebra 依聲調數字 5 衍生為聲調輸入字母。"""
+    """聲調輸入字母之前的字典碼：本體字母折合、去掉入聲韻尾 q，再加聲調數字。"""
     base = fold(py)
     if base.endswith("q"):
         base = base[:-1]
@@ -142,252 +169,128 @@ def is_han(ch):
             or 0x30000 <= o <= 0x3134F or 0x2F800 <= o <= 0x2FA1F)
 
 
+def _find_local_opencc_dict(name):
+    """優先使用本機 Python opencc 套件內建字典作為快取源，避免不必要的網路下載。"""
+    try:
+        import opencc
+        cand = Path(opencc.__file__).resolve().parent / "dictionary" / name
+        if cand.exists() and cand.stat().st_size > 0:
+            return cand
+    except Exception:
+        pass
+    return None
+
+
 def load_opencc(name):
     p = CACHE / name
-    if not p.exists():
+    if not p.exists() or p.stat().st_size == 0:
         CACHE.mkdir(parents=True, exist_ok=True)
-        url = "https://raw.githubusercontent.com/BYVoid/OpenCC/master/data/dictionary/" + name
-        print("下載", url)
-        urllib.request.urlretrieve(url, p)
+        local_src = _find_local_opencc_dict(name)
+        if local_src is not None:
+            shutil.copy2(local_src, p)
+        else:
+            url = "https://raw.githubusercontent.com/BYVoid/OpenCC/master/data/dictionary/" + name
+            print("下載", url)
+            urllib.request.urlretrieve(url, p)
     table = {}
     for line in p.read_text(encoding="utf-8").splitlines():
         if not line or line.startswith("#"):
             continue
         parts = line.split("\t")
         if len(parts) == 2 and len(parts[0].strip()) == 1 and parts[1].split():
-            table[parts[0].strip()] = parts[1].split()
+            vals = [v for v in parts[1].split() if len(v) == 1 and is_han(v)]
+            if vals:
+                table[parts[0].strip()] = vals
     return table
 
 
-MANUAL_NORM = {
-    "甎": "磚", "塼": "磚", "𫭞": "磚", "畱": "留", "畄": "留",
-    "䘏": "恤", "賉": "恤", "卹": "恤", "畆": "畝", "𤱈": "畝",
-    "擡": "抬", "濵": "濱", "廪": "廩",
-}
+def build_rime_standard_map(hk, hk_rev, tw, tw_rev, jp, st, ts):
+    """構建純淨的 Rime 官方標準繁體（OpenCC Standard Traditional）單跳映射。
 
-
-def fetch_file(url, path):
-    if path.exists() and path.stat().st_size > 0:
-        return
-    CACHE.mkdir(parents=True, exist_ok=True)
-    print("下載", url)
-    urllib.request.urlretrieve(url, path)
-
-
-def load_essay():
-    """Rime 八股文（essay.txt）單字詞表：用作標準繁體字集與候選排序。"""
-    p = CACHE / "essay.txt"
-    fetch_file("https://raw.githubusercontent.com/rime/rime-essay/master/essay.txt", p)
-    weights = {}
-    for line in p.read_text("utf-8").splitlines():
-        parts = line.split("\t")
-        if len(parts) == 2 and len(parts[0]) == 1:
-            try:
-                w = int(parts[1])
-            except ValueError:
-                continue
-            if w > weights.get(parts[0], 0):
-                weights[parts[0]] = w
-    return weights
-
-
-def load_unihan_links(graph):
-    p = CACHE / "Unihan_Variants.txt"
-    if not p.exists():
-        z = CACHE / "Unihan.zip"
-        fetch_file("https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip", z)
-        with zipfile.ZipFile(z) as zf:
-            p.write_bytes(zf.read("Unihan_Variants.txt"))
-    fields = {"kTraditionalVariant", "kSimplifiedVariant", "kZVariant"}
-    for line in p.read_text("utf-8").splitlines():
-        if line.startswith("#") or not line.strip():
-            continue
-        parts = line.split("\t")
-        if len(parts) < 3 or parts[1] not in fields:
-            continue
-        a = chr(int(parts[0][2:], 16))
-        for m in re.finditer(r"U\+([0-9A-Fa-f]{4,6})", parts[2]):
-            b = chr(int(m.group(1), 16))
-            if a != b:
-                graph[a].add(b)
-                graph[b].add(a)
-
-
-def load_unihan_extra():
-    """Unihan kSemanticVariant 与 kDefinition 中可确定的标准字对应（仅作补充映射）。"""
-    p = CACHE / "Unihan_Variants.txt"
-    sem = {}
-    for line in p.read_text("utf-8").splitlines():
-        if line.startswith("#") or not line.strip():
-            continue
-        parts = line.split("	")
-        if len(parts) < 3:
-            continue
-        if parts[1] in ("kSemanticVariant", "kSpecializedSemanticVariant"):
-            a = chr(int(parts[0][2:], 16))
-            targets = sem.setdefault(a, set())
-            for m in re.finditer(r"U\+([0-9A-Fa-f]{4,6})", parts[2]):
-                targets.add(chr(int(m.group(1), 16)))
-    defs = {}
-    z = CACHE / "Unihan.zip"
-    with zipfile.ZipFile(z) as zf:
-        for line in zf.read("Unihan_Readings.txt").decode("utf-8", "ignore").splitlines():
-            parts = line.split("	")
-            if len(parts) >= 3 and parts[1] == "kDefinition":
-                defs[chr(int(parts[0][2:], 16))] = parts[2]
-    return sem, defs
-
-
-def big5_ok(ch):
-    try:
-        ch.encode("big5")
-        return True
-    except UnicodeEncodeError:
-        return False
-
-
-def tw_chain(x, tw):
-    seen = {x}
-    while x in tw:
-        y = tw[x][0]
-        if y == x or y in seen:
-            break
-        seen.add(y)
-        x = y
-    return x
-
-
-def build_graph(st, ts, hk, tw):
-    graph = defaultdict(set)
-
-    def link(a, b):
-        if a != b:
-            graph[a].add(b)
-            graph[b].add(a)
-
-    for table in (st, ts, hk, tw):
-        for k, vs in table.items():
-            for v in vs:
-                link(k, v)
-    load_unihan_links(graph)
-    for a, b in [("懸", "縣"), ("恤", "䘏"), ("恤", "賉"), ("䘏", "賉"),
-                 ("留", "畱"), ("磚", "甎"), ("濱", "濵"), ("鍤", "臿"), ("擡", "抬")]:
-        link(a, b)
-    return graph
-
-
-def make_normalizer(st, tw, graph, essay_w, sem=None, defs=None):
-    """把西表原字轉為「Rime 八股文標準」的規範繁體字；無對應者保留原字，絕不剔除。"""
-    sem = sem or {}
-    defs = defs or {}
-
-    def is_std(x):
-        return big5_ok(x) and x in essay_w
-
-    def extra_target(ch):
-        # 1) Unihan 语义异体（直接关联，去重后唯一；多候选时与释义目标取交集）
-        st = {t for t in sem.get(ch, ()) if is_std(t)}
-        d = defs.get(ch, "")
-        dt = set()
-        for m in re.finditer(r"(?:same as|interchangeable(?: with)?|variant of|see also)\s+([㐀-鿿𠀀-𯿿])", d):
-            if is_std(m.group(1)):
-                dt.add(m.group(1))
-        if len(st) == 1:
-            return next(iter(st))
-        if len(st) > 1:
-            inter = st & dt
-            if len(inter) == 1:
-                return next(iter(inter))
-            return None
-        if len(dt) == 1:
-            return next(iter(dt))
-        return None
-
-    def norm(ch):
-        x = tw_chain(MANUAL_NORM.get(ch, ch), tw)
-        if is_std(x):
-            return x, ("kept" if x == ch else "mapped")
-        cands = set()
-        for t in st.get(x, ()):
-            t2 = tw_chain(t, tw)
-            if is_std(t2):
-                cands.add(t2)
-        seen = {x}
-        q = collections.deque([x])
-        while q:
-            u = q.popleft()
-            for v in graph.get(u, ()):
-                if v not in seen:
-                    seen.add(v)
-                    q.append(v)
-        for m in seen:
-            m2 = tw_chain(m, tw)
-            if is_std(m2):
-                cands.add(m2)
-        if not cands:
-            alt = extra_target(ch)
-            if alt is not None:
-                return alt, "mapped"
-            # 無八股文標準字對應者保留原字，不剔除
-            return x, ("kept" if x == ch else "mapped")
-        best = max(cands, key=lambda z: (not (z in tw and z not in tw[z]), essay_w.get(z, 0), -ord(z)))
-        return best, "mapped"
-
-    return norm
-
-
-def build_oc_standard(st, ts, tw, hk, essay_w):
-    """再規範化到 Rime 官方繁體標準（OpenCC Standard Traditional）：
-    即 HKVariants / TWVariants 左側的統一標準字形（如 為→爲、群→羣、峰→峯、眾→衆、裡→裏、麵→麪），
-    並以 TSCharacters 處理眞→真、旣→既、卽→即、敎→教 等傳統異體（保護本身即為標準字者，如 才/參/著/聽）。
-    其餘港臺、吳語、雪螢、日本、簡體等標準由此標準再經 opencc/ 過濾器折合。
+    回傳 (std_map, jp_rev_clean, oc_canon_pure)：
+      - std_map: 原表字形 -> 官方標準繁體（僅含確實需要標準化的字形，絕無自映射與反向轉錯）
+      - oc_canon_pure: 供 AI 推導字使用的純淨規範函數（絕不讀 SW/SY 吳語雪螢表）
     """
-    keys = set(tw) | set(hk)
-    st_targets = {x for vs in st.values() for x in vs}
-    protect = keys | st_targets
-    rev = {}
-    for d in (tw, hk):
-        for k, vs in d.items():
-            for v in vs:
-                if v not in protect:
-                    rev.setdefault(v, k)
-    extra_rev = {}
-    oc_dir = ROOT / "opencc"
-    for name in ("SWCharacters.txt", "SYCharacters.txt"):
-        fp = oc_dir / name
-        if not fp.exists():
+    # 凡本身位於 HKVariants / TWVariants 左側者，即是 OpenCC 官方標準繁體，絕對禁止被改寫！
+    protected_std = set(hk.keys()) | set(tw.keys())
+
+    # 構建 JPVariants 反向（右側新字體 -> 左側舊字體/OpenCC標準，排除語義獨立字）
+    jp_rev = defaultdict(list)
+    for left, rights in jp.items():
+        for r in rights:
+            if r != left and r not in JP_EXCLUDE:
+                if left not in jp_rev[r]:
+                    jp_rev[r].append(left)
+
+    std_map = {}
+
+    def _register(src_ch, tgt_ch):
+        if not src_ch or not tgt_ch or src_ch == tgt_ch:
+            return
+        if src_ch in protected_std:
+            return
+        if src_ch not in std_map:
+            std_map[src_ch] = tgt_ch
+
+    # 1. 明確同音異體白名單
+    for src_ch, tgt_ch in MANUAL_STD_NORM.items():
+        _register(src_ch, tgt_ch)
+
+    # 2. HKVariantsRev（香港異體 -> OpenCC 標準繁體）
+    for src_ch, vals in hk_rev.items():
+        tgs = [v for v in vals if v != src_ch]
+        if len(tgs) == 1:
+            _register(src_ch, tgs[0])
+
+    # 3. TWVariantsRev（台灣異體 -> OpenCC 標準繁體，排除 參/睪）
+    for src_ch, vals in tw_rev.items():
+        if src_ch in TW_EXCLUDE:
             continue
-        for line in fp.read_text(encoding="utf-8").splitlines():
-            q = line.split("\t")
-            if len(q) < 2 or len(q[0]) != 1:
-                continue
-            for v in q[1].split():
-                if len(v) == 1 and v != q[0] and v not in protect and v not in st:
-                    extra_rev.setdefault(v, q[0])
+        tgs = [v for v in vals if v != src_ch]
+        if len(tgs) == 1:
+            _register(src_ch, tgs[0])
 
-    def canon(x):
-        seen = set()
-        while x not in seen:
-            seen.add(x)
-            if x in protect:
-                break
-            if x in rev:
-                x = rev[x]
-                continue
-            if x in extra_rev and essay_w.get(x, 0) < 1000:
-                x = extra_rev[x]
-                continue
-            t = ts.get(x)
-            if t:
-                targets = t if isinstance(t, (set, list, tuple)) else [t]
-                t0 = sorted(targets)[0] if targets else None
-                if t0 and t0 != x and t0 not in st and t0 not in protect and essay_w.get(x, 0) < 1000:
-                    x = t0
-                    continue
-            break
-        return x
+    # 4. JPVariants 反向（日本新字體 -> OpenCC 標準繁體，排除 缶/緒/遙）
+    for src_ch, vals in jp_rev.items():
+        if len(vals) == 1:
+            _register(src_ch, vals[0])
 
-    return canon
+    # 5. STCharacters 嚴格單目標簡體字形（排除 咤/戯）
+    for src_ch, vals in st.items():
+        if src_ch in ST_EXCLUDE or src_ch in ts:
+            continue
+        if len(vals) == 1 and vals[0] != src_ch:
+            _register(src_ch, vals[0])
+
+    # 6. TSCharacters 舊體 -> 標準繁體（如 眞→真、敎→教、汙→污、泝/遡→溯、挱→挲、飱→飧、餬→糊）
+    for src_ch, vals in ts.items():
+        if src_ch in st:
+            continue
+        t0 = vals[0]
+        if t0 != src_ch and t0 not in st:
+            _register(src_ch, t0)
+
+    # 安全斷言：絕不改寫任何 HKVariants / TWVariants 左側標準繁體字！
+    for p_ch in protected_std:
+        assert p_ch not in std_map, f"Protected OpenCC standard char leaked into std_map: {p_ch} -> {std_map[p_ch]}"
+
+    def oc_canon_pure(ch):
+        """僅基於官方 HK/TW/JP 反向表的純淨單步規範函數（供 AI 推導字做雙字形／跨音檢測）。"""
+        if ch in protected_std:
+            return ch
+        if ch in hk_rev:
+            tgs = [v for v in hk_rev[ch] if v != ch]
+            if len(tgs) == 1:
+                return tgs[0]
+        if ch in tw_rev and ch not in TW_EXCLUDE:
+            tgs = [v for v in tw_rev[ch] if v != ch]
+            if len(tgs) == 1:
+                return tgs[0]
+        if ch in jp_rev and len(jp_rev[ch]) == 1:
+            return jp_rev[ch][0]
+        return ch
+
+    return std_map, oc_canon_pure
 
 
 def weight_of(simp, ch):
@@ -406,33 +309,31 @@ def weight_of(simp, ch):
 
 
 def main():
+    hk = load_opencc("HKVariants.txt")
+    hk_rev = load_opencc("HKVariantsRev.txt")
+    tw = load_opencc("TWVariants.txt")
+    tw_rev = load_opencc("TWVariantsRev.txt")
+    jp = load_opencc("JPVariants.txt")
     st = load_opencc("STCharacters.txt")
     ts_list = load_opencc("TSCharacters.txt")
-    hk = load_opencc("HKVariants.txt")
-    tw = load_opencc("TWVariants.txt")
     ts = {k: v[0] for k, v in ts_list.items()}
-    essay_w = load_essay()
-    graph = build_graph(st, ts_list, hk, tw)
-    sem, defs = load_unihan_extra()
-    normalize = make_normalizer(st, tw, graph, essay_w, sem, defs)
-    oc_canon = build_oc_standard(st, ts_list, tw, hk, essay_w)
-    norm_map = {}
+
+    std_map, oc_canon_pure = build_rime_standard_map(hk, hk_rev, tw, tw_rev, jp, st, ts_list)
+
     raw = SRC.read_text(encoding="utf-8-sig").splitlines()
     reader = csv.reader(raw, delimiter="\t")
     header = next(reader)
     assert header[0] == "攝號", header
+    rows_all = [row for row in reader if len(row) >= 12]
 
-    # 原表原有字集合：若某字的規範目標字本來就在原表中，則保留原字，不把它轉併入目標字
+    # 原表全部字頭集合（用於判斷「正體與異體是否同時存在於原表」）
     src_raw_chars = set()
-    for row in reader:
-        if len(row) >= 12:
-            for c in row[5] + row[6]:
-                if is_han(c):
-                    src_raw_chars.add(c)
-    reader = csv.reader(raw, delimiter="\t")
-    next(reader)
+    for row in rows_all:
+        for c in row[5] + row[6]:
+            if is_han(c):
+                src_raw_chars.add(c)
 
-    # 預讀 AI 推導字音原始集合：用於阻止「原表字↔AI 字」與「AI 字↔規範字」之間的跨音合併
+    # 預讀 AI 推導字音原始集合
     ai_raw_rows = []
     ai_raw_codes = defaultdict(set)
     ai_path = ROOT / "tools" / "ai_derived.tsv"
@@ -441,15 +342,20 @@ def main():
         for r in ai_raw_rows:
             ai_raw_codes[r["字"]].add(input_code(r["拼音"], int(r["调"])))
 
-    entries = {}          # (char, code) -> (display, weight)
+    entries = {}  # (char, code) -> (display_py, weight)
     orig_table_codes = defaultdict(set)
-    for row in reader:
-        if len(row) < 12:
-            continue
+    norm_map = {}  # orig_char -> (norm_target, action)
+
+    def _put_entry(ch, code, py, w):
+        key = (ch, code)
+        old = entries.get(key)
+        if old is None or w > old[1]:
+            entries[key] = (py, w)
+        orig_table_codes[ch].add(code)
+
+    for row in rows_all:
         it, fin = row[1], row[2]
-        c6 = row[5] if len(row) > 5 else ""
-        c7 = row[6] if len(row) > 6 else ""
-        chars = c6 + c7
+        chars = (row[5] if len(row) > 5 else "") + (row[6] if len(row) > 6 else "")
         if not chars.strip():
             continue
         py, tone = pinyin_syllable(it, fin)
@@ -457,38 +363,31 @@ def main():
         for ch in chars:
             if not is_han(ch):
                 continue
-            if ch not in norm_map:
-                base, act = normalize(ch)
-                if base is not None:
-                    std = oc_canon(base)
-                    if std != base:
-                        act = "mapped"
-                    # 原表已有規範目標字時保留原字，不合併、不吞掉原字音
-                    if std != ch and std in src_raw_chars:
-                        std = ch
-                        act = "kept"
-                    # 若規範目標字在 AI 表中已有記錄，亦保留原字不跨音覆蓋
-                    elif std != ch and std in ai_raw_codes:
-                        std = ch
-                        act = "kept"
-                    norm_map[ch] = (std, act)
-                else:
-                    norm_map[ch] = (None, act)
-            std, act = norm_map[ch]
-            if std is None:
-                continue
-            simp = ts.get(std, std)
-            w = weight_of(simp, std)
-            key = (std, code)
-            old = entries.get(key)
-            if old is None or w > old[1]:
-                entries[key] = (py, w)
-            orig_table_codes[std].add(code)
+            std = std_map.get(ch, ch)
+            if std == ch:
+                # Case A: 本身即為標準繁體（或無官方標準替換）
+                norm_map[ch] = (ch, "kept")
+                simp = ts.get(ch, ch)
+                _put_entry(ch, code, py, weight_of(simp, ch))
+            elif std in src_raw_chars:
+                # Case B: 原表同時收錄正體與異體 -> 兩字各自保留原表高權重與自身讀音！
+                norm_map[ch] = (ch, "kept")
+                simp = ts.get(ch, ch)
+                _put_entry(ch, code, py, weight_of(simp, ch))
+            else:
+                # Case C: 原表僅收異體、未收標準正體 ->
+                #   1) 標準正體 std 獲得原表高權重與全部讀音（確保打字首選為 Rime 官方標準繁體）
+                #   2) 原異體 ch 同時保留（權重低於正體、高於 AI 的 200），不丟失原表字形！
+                norm_map[ch] = (std, "mapped")
+                simp_std = ts.get(std, std)
+                w_std = weight_of(simp_std, std)
+                w_var = min(max(w_std - 100, 400), 1000)
+                _put_entry(std, code, py, w_std)
+                _put_entry(ch, code, py, w_var)
 
-    # AI 推導字音（原表未收、由韻書與粵音折合之理論讀音）：獨立於原表，權重較低
-    # 嚴格原則：
-    # 1. 徹底阻止跨音合併（如 枱 [sy2/sy3/yi2] vs 檯 [tai2]、桝 vs 枡、秘 vs 祕、叁 vs 叄 等）；
-    # 2. 原則上同時保留原字形 orig 與規範目標字形 canon，使兩字形各自享有字音！
+    # AI 推導字音（獨立權重 200）：
+    # 1. 嚴格阻止跨音合併（兩字形各自保留自身字音，互不污染）；
+    # 2. 同音正異體原則上同時保留兩個字形，各自享有完整讀音。
     ai_entries = {}
     blocked_cross_merges = []
     dual_kept = []
@@ -498,9 +397,9 @@ def main():
         py_r = r["拼音"]
         tone_r = int(r["调"])
         code = input_code(py_r, tone_r)
-        canon = oc_canon(orig)
+        canon = oc_canon_pure(orig)
 
-        # 一律保留原字形 orig 及其自身讀音
+        # 一律保留原字形 orig 及其自身讀音（若已在原表 entries 中有更高權重則不重複寫入）
         if (orig, code) not in entries and (orig, code) not in ai_entries:
             ai_entries[(orig, code)] = (py_r, 200)
 
@@ -509,12 +408,10 @@ def main():
             canon_codes = orig_table_codes.get(canon, set()) | ai_raw_codes.get(canon, set())
             pair_key = (orig, canon)
             if canon_codes and orig_codes != canon_codes:
-                # 跨音差異：嚴禁合併！兩字各自保留自身字音，互不污染
                 if pair_key not in seen_pairs:
                     seen_pairs.add(pair_key)
                     blocked_cross_merges.append((orig, canon, sorted(orig_codes), sorted(canon_codes)))
             else:
-                # 同音正異體（或 canon 尚無讀音）：同時保留兩個字形，各自享有完整讀音
                 if pair_key not in seen_pairs:
                     seen_pairs.add(pair_key)
                     dual_kept.append((orig, canon))
@@ -522,7 +419,7 @@ def main():
                     ai_entries[(canon, code)] = (py_r, 200)
 
     if blocked_cross_merges or dual_kept:
-        print(f"跨音合併已阻止 {len(blocked_cross_merges)} 對；雙字形並存 {len(dual_kept)} 對")
+        print(f"AI 跨音合併已阻止 {len(blocked_cross_merges)} 對；雙字形並存 {len(dual_kept)} 對")
         for o, c, oc_s, cc_s in blocked_cross_merges:
             print(f"  [阻止跨音合併] {o} {oc_s} <-> {c} {cc_s}")
 
@@ -531,8 +428,9 @@ def main():
         "# Rime dictionary", "# encoding: utf-8", "#",
         "# 明末漢語拼音輸入法（西儒耳目資音系）字音表",
         "# 由 tools/build_dict.py 自 tools/source.tsv 生成，勿手改。",
+        "# 字形標準：Rime 官方標準繁體（OpenCC Standard Traditional）；原表正異雙存、跨音禁合併。",
         "# 碼為本體字母折合後的拼音＋聲調數字（û→u、î→i、é→e）；輸入時聲調數字不入碼。",
-        "---", "name: xiruermuzi.word", 'version: "0.1.0"',
+        "---", "name: xiruermuzi.word", 'version: "0.2.0"',
         "sort: by_weight", "...", "",
     ]
     for (ch, code), (py, w) in sorted(entries.items(), key=lambda kv: (kv[0][0], kv[0][1])):
@@ -572,7 +470,7 @@ def main():
     lua = template.replace("@@DATA@@", data).replace("@@SYLS@@", "|".join(syls))
     (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
 
-    # 字頭讀音表（供 tools/build_reverse.py 生成普通話反查 Lua 資料）
+    # 字頭讀音表（供 tools/build_reverse.py）
     readings = defaultdict(list)
     for (ch, code), (py, w) in entries.items():
         readings[ch].append((w, py + str(code[-1])))
@@ -584,7 +482,7 @@ def main():
             read_lines.append(f"{ch}\t{py}\t{w}")
     (ROOT / "tools" / "readings.tsv").write_text("\n".join(read_lines) + "\n", encoding="utf-8")
 
-    # 字音全表（供 tools/build_ext.py 生成 lua/xiru_phrases.lua）
+    # 字音全表（供 tools/build_ext.py）
     cr = {}
     for (ch, code), (py, w) in entries.items():
         key = (ch, code[:-1], int(code[-1]))
@@ -592,23 +490,27 @@ def main():
     for (ch, code), (py, w) in ai_entries.items():
         key = (ch, code[:-1], int(code[-1]))
         cr.setdefault(key, (py, py + str(code[-1])))
-    cr_lines = ["漢字	基礎碼	聲調	預編輯碼	注音"]
+    cr_lines = ["漢字\t基礎碼\t聲調\t預編輯碼\t注音"]
     for (ch, base, tone) in sorted(cr, key=lambda x: (x[0], x[1], x[2])):
         pre, com = cr[(ch, base, tone)]
-        cr_lines.append(f"{ch}	{base}	{tone}	{pre}	{com}")
+        cr_lines.append(f"{ch}\t{base}\t{tone}\t{pre}\t{com}")
     (ROOT / "tools" / "char_readings.tsv").write_text("\n".join(cr_lines) + "\n", encoding="utf-8")
 
-    # 異體字對映表：西表原字 -> 規範繁體字（保留／轉換）
+    # 異體字對映表：西表原字 -> Rime 官方標準繁體（保留／雙存轉寫）
     norm_lines = ["西表原字\t規範繁體\t處理"]
     stats = collections.Counter()
     for ch in sorted(norm_map):
         std, act = norm_map[ch]
         stats[act] += 1
-        norm_lines.append(f"{ch}\t{std or ''}\t{act}")
+        norm_lines.append(f"{ch}\t{std}\t{act}")
     (ROOT / "tools" / "char_normalization.tsv").write_text("\n".join(norm_lines) + "\n", encoding="utf-8")
+
     chars_used = len({k[0] for k in entries})
-    print(f"詞條 {len(entries)}、字頭 {chars_used}、Lua 對照 {len(disp)}（衝突 {conflicts}）")
-    print(f"原字 {len(norm_map)}：保留原字 {stats['kept']}、轉換標準字 {stats['mapped']}")
+    ai_chars_used = len({k[0] for k in ai_entries})
+    tot_chars = len({k[0] for k in entries} | {k[0] for k in ai_entries})
+    print(f"原表衍生詞條 {len(entries)}、字頭 {chars_used}（原字 {len(norm_map)}：保留原字 {stats['kept']}、標準正體賦高權重並雙保留 {stats['mapped']}）")
+    print(f"AI 詞條 {len(ai_entries)}、字頭 {ai_chars_used}；合計詞條 {len(entries) + len(ai_entries)}、字頭 {tot_chars}")
+    print(f"Lua 對照 {len(disp)}（衝突 {conflicts}）")
 
 
 if __name__ == "__main__":

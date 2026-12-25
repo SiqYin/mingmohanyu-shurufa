@@ -33,7 +33,7 @@ The *Xiru Ermuzi* (西儒耳目資) is a late-Ming phonological work compiled by
 
 The scheme lists 21 initials (including the zero initial), 62 finals (45 open-syllable, 17 entering-tone) and five tones. Source readings consist of an initial letter plus a final (with tone mark); IPA follows UntPhesoca, “AWs-343 Xiru Ermuzi phonology”; pinyin marks the tone with digits 1–5 at the end of the syllable, and entering-tone syllables also take the coda q. Examples: 西 sī [si⁴⁴] si1; 江 kiām [kjaŋ⁴⁴] giang1; 國 kuĕ [kwɛʔ²³] guéq5; 八 pă [paʔ²³] baq5.
 
-The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,472 readings. Every headword is normalised to the Rime official traditional standard (OpenCC Standard Traditional — the unified forms on the left-hand side of the HK/TW/JP variant tables: 為→爲, 群→羣, 峰→峯, 眾→衆, 裡→裏, 麵→麪, 眞→真, 旣→既, 卽→即, 敎→教): all 10,453 source characters are retained (9,939 kept, 514 converted; identical character-code pairs merged). Where a standard form already exists in the source table, the original variant is kept with its own readings instead of being merged (9,939 characters were kept and 514 normalised before this collision-preserving step; final counts: 10,445 main characters / 14,464 readings). On top of that, AI-derived readings for Cantonese-only characters add 17,008 characters / 19,998 entries, giving 27,408 characters / 34,462 entries in total. See tools/char_normalization.tsv for the mappings.
+The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,472 readings. Every headword is normalised to the Rime official traditional standard (OpenCC Standard Traditional — the unified forms on the left-hand side of the HK/TW/JP variant tables: 為→爲, 群→羣, 峰→峯, 眾→衆, 裡→裏, 麵→麪, 眞→真, 旣→既, 卽→即, 敎→教): all 10,453 source characters are retained (9,939 kept, 514 converted; identical character-code pairs merged). Where a standard form already exists in the source table, the original variant is kept with its own readings instead of being merged (9,939 characters were kept and 514 normalised before this collision-preserving step; final counts: 10,445 main characters / 14,464 readings). On top of that, AI-derived readings for Cantonese-only characters add 17,051 characters / 25,114 entries, giving 27,408 characters / 39,578 entries in total. See tools/char_normalization.tsv for the mappings.
 ---
 
 <a id="s2"></a>
@@ -307,7 +307,7 @@ The scheme has no initial `x`, so the `x` key is free and serves as the prefix f
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime schema (backtick Mandarin lookup, tone keys & shorthand, lua preedit and phrase translator)
 ├── xiruermuzi.dict.yaml          主词典（仅引入字音表；扩展词库改由 lua/xiru_phrases.lua 即时比对）
-├── xiruermuzi.word.dict.yaml     character readings (10,445 source chars/14,464 entries + 17,008 AI-derived chars/19,998 entries = 27,408 chars, 34,462 entries)
+├── xiruermuzi.word.dict.yaml     character readings (10,445 source chars/14,464 entries + 17,051 AI-derived chars/25,114 entries = 27,408 chars, 39,578 entries)
 ├── sougouciku.dict.yaml          raw Sogou dictionary (conversion source, not imported directly)
 ├── luna_pinyin.sogou.dict.yaml   raw large Sogou dictionary (~16 MB, conversion source, not imported directly)
 ├── images/                       localized figures (overview, spelling rules)
@@ -363,7 +363,7 @@ On first run it downloads the OpenCC dictionaries, Unihan variant data and Rime'
 ## 11. AI-derived readings (characters absent from the source table)
 
 - Compared with the rime-cantonese syllabary (27,006 characters with Cantonese readings), 17,208 characters are absent from the source table (10,453 characters).
-- `tools/ai_derived.tsv` provides theoretical readings for 17,208 characters; after glyph normalisation and identical character-code merging, 17,008 characters / 19,998 AI-derived readings are written into `xiruermuzi.word.dict.yaml` with lower weight (after an “AI 推導字音” comment), `lua/xiru.lua` and the Mandarin reverse-lookup data. The original `tools/source.tsv` is untouched.
+- `tools/ai_derived.tsv` provides theoretical readings for 17,208 characters; after glyph normalisation and identical character-code merging, 17,051 characters / 25,114 AI-derived readings are written into `xiruermuzi.word.dict.yaml` with lower weight (after an “AI 推導字音” comment), `lua/xiru.lua` and the Mandarin reverse-lookup data. The original `tools/source.tsv` is untouched. The derivation has been fully redone: every reading from 《切韻正心》《廣韻》《集韻》 is merged per character, variants inherit all readings of their source-table target (e.g. 為 inherits all four readings of 爲: nguei2/nguei4/wei2/wei4), and characters without rime-book data are mapped separately for every Cantonese syllable instead of being reduced to a single reading.
 - Derivation order: rime-book small rhymes matched to source-table readings → variant-character mapping → Cantonese homophones (same jyutping, matching Mandarin, consistent with rime books) → syllable-level Cantonese correspondence. The lookup site marks such readings with a gold frame and an “AI-derived” tag.
 
 

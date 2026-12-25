@@ -270,16 +270,23 @@ local function load_ph()
     local ch, rest = line:match('^(.-)|(.*)$')
     if ch then
       local list = {}
-      for b, t, pre in rest:gmatch('([a-z]+),(%d),([^;]+)') do
+      local idx = 0
+      for b, t, pre, tier_s in rest:gmatch('([a-z]+),(%d),([^,;]+),(%d)') do
+        idx = idx + 1
         local tn = tonumber(t)
-        list[#list + 1] = { base = b, tone = tn, pre = pre }
-        local sb = PH.sets[b]
-        if not sb then sb = {}; PH.sets[b] = sb end
-        sb[ch] = true
-        local k = b .. '|' .. tn
-        local sbt = PH.sets_bt[k]
-        if not sbt then sbt = {}; PH.sets_bt[k] = sbt end
-        sbt[ch] = true
+        local tr = tonumber(tier_s) or 1
+        -- 記錄每個讀音（已按優先級降序排列）
+        list[#list + 1] = { base = b, tone = tn, pre = pre, tier = tr, idx = idx }
+        -- Tier 4 罕見／疑誤音不納入詞組比對集合（單字仍保留在 xiruermuzi.word.dict.yaml）
+        if tr < 4 then
+          local sb = PH.sets[b]
+          if not sb then sb = {}; PH.sets[b] = sb end
+          sb[ch] = true
+          local k = b .. '|' .. tn
+          local sbt = PH.sets_bt[k]
+          if not sbt then sbt = {}; PH.sets_bt[k] = sbt end
+          sbt[ch] = true
+        end
       end
       PH.read[ch] = list
     end
@@ -316,15 +323,22 @@ local function match_variant(P, ch, base, tone)
   return nil
 end
 
-local function reading_of(P, ch, base, tone)
+-- 查詢字 ch 匹配 (base, tone) 的最佳合法讀音（排除 Tier 4 罕音；回傳 pre, tone, tier, idx）
+local function best_reading(P, ch, base, tone)
   local rs = P.read[ch]
-  if not rs then return base, 0 end
+  if not rs then return nil, 0, 9, 99 end
+  local best_pre, best_tn, best_tr, best_idx = nil, 0, 9, 99
   for _, vb in ipairs(base_variants(base)) do
     for _, r in ipairs(rs) do
-      if r.base == vb and (tone == 0 or r.tone == tone) then return r.pre, r.tone end
+      if r.tier < 4 and r.base == vb and (tone == 0 or r.tone == tone) then
+        if (r.tier < best_tr) or (r.tier == best_tr and r.idx < best_idx) then
+          best_pre, best_tn, best_tr, best_idx = r.pre, r.tone, r.tier, r.idx
+        end
+        break  -- rs 已按優先級降序排列，首個命中即為該 vb 最佳讀音
+      end
     end
   end
-  return base, 0
+  return best_pre, best_tn, best_tr, best_idx
 end
 
 local TONE_MARKS = { {'jj', 2}, {'xx', 4}, {'j', 1}, {'x', 3}, {'q', 5} }
@@ -364,7 +378,7 @@ local function segment_chunk(chunk, out, path)
   end
 end
 
--- 取得（並快取）某「詞長|首音節」分區的詞語清單
+-- 取得（並快取）某「詞長|首音節」分區的詞語清單（分數為負對數機率，例如 -5228）
 local function get_section(P, key)
   local c = P.sec_cache[key]
   if c then return c end
@@ -373,9 +387,9 @@ local function get_section(P, key)
   local chunk = P.data:sub(range[1] + 1, range[1] + range[2])
   local list = {}
   for line in chunk:gmatch('[^\n]+') do
-    local ph, sc = line:match('^(.-)|(%d+)$')
+    local ph, sc = line:match('^(.-)|(%-?%d+)$')
     if ph then
-      list[#list + 1] = { ph = ph, score = tonumber(sc) or 0, chars = split_chars(ph) }
+      list[#list + 1] = { ph = ph, score = tonumber(sc) or -8000, chars = split_chars(ph) }
     end
   end
   if P.sec_n >= 40 then P.sec_cache = {}; P.sec_n = 0 end
@@ -384,7 +398,10 @@ local function get_section(P, key)
   return list
 end
 
--- 比對從 sylls[i] 起、長度 L 的詞語；回傳依詞頻降序的候選詞清單
+-- 讀音層級懲罰：T1=0（存古首選 +10 決勝），T2=-1200，T3=-3500，T4 直接拒絕
+local TIER_PENALTY = { [1] = 0, [2] = -1200, [3] = -3500 }
+
+-- 比對從 sylls[i] 起、長度 L 的詞語；回傳依「詞頻＋讀音層級」降序的候選詞清單
 local function match_at(P, sylls, i, L)
   local res, seen = {}, {}
   local base1 = sylls[i].base
@@ -396,30 +413,29 @@ local function match_at(P, sylls, i, L)
         if not seen[item.ph] then
           local chars = item.chars
           local okall = true
-          for j = 2, L do
+          local read_adj = 0
+          local pres, coms = {}, {}
+          for j = 1, L do
             local ch = chars[j]
-            local out_ch = ch
-            if not ch or not match_variant(P, ch, sylls[i + j - 1].base, sylls[i + j - 1].tone) then
+            local s = sylls[i + j - 1]
+            if not ch then okall = false; break end
+            local pre, tn, tr, ridx = best_reading(P, ch, s.base, s.tone)
+            if not pre or tr >= 4 then
               okall = false; break
             end
+            read_adj = read_adj + (TIER_PENALTY[tr] or -3500)
+            if tr == 1 and ridx == 1 then read_adj = read_adj + 10 end
+            pres[j] = pre
+            coms[j] = pre .. tn
           end
           if okall then
-            -- 首字亦須符合（分區已按首字讀音分組，仍按聲調條件復核）
-            if match_variant(P, chars[1], base1, sylls[i].tone) then
-              seen[item.ph] = true
-              local pres, coms = {}, {}
-              for j = 1, L do
-                local pre, tn = reading_of(P, chars[j], sylls[i + j - 1].base, sylls[i + j - 1].tone)
-                pres[j] = pre
-                coms[j] = pre .. tn
-              end
-              res[#res + 1] = {
-                ph = item.ph,
-                pre = table.concat(pres, ''),
-                com = table.concat(coms, ' '),
-                score = item.score or 0,
-              }
-            end
+            seen[item.ph] = true
+            res[#res + 1] = {
+              ph = item.ph,
+              pre = table.concat(pres, ''),
+              com = table.concat(coms, ' '),
+              score = (item.score or -8000) + read_adj,
+            }
           end
         end
       end
@@ -431,7 +447,7 @@ local function match_at(P, sylls, i, L)
       return a.ph < b.ph
     end)
   end
-  -- 每個音節片段只取詞頻最高的 16 個同音詞，避免組合爆炸
+  -- 每個音節片段只取綜合得分最高的 16 個同音詞，避免組合爆炸
   if #res > 16 then
     local cut = {}
     for k = 1, 16 do cut[k] = res[k] end
@@ -482,8 +498,8 @@ function M.phrase_translator(input, seg, env)
           if #ms > 0 then matches[i .. '|' .. L] = ms end
         end
       end
-      -- 以詞為單位組合整串輸入（例如 漢語 + 輸入法 → 漢語輸入法），依詞頻和排序
-      local dp = { [0] = { { score = 0, text = '', pre = '', com = '' } } }
+      -- 負對數 Viterbi 動態規劃：每多一次詞語切分扣 -600，使單一整詞（如 心神不寧）自然壓過 2+2 拼接
+      local dp = { [0] = { { score = 0, segs = 0, text = '', pre = '', com = '' } } }
       for i = 0, n - 1 do
         local states = dp[i]
         if states then
@@ -495,16 +511,23 @@ function M.phrase_translator(input, seg, env)
               local existing = {}
               for k = 1, #target do existing[target[k].text] = target[k] end
               for _, st in ipairs(states) do
+                local split_pen = (st.segs > 0) and -600 or 0
                 for k = 1, #ms do
                   local w = ms[k]
                   local ntext = st.text .. w.ph
-                  local nscore = st.score + w.score
+                  local nscore = st.score + w.score + split_pen
+                  local nsegs = st.segs + 1
                   local old = existing[ntext]
                   if old then
-                    if nscore > old.score then old.score = nscore end
+                    if nscore > old.score then
+                      old.score = nscore
+                      old.segs = nsegs
+                      old.pre = (st.pre == '' and '' or st.pre) .. w.pre
+                      old.com = (st.com == '' and '' or (st.com .. ' ')) .. w.com
+                    end
                   else
                     local ns = {
-                      score = nscore, text = ntext,
+                      score = nscore, segs = nsegs, text = ntext,
                       pre = (st.pre == '' and '' or st.pre) .. w.pre,
                       com = (st.com == '' and '' or (st.com .. ' ')) .. w.com,
                     }
@@ -513,7 +536,7 @@ function M.phrase_translator(input, seg, env)
                   end
                 end
               end
-              -- 每個位置只保留詞頻最高的 24 個組合
+              -- 每個位置只保留得分最高的 24 個組合
               if #target > 24 then
                 table.sort(target, function(a, b)
                   if a.score ~= b.score then return a.score > b.score end

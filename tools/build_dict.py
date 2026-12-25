@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""由 tools/source.tsv（＋ tools/ai_derived.tsv）生成 Rime 詞庫與 Lua 預編輯資料。
+"""由 tools/source.tsv（＋ tools/ai_derived.tsv ＋ tools/reading_priority.tsv）生成 Rime 詞庫與 Lua 預編輯資料。
 
 字形標準化原則（純淨 OpenCC Standard Traditional 單步轉寫）：
   - 直接對齊 Rime 內建繁體標準（OpenCC Standard Traditional，即 HKVariants / TWVariants / JPVariants 左側原字體）；
@@ -10,15 +10,26 @@
   - 原表僅收異體、未收標準正體時，標準正體獲得原表高權重與全部讀音，同時保留原異體字形（較低權重）不丟失；
   - 嚴格阻止 AI 推導字與規範字之間的跨音合併（兩字形並存、各自保留自身讀音）。
 
+字音優先級與分層權重原則（絕不刪除任何一條讀音）：
+  - 讀取 tools/reading_priority.tsv（tier 1–4、priority 存古優先分）；
+  - 結合 essay.txt 單字字頻對數平滑與 tier 係數：
+      * 原表 Tier 1（常用主流音，存古優先）：100,000 ~ 400,000（同中古位存古異讀額外 +3,000）
+      * 原表 Tier 2（合法次要多音／現代次讀）：基準分的 ~35%（約 15,000 ~ 80,000）
+      * 原表 Tier 3（文言／切韻獨見冷僻讀音，如 潭 sin2、信 shîn1、下 hu3）：800 ~ 2,500
+      * 原表 Tier 4（罕見異讀／刻本疑誤音，如 馬 sin1、武 fu1、就 liang4）：60 ~ 120（低於常用字與正常 AI 字，仍可單字查得）
+      * AI Tier 1 = 220（存古加分至 240）、AI Tier 2 = 150、AI Tier 3 = 90、AI Tier 4 = 40
+  - Lua RAW/MBASE 與 tools/char_readings.tsv 均按 priority 由高到低排序，確保預設注音與組詞選音優先取存古常用音。
+
 輸出：
   xiruermuzi.word.dict.yaml   單字字音表（碼＝本體字母折合後的拼音＋調號數字）
   lua/xiru.lua                預編輯過濾器（含 漢字|基礎碼|聲調 -> 預編輯碼|帶調注音 對照）
   tools/readings.tsv          字頭讀音表（供 tools/build_reverse.py）
-  tools/char_readings.tsv     字音全表（供 tools/build_ext.py）
+  tools/char_readings.tsv     字音全表（供 tools/build_ext.py，含層級與優先分）
   tools/char_normalization.tsv 西表原字 -> Rime 官方標準繁體對映表
 """
 import collections
 import csv
+import math
 import re
 import shutil
 import urllib.request
@@ -30,6 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "source.tsv"
 CACHE = ROOT / "tools" / ".cache"
 TEMPLATE = ROOT / "tools" / "xiru_filter_template.lua"
+PRIORITY_TSV = ROOT / "tools" / "reading_priority.tsv"
 
 TONES = "\u0304\u0302\u0300\u0301\u0306"
 TONE_NUM = {"\u0304": 1, "\u0302": 2, "\u0300": 3, "\u0301": 4, "\u0306": 5}
@@ -67,7 +79,6 @@ _ZERO_ENTER = {
     "iue": "yuéq", "iụ": "yuq", "o": "oq", "ua": "waq", "uo": "woq", "uȯ": "wuq",
 }
 
-# 明確同音異體白名單（原表舊字形／異體字形 → Rime 常用標準繁體字）
 MANUAL_STD_NORM = {
     "甎": "磚", "塼": "磚", "𫭞": "磚",
     "畱": "留", "畄": "留",
@@ -82,7 +93,6 @@ MANUAL_STD_NORM = {
     "倂": "併",
 }
 
-# 排除條件詞組異體與不同義字（避免誤改獨立正字）
 TW_EXCLUDE = {"參", "睪"}
 JP_EXCLUDE = {"缶", "緒", "遙"}
 ST_EXCLUDE = {"咤", "戯"}
@@ -155,7 +165,6 @@ def fold(s):
 
 
 def input_code(py, tone):
-    """聲調輸入字母之前的字典碼：本體字母折合、去掉入聲韻尾 q，再加聲調數字。"""
     base = fold(py)
     if base.endswith("q"):
         base = base[:-1]
@@ -170,7 +179,6 @@ def is_han(ch):
 
 
 def _find_local_opencc_dict(name):
-    """優先使用本機 Python opencc 套件內建字典作為快取源，避免不必要的網路下載。"""
     try:
         import opencc
         cand = Path(opencc.__file__).resolve().parent / "dictionary" / name
@@ -205,16 +213,7 @@ def load_opencc(name):
 
 
 def build_rime_standard_map(hk, hk_rev, tw, tw_rev, jp, st, ts):
-    """構建純淨的 Rime 官方標準繁體（OpenCC Standard Traditional）單跳映射。
-
-    回傳 (std_map, jp_rev_clean, oc_canon_pure)：
-      - std_map: 原表字形 -> 官方標準繁體（僅含確實需要標準化的字形，絕無自映射與反向轉錯）
-      - oc_canon_pure: 供 AI 推導字使用的純淨規範函數（絕不讀 SW/SY 吳語雪螢表）
-    """
-    # 凡本身位於 HKVariants / TWVariants 左側者，即是 OpenCC 官方標準繁體，絕對禁止被改寫！
     protected_std = set(hk.keys()) | set(tw.keys())
-
-    # 構建 JPVariants 反向（右側新字體 -> 左側舊字體/OpenCC標準，排除語義獨立字）
     jp_rev = defaultdict(list)
     for left, rights in jp.items():
         for r in rights:
@@ -232,37 +231,26 @@ def build_rime_standard_map(hk, hk_rev, tw, tw_rev, jp, st, ts):
         if src_ch not in std_map:
             std_map[src_ch] = tgt_ch
 
-    # 1. 明確同音異體白名單
     for src_ch, tgt_ch in MANUAL_STD_NORM.items():
         _register(src_ch, tgt_ch)
-
-    # 2. HKVariantsRev（香港異體 -> OpenCC 標準繁體）
     for src_ch, vals in hk_rev.items():
         tgs = [v for v in vals if v != src_ch]
         if len(tgs) == 1:
             _register(src_ch, tgs[0])
-
-    # 3. TWVariantsRev（台灣異體 -> OpenCC 標準繁體，排除 參/睪）
     for src_ch, vals in tw_rev.items():
         if src_ch in TW_EXCLUDE:
             continue
         tgs = [v for v in vals if v != src_ch]
         if len(tgs) == 1:
             _register(src_ch, tgs[0])
-
-    # 4. JPVariants 反向（日本新字體 -> OpenCC 標準繁體，排除 缶/緒/遙）
     for src_ch, vals in jp_rev.items():
         if len(vals) == 1:
             _register(src_ch, vals[0])
-
-    # 5. STCharacters 嚴格單目標簡體字形（排除 咤/戯）
     for src_ch, vals in st.items():
         if src_ch in ST_EXCLUDE or src_ch in ts:
             continue
         if len(vals) == 1 and vals[0] != src_ch:
             _register(src_ch, vals[0])
-
-    # 6. TSCharacters 舊體 -> 標準繁體（如 眞→真、敎→教、汙→污、泝/遡→溯、挱→挲、飱→飧、餬→糊）
     for src_ch, vals in ts.items():
         if src_ch in st:
             continue
@@ -270,12 +258,10 @@ def build_rime_standard_map(hk, hk_rev, tw, tw_rev, jp, st, ts):
         if t0 != src_ch and t0 not in st:
             _register(src_ch, t0)
 
-    # 安全斷言：絕不改寫任何 HKVariants / TWVariants 左側標準繁體字！
     for p_ch in protected_std:
         assert p_ch not in std_map, f"Protected OpenCC standard char leaked into std_map: {p_ch} -> {std_map[p_ch]}"
 
     def oc_canon_pure(ch):
-        """僅基於官方 HK/TW/JP 反向表的純淨單步規範函數（供 AI 推導字做雙字形／跨音檢測）。"""
         if ch in protected_std:
             return ch
         if ch in hk_rev:
@@ -293,19 +279,89 @@ def build_rime_standard_map(hk, hk_rev, tw, tw_rev, jp, st, ts):
     return std_map, oc_canon_pure
 
 
-def weight_of(simp, ch):
-    w = 500
-    try:
-        b = simp.encode("gb2312")
-        if len(b) == 2 and 0xB0 <= b[0] <= 0xD7:
-            w = 100000
-        elif len(b) == 2:
-            w = 20000
-    except UnicodeEncodeError:
-        pass
+def load_essay_char_freq():
+    freq = {}
+    ep = CACHE / "essay.txt"
+    if ep.exists():
+        for ln in ep.read_text(encoding="utf-8").splitlines():
+            p = ln.split("\t")
+            if len(p) == 2 and p[1].isdigit() and len(p[0]) == 1:
+                freq[p[0]] = int(p[1])
+    return freq
+
+
+def load_reading_priority():
+    """回傳 (orig_pri, ai_pri)，鍵為 (ch, code) -> (tier, priority)。"""
+    orig_pri = {}
+    ai_pri = {}
+    if not PRIORITY_TSV.exists():
+        print(f"[WARN] 未找到 {PRIORITY_TSV}，將使用預設層級 T1/4000")
+        return orig_pri, ai_pri
+    with open(PRIORITY_TSV, encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            src = r["來源"]
+            ch = r["漢字"]
+            code = input_code(r["拼音"], int(r["聲調"]))
+            tier = int(r["層級"])
+            pri = int(r["優先分"])
+            target = orig_pri if src == "ORIG" else ai_pri
+            old = target.get((ch, code))
+            if old is None or (tier < old[0]) or (tier == old[0] and pri > old[1]):
+                target[(ch, code)] = (tier, pri)
+    return orig_pri, ai_pri
+
+
+def base_char_weight(simp, ch, essay_freq):
+    """基礎常用度權重（未乘層級係數）：GB2312 基準 + essay 單字頻對數平滑。"""
+    ef = essay_freq.get(ch, 0) or essay_freq.get(simp, 0)
+    if ef > 0:
+        # log10(ef) ∈ [1, 6.5] -> 映射到 ~110,000 .. ~380,000
+        w = int(100000 + min(280000, max(0, (math.log10(ef) - 1.0) * 52000)))
+    else:
+        w = 500
+        try:
+            b = simp.encode("gb2312")
+            if len(b) == 2 and 0xB0 <= b[0] <= 0xD7:
+                w = 100000
+            elif len(b) == 2:
+                w = 20000
+        except UnicodeEncodeError:
+            pass
     if simp != ch:
-        w -= 10
+        w = max(w - 50, 100)
     return w
+
+
+def tiered_orig_weight(base_w, tier, priority):
+    """原表讀音按 tier 1–4 嚴格分層賦權，存古優先分在同層內形成清晰梯度。"""
+    # 同層存古加分：priority - (5-tier)*1000 通常在 [0, 260]
+    sub = max(0, min(300, priority - (5 - tier) * 1000))
+    if tier == 1:
+        # 常用主流音：100k ~ 400k；存古異讀額外 +sub*12 (~+3,000)，確保 nguei > wei, huon > huan, guo > go
+        return base_w + sub * 15
+    if tier == 2:
+        # 合法次要多音：基準的 ~35%（常見字約 35k ~ 130k，仍顯著低於同音 T1 常見字）
+        if base_w >= 80000:
+            return int(base_w * 0.30) + sub * 5
+        return max(3000, int(base_w * 0.55) + sub * 3)
+    if tier == 3:
+        # 文言／切韻獨見冷僻音（如 潭 sin2, 信 shîn1, 下 hu3）：壓低至 800 ~ 2,500
+        scaled = int(800 + min(1500, (base_w / 400000.0) * 1500)) + sub
+        return min(2500, max(800, scaled))
+    # Tier 4 罕見異讀／疑誤音（如 馬 sin1, 武 fu1, 就 liang4）：60 ~ 120（絕不刪除，但退到最後）
+    return min(120, max(60, 60 + int(sub * 0.2)))
+
+
+def tiered_ai_weight(tier, priority):
+    """AI 推導字音權重分層（始終低於原表 T1-T3 主流字）。"""
+    sub = max(0, min(250, priority - (5 - tier) * 1000))
+    if tier == 1:
+        return 220 + min(25, sub // 10)
+    if tier == 2:
+        return 150 + min(15, sub // 15)
+    if tier == 3:
+        return 90 + min(10, sub // 20)
+    return 40
 
 
 def main():
@@ -319,6 +375,9 @@ def main():
     ts = {k: v[0] for k, v in ts_list.items()}
 
     std_map, oc_canon_pure = build_rime_standard_map(hk, hk_rev, tw, tw_rev, jp, st, ts_list)
+    essay_freq = load_essay_char_freq()
+    orig_pri, ai_pri = load_reading_priority()
+    print(f"已載入讀音優先級：原表 {len(orig_pri)} 條、AI {len(ai_pri)} 條；essay 單字頻 {len(essay_freq)} 字")
 
     raw = SRC.read_text(encoding="utf-8-sig").splitlines()
     reader = csv.reader(raw, delimiter="\t")
@@ -326,14 +385,12 @@ def main():
     assert header[0] == "攝號", header
     rows_all = [row for row in reader if len(row) >= 12]
 
-    # 原表全部字頭集合（用於判斷「正體與異體是否同時存在於原表」）
     src_raw_chars = set()
     for row in rows_all:
         for c in row[5] + row[6]:
             if is_han(c):
                 src_raw_chars.add(c)
 
-    # 預讀 AI 推導字音原始集合
     ai_raw_rows = []
     ai_raw_codes = defaultdict(set)
     ai_path = ROOT / "tools" / "ai_derived.tsv"
@@ -342,15 +399,15 @@ def main():
         for r in ai_raw_rows:
             ai_raw_codes[r["字"]].add(input_code(r["拼音"], int(r["调"])))
 
-    entries = {}  # (char, code) -> (display_py, weight)
+    entries = {}  # (char, code) -> (display_py, weight, tier, priority)
     orig_table_codes = defaultdict(set)
-    norm_map = {}  # orig_char -> (norm_target, action)
+    norm_map = {}
 
-    def _put_entry(ch, code, py, w):
+    def _put_entry(ch, code, py, w, tier, pri):
         key = (ch, code)
         old = entries.get(key)
         if old is None or w > old[1]:
-            entries[key] = (py, w)
+            entries[key] = (py, w, tier, pri)
         orig_table_codes[ch].add(code)
 
     for row in rows_all:
@@ -363,32 +420,34 @@ def main():
         for ch in chars:
             if not is_han(ch):
                 continue
+            tier, pri = orig_pri.get((ch, code), (1, 4100))
             std = std_map.get(ch, ch)
             if std == ch:
-                # Case A: 本身即為標準繁體（或無官方標準替換）
                 norm_map[ch] = (ch, "kept")
                 simp = ts.get(ch, ch)
-                _put_entry(ch, code, py, weight_of(simp, ch))
+                w = tiered_orig_weight(base_char_weight(simp, ch, essay_freq), tier, pri)
+                _put_entry(ch, code, py, w, tier, pri)
             elif std in src_raw_chars:
-                # Case B: 原表同時收錄正體與異體 -> 兩字各自保留原表高權重與自身讀音！
+                # 原表同時收錄正體與異體 -> 兩字各自保留原表高權重與自身讀音
                 norm_map[ch] = (ch, "kept")
                 simp = ts.get(ch, ch)
-                _put_entry(ch, code, py, weight_of(simp, ch))
+                w = tiered_orig_weight(base_char_weight(simp, ch, essay_freq), tier, pri)
+                _put_entry(ch, code, py, w, tier, pri)
             else:
-                # Case C: 原表僅收異體、未收標準正體 ->
-                #   1) 標準正體 std 獲得原表高權重與全部讀音（確保打字首選為 Rime 官方標準繁體）
-                #   2) 原異體 ch 同時保留（權重低於正體、高於 AI 的 200），不丟失原表字形！
+                # 原表僅收異體、未收標準正體 -> 標準正體獲高權重，原異體雙保留但權重低於正體
                 norm_map[ch] = (std, "mapped")
                 simp_std = ts.get(std, std)
-                w_std = weight_of(simp_std, std)
-                w_var = min(max(w_std - 100, 400), 1000)
-                _put_entry(std, code, py, w_std)
-                _put_entry(ch, code, py, w_var)
+                w_std = tiered_orig_weight(base_char_weight(simp_std, std, essay_freq), tier, pri)
+                if tier == 4:
+                    w_var = max(45, w_std - 15)
+                elif tier == 3:
+                    w_var = max(400, w_std - 300)
+                else:
+                    w_var = min(max(w_std - 500, 400), 1000)
+                _put_entry(std, code, py, w_std, tier, pri)
+                _put_entry(ch, code, py, w_var, tier, max(0, pri - 5))
 
-    # AI 推導字音（獨立權重 200）：
-    # 1. 嚴格阻止跨音合併（兩字形各自保留自身字音，互不污染）；
-    # 2. 同音正異體原則上同時保留兩個字形，各自享有完整讀音。
-    ai_entries = {}
+    ai_entries = {}  # (ch, code) -> (py, w, tier, pri)
     blocked_cross_merges = []
     dual_kept = []
     seen_pairs = set()
@@ -397,11 +456,12 @@ def main():
         py_r = r["拼音"]
         tone_r = int(r["调"])
         code = input_code(py_r, tone_r)
+        tier, pri = ai_pri.get((orig, code), (2, 3100))
+        w_ai = tiered_ai_weight(tier, pri)
         canon = oc_canon_pure(orig)
 
-        # 一律保留原字形 orig 及其自身讀音（若已在原表 entries 中有更高權重則不重複寫入）
         if (orig, code) not in entries and (orig, code) not in ai_entries:
-            ai_entries[(orig, code)] = (py_r, 200)
+            ai_entries[(orig, code)] = (py_r, w_ai, tier, pri)
 
         if canon != orig:
             orig_codes = ai_raw_codes.get(orig, set())
@@ -416,65 +476,71 @@ def main():
                     seen_pairs.add(pair_key)
                     dual_kept.append((orig, canon))
                 if (canon, code) not in entries and (canon, code) not in ai_entries:
-                    ai_entries[(canon, code)] = (py_r, 200)
+                    ai_entries[(canon, code)] = (py_r, w_ai, tier, pri)
 
     if blocked_cross_merges or dual_kept:
         print(f"AI 跨音合併已阻止 {len(blocked_cross_merges)} 對；雙字形並存 {len(dual_kept)} 對")
-        for o, c, oc_s, cc_s in blocked_cross_merges:
-            print(f"  [阻止跨音合併] {o} {oc_s} <-> {c} {cc_s}")
 
-    # 主詞典
+    # 1. 主詞典 xiruermuzi.word.dict.yaml
     lines = [
         "# Rime dictionary", "# encoding: utf-8", "#",
         "# 明末漢語拼音輸入法（西儒耳目資音系）字音表",
-        "# 由 tools/build_dict.py 自 tools/source.tsv 生成，勿手改。",
+        "# 由 tools/build_dict.py 自 tools/source.tsv ＋ reading_priority.tsv 生成，勿手改。",
         "# 字形標準：Rime 官方標準繁體（OpenCC Standard Traditional）；原表正異雙存、跨音禁合併。",
-        "# 碼為本體字母折合後的拼音＋聲調數字（û→u、î→i、é→e）；輸入時聲調數字不入碼。",
-        "---", "name: xiruermuzi.word", 'version: "0.2.0"',
+        "# 字音分層：T1 常用主流（存古優先）> T2 合法次讀 > T3 文言冷讀 > T4 罕見疑誤音（絕不刪音）。",
+        "---", "name: xiruermuzi.word", 'version: "0.3.0"',
         "sort: by_weight", "...", "",
     ]
-    for (ch, code), (py, w) in sorted(entries.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+    for (ch, code), (py, w, tier, pri) in sorted(entries.items(), key=lambda kv: (kv[0][0], -kv[1][1], kv[0][1])):
         lines.append(f"{ch}\t{code}\t{w}")
     if ai_entries:
         lines.append("")
         lines.append("# ── 以下為 AI 推導字音（原表未收；由韻書、粵音同音字等折合之理論讀音） ──")
-        for (ch, code), (py, w) in sorted(ai_entries.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        for (ch, code), (py, w, tier, pri) in sorted(ai_entries.items(), key=lambda kv: (kv[0][0], -kv[1][1], kv[0][1])):
             lines.append(f"{ch}\t{code}\t{w}")
     lines.append("")
     (ROOT / "xiruermuzi.word.dict.yaml").write_text("\n".join(lines), encoding="utf-8")
 
-    # Lua 對照：漢字|基礎碼|聲調 -> (預編輯碼寫法, 候選註釋帶調寫法)
-    disp = {}
+    # 2. Lua 對照：漢字|基礎碼|聲調 -> (預編輯碼寫法, 候選註釋帶調寫法)
+    #    重要：按 priority 降序排序寫入 RAW，讓 Lua 的 MBASE[ch|base] 自動選取最高優先級（存古常用）讀音！
+    disp = {}  # key -> (pre, com, tier, pri, ch, bare, tone)
     conflicts = 0
 
-    def add_disp(ch, bare, py, tone):
+    def add_disp(ch, bare, py, tone, tier, pri):
         key = f"{ch}|{bare}|{tone}"
         val = (py, f"{py}{tone}")
-        if key in disp and disp[key] != val:
-            conflicts += 1
+        if key in disp:
+            old = disp[key]
+            if (old[0], old[1]) != val:
+                conflicts += 1
+                return
+            if pri > old[3]:
+                disp[key] = (val[0], val[1], tier, pri, ch, bare, tone)
             return
-        disp[key] = val
+        disp[key] = (val[0], val[1], tier, pri, ch, bare, tone)
 
-    for (ch, code), (py, w) in entries.items():
+    for (ch, code), (py, w, tier, pri) in entries.items():
         bare = re.sub(r"\d+$", "", code)
         tone = int(code[-1])
-        add_disp(ch, bare, py, tone)
-        add_disp(ts.get(ch, ch), bare, py, tone)
-    for (ch, code), (py, w) in ai_entries.items():
+        add_disp(ch, bare, py, tone, tier, pri)
+        add_disp(ts.get(ch, ch), bare, py, tone, tier, pri)
+    for (ch, code), (py, w, tier, pri) in ai_entries.items():
         bare = re.sub(r"\d+$", "", code)
         tone = int(code[-1])
-        add_disp(ch, bare, py, tone)
-    data = "\n".join(f"{k}|{v[0]}|{v[1]}" for k, v in sorted(disp.items()))
+        add_disp(ch, bare, py, tone, tier, pri)
+
+    sorted_disp = sorted(disp.values(), key=lambda v: (v[4], v[5], -v[3], v[2], v[6]))
+    data = "\n".join(f"{v[4]}|{v[5]}|{v[6]}|{v[0]}|{v[1]}" for v in sorted_disp)
     syls = sorted({code[:-1] for (ch, code) in list(entries.keys()) + list(ai_entries.keys())})
     template = TEMPLATE.read_text(encoding="utf-8")
     lua = template.replace("@@DATA@@", data).replace("@@SYLS@@", "|".join(syls))
     (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
 
-    # 字頭讀音表（供 tools/build_reverse.py）
+    # 3. 字頭讀音表（供 tools/build_reverse.py）
     readings = defaultdict(list)
-    for (ch, code), (py, w) in entries.items():
+    for (ch, code), (py, w, tier, pri) in entries.items():
         readings[ch].append((w, py + str(code[-1])))
-    for (ch, code), (py, w) in ai_entries.items():
+    for (ch, code), (py, w, tier, pri) in ai_entries.items():
         readings[ch].append((w, py + str(code[-1])))
     read_lines = ["漢字\t拼音\t權重"]
     for ch in sorted(readings):
@@ -482,21 +548,24 @@ def main():
             read_lines.append(f"{ch}\t{py}\t{w}")
     (ROOT / "tools" / "readings.tsv").write_text("\n".join(read_lines) + "\n", encoding="utf-8")
 
-    # 字音全表（供 tools/build_ext.py）
-    cr = {}
-    for (ch, code), (py, w) in entries.items():
+    # 4. 字音全表（供 tools/build_ext.py）：新增層級、優先分兩欄，並按 priority 降序排列！
+    cr = {}  # (ch, base, tone) -> (py, py+tone, tier, pri)
+    for (ch, code), (py, w, tier, pri) in entries.items():
         key = (ch, code[:-1], int(code[-1]))
-        cr.setdefault(key, (py, py + str(code[-1])))
-    for (ch, code), (py, w) in ai_entries.items():
+        old = cr.get(key)
+        if old is None or pri > old[3]:
+            cr[key] = (py, py + str(code[-1]), tier, pri)
+    for (ch, code), (py, w, tier, pri) in ai_entries.items():
         key = (ch, code[:-1], int(code[-1]))
-        cr.setdefault(key, (py, py + str(code[-1])))
-    cr_lines = ["漢字\t基礎碼\t聲調\t預編輯碼\t注音"]
-    for (ch, base, tone) in sorted(cr, key=lambda x: (x[0], x[1], x[2])):
-        pre, com = cr[(ch, base, tone)]
-        cr_lines.append(f"{ch}\t{base}\t{tone}\t{pre}\t{com}")
+        if key not in cr:
+            cr[key] = (py, py + str(code[-1]), tier, pri)
+    cr_lines = ["漢字\t基礎碼\t聲調\t預編輯碼\t注音\t層級\t優先分"]
+    for (ch, base, tone) in sorted(cr, key=lambda x: (ord(x[0]), -cr[x][3], cr[x][2], x[1], x[2])):
+        pre, com, tier, pri = cr[(ch, base, tone)]
+        cr_lines.append(f"{ch}\t{base}\t{tone}\t{pre}\t{com}\t{tier}\t{pri}")
     (ROOT / "tools" / "char_readings.tsv").write_text("\n".join(cr_lines) + "\n", encoding="utf-8")
 
-    # 異體字對映表：西表原字 -> Rime 官方標準繁體（保留／雙存轉寫）
+    # 5. 異體字對映表
     norm_lines = ["西表原字\t規範繁體\t處理"]
     stats = collections.Counter()
     for ch in sorted(norm_map):
@@ -505,11 +574,13 @@ def main():
         norm_lines.append(f"{ch}\t{std}\t{act}")
     (ROOT / "tools" / "char_normalization.tsv").write_text("\n".join(norm_lines) + "\n", encoding="utf-8")
 
+    orig_tier_dist = collections.Counter(v[2] for v in entries.values())
+    ai_tier_dist = collections.Counter(v[2] for v in ai_entries.values())
     chars_used = len({k[0] for k in entries})
     ai_chars_used = len({k[0] for k in ai_entries})
     tot_chars = len({k[0] for k in entries} | {k[0] for k in ai_entries})
-    print(f"原表衍生詞條 {len(entries)}、字頭 {chars_used}（原字 {len(norm_map)}：保留原字 {stats['kept']}、標準正體賦高權重並雙保留 {stats['mapped']}）")
-    print(f"AI 詞條 {len(ai_entries)}、字頭 {ai_chars_used}；合計詞條 {len(entries) + len(ai_entries)}、字頭 {tot_chars}")
+    print(f"原表衍生詞條 {len(entries)}、字頭 {chars_used}（原字 {len(norm_map)}：保留 {stats['kept']}、雙存轉寫 {stats['mapped']}）；層級={dict(sorted(orig_tier_dist.items()))}")
+    print(f"AI 詞條 {len(ai_entries)}、字頭 {ai_chars_used}；層級={dict(sorted(ai_tier_dist.items()))}；合計詞條 {len(entries) + len(ai_entries)}、字頭 {tot_chars}")
     print(f"Lua 對照 {len(disp)}（衝突 {conflicts}）")
 
 

@@ -194,10 +194,14 @@ Whether you use Weasel, Squirrel, Trime or fcitx-rime, you **only** need to plac
 ├── xiruermuzi.dict.yaml        # main dictionary
 ├── xiruermuzi.word.dict.yaml   # single-character readings (including AI-derived)
 ├── default.custom.yaml         # optional: or add - {schema: xiruermuzi} at the top of schema_list
-└── lua/                        # this subfolder must be kept
-    ├── xiru.lua                # preedit, tone/shorthand/ng display, phrase translator, reverse lookup
-    ├── xiru_fancha.lua         # embedded Mandarin reverse-lookup data
-    └── xiru_phrases.lua        # extension lexicon data (all reading combinations, frequency-ranked)
+├── lua/                        # this subfolder must be kept
+│   ├── xiru.lua                # preedit, tone/shorthand/ng display, phrase translator, reverse lookup
+│   ├── xiru_fancha.lua         # embedded Mandarin reverse-lookup data
+│   └── xiru_phrases.lua        # extension lexicon data (all reading combinations, frequency-ranked)
+└── opencc/                     # must be kept: glyph standards copied verbatim from SiqYin/wugniu_suwu
+    ├── s2wy.json / t2wy.json / SWCharacters.txt / SWPhrases.txt   # Wuyu Hanzi standard
+    ├── s2sy.json / t2sy.json / SYCharacters.txt                   # Xueying Hanzi standard
+    └── TSCharacters.txt/.ocd/.ocd2 / TSPhrases.txt/.ocd/.ocd2
 ```
 
 **Do not put into the Rime user folder** (development/generation/docs only): `tools/` (including `.cache/`, `source.tsv`, `ai_derived.tsv`, `char_readings.tsv`, `*build*.py`, …), `images/`, `README*.md`, `.git/`, the raw dictionaries `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` (only used to generate `xiru_phrases.lua`), and the obsolete `*.xiru.dict.yaml`.
@@ -206,7 +210,7 @@ Whether you use Weasel, Squirrel, Trime or fcitx-rime, you **only** need to plac
 
 - **Where**: `/storage/emulated/0/rime/` (Trime's user data folder; not `rime/build/`, and no extra nested folder).
 - **Files** (directly under `/storage/emulated/0/rime/`): `xiruermuzi.schema.yaml`, `xiruermuzi.dict.yaml`, `xiruermuzi.word.dict.yaml`, and `default.custom.yaml` (or add `- {schema: xiruermuzi}` at the top of the existing `schema_list:`).
-- **Subfolder** (keep hierarchy): `/storage/emulated/0/rime/lua/` containing `xiru.lua`, `xiru_fancha.lua` and `xiru_phrases.lua`.
+- **Subfolders** (keep hierarchy): `/storage/emulated/0/rime/lua/` (`xiru.lua`, `xiru_fancha.lua`, `xiru_phrases.lua`) and `/storage/emulated/0/rime/opencc/` (copy the whole `opencc/` folder as-is).
 - **Do not copy**: `sougouciku.dict.yaml`, `luna_pinyin.sogou.dict.yaml` (raw sources), old `sougouciku.xiru.dict.yaml` / `luna_pinyin.sogou.xiru.dict.yaml` (obsolete — delete if present on the phone), `tools/`, `images/`, `README*`, `.git/`.
 - Before deploying, delete stale `build/xiruermuzi.*` (or the whole `rime/build/`) so Trime recompiles.
 - If the log says `Failed to deploy theme config file '思无邪45键.trime.yaml'`, the selected Trime theme file is missing; re-select an installed theme in Trime settings (unrelated to this scheme, but it may break the keyboard UI/app).
@@ -370,3 +374,4 @@ On first run it downloads the OpenCC dictionaries, Unihan variant data and Rime'
 - **All reading combinations of a word work**: every character’s full reading set is combined, so 明 (meng/ming) + 末 (miq/moq) yields 明末 for all four inputs `ming'mo`, `ming'moq`, `meng'mo`, `meng'miq`. Implemented on the fly by `lua/xiru_phrases.lua` + `phrase_translator`; no Cartesian expansion into the compiled Rime dictionary (`table.bin` stays ~0.35 MB for fast, stable mobile deployment).
 - **Word candidates are ranked purely by word frequency** (Rime essay.txt frequency, then character commonness as tiebreak), never by tone or reading order.
 - Ng-initial omission: syllables starting with `ng` may be typed without `ng`, e.g. `ngai` → `ai` (哀), `ngan` → `an` (岸), `ngo` → `o` (我); the preedit and candidate comment still show the full original `ngai`, `ngan`, `ngo`.
+- **Glyph standard**: the default output is the Wuyu Hanzi standard (identical to wugniu_suwu via `opencc/s2wy.json`; e.g. 為→爲, 即→卽, 既→旣, 眾→衆). Switchable standards: 漢字, 吳語漢字 (default), 香港漢字, 臺灣漢字, 日本漢字, 汉字, 雪螢漢字.

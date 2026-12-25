@@ -194,10 +194,14 @@ Weasel・Squirrel・Trime・fcitx-rime のいずれでも、本方案を展開�
 ├── xiruermuzi.dict.yaml        # 主辞書
 ├── xiruermuzi.word.dict.yaml   # 単字字音表（AI 推定字音を含む）
 ├── default.custom.yaml         # 任意：既存の schema_list 先頭に - {schema: xiruermuzi} を追加でも可
-└── lua/                        # このサブフォルダは必須
-    ├── xiru.lua                # 予編集・声調/簡拼/ng 表示・短語翻訳・逆引き
-    ├── xiru_fancha.lua         # 普通話逆引き内蔵データ
-    └── xiru_phrases.lua        # 拡張語彙データ（全読音組合を即時照合・詞頻順）
+├── lua/                        # このサブフォルダは必須
+│   ├── xiru.lua                # 予編集・声調/簡拼/ng 表示・短語翻訳・逆引き
+│   ├── xiru_fancha.lua         # 普通話逆引き内蔵データ
+│   └── xiru_phrases.lua        # 拡張語彙データ（全読音組合を即時照合・詞頻順）
+└── opencc/                     # 必須：SiqYin/wugniu_suwu からそのまま移した字形標準
+    ├── s2wy.json / t2wy.json / SWCharacters.txt / SWPhrases.txt   # 吳語漢字標準
+    ├── s2sy.json / t2sy.json / SYCharacters.txt                   # 雪螢漢字標準
+    └── TSCharacters.txt/.ocd/.ocd2 / TSPhrases.txt/.ocd/.ocd2
 ```
 
 **Rime ユーザーフォルダに置かないもの**（開発・生成・説明用）：`tools/`（`.cache/`、`source.tsv`、`ai_derived.tsv`、`char_readings.tsv`、`*build*.py` など）、`images/`、`README*.md`、`.git/`、元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml`（`xiru_phrases.lua` の生成専用）、廃止した `*.xiru.dict.yaml`。
@@ -206,7 +210,7 @@ Weasel・Squirrel・Trime・fcitx-rime のいずれでも、本方案を展開�
 
 - **置き場所**：`/storage/emulated/0/rime/`（Trime のユーザーフォルダ。`rime/build/` ではない。余分な階層も作らない）。
 - **ファイル**（`/storage/emulated/0/rime/` 直下）：`xiruermuzi.schema.yaml`、`xiruermuzi.dict.yaml`、`xiruermuzi.word.dict.yaml`、`default.custom.yaml`（既存の `schema_list:` 先頭に `- {schema: xiruermuzi}` を追加でも可）。
-- **サブフォルダ**（階層維持）：`/storage/emulated/0/rime/lua/` に `xiru.lua`・`xiru_fancha.lua`・`xiru_phrases.lua`。
+- **サブフォルダ**（階層維持）：`/storage/emulated/0/rime/lua/`（`xiru.lua`・`xiru_fancha.lua`・`xiru_phrases.lua`）と `/storage/emulated/0/rime/opencc/`（`opencc/` フォルダを丸ごとコピー）。
 - **コピー不要**：`sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml`（変換元）、旧 `sougouciku.xiru.dict.yaml`・`luna_pinyin.sogou.xiru.dict.yaml`（廃止。端末に残っていれば削除）、`tools/`、`images/`、`README*`、`.git/`。
 - 展開前に `/storage/emulated/0/rime/build/` 内の古い `xiruermuzi.*`（または `build/` 全体）を削除してください。
 - ログに `Failed to deploy theme config file '思无邪45键.trime.yaml'` と出る場合、Trime の選択中テーマファイルが欠けています。Trime 設定でインストール済みテーマを選び直してください（本方案とは無関係ですがキーボード表示やアプリ異常の原因になります）。
@@ -370,3 +374,4 @@ python tools/build_dict.py
 - **多音字語は全組み合わせで検索可能**：各字の全読音を組み合わせるため、明（meng/ming）＋末（miq/moq）は `ming'mo`・`ming'moq`・`meng'mo`・`meng'miq` の 4 通りすべてで「明末」が出ます。`lua/xiru_phrases.lua` と `phrase_translator` が即時照合するため、Rime 辞書へ展開せず、`table.bin` は約 0.35 MB のままで携帯展开も高速・安定です。
 - **候補語の並びは詞頻のみ**（Rime essay.txt の常用詞頻、未収録は各字の常用度合計）。声調や読音順は一切考慮しません。
 - 疑母 ng の省略可：`ng` 声母の音節は `ng` を省いて入力できます（`ngai`→`ai` 哀、`ngan`→`an` 岸、`ngo`→`o` 我）。予編集コードと候補コメントは元の `ngai`・`ngan`・`ngo` を保持します。
+- **字形標準**：既定の出力は「吳語漢字」標準（wugniu_suwu と同一、`opencc/s2wy.json` 経由。例：為→爲、即→卽、既→旣、眾→衆）。方案メニューで 漢字・吳語漢字（既定）・香港漢字・臺灣漢字・日本漢字・汉字・雪螢漢字 を切替可能。

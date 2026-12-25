@@ -194,10 +194,14 @@
 ├── xiruermuzi.dict.yaml        # 主詞典
 ├── xiruermuzi.word.dict.yaml   # 單字字音表（含 AI 推導字音）
 ├── default.custom.yaml         # 可選：或於現有同名檔案 schema_list 頂部加入 - {schema: xiruermuzi}
-└── lua/                        # 必須保留此子資料夾
-    ├── xiru.lua                # 預編輯、聲調／簡拼／ng 顯示、短語翻譯、反查
-    ├── xiru_fancha.lua         # 普通話反查內嵌資料
-    └── xiru_phrases.lua        # 擴展詞庫資料（所有讀音組合即時比對、按詞頻排序）
+├── lua/                        # 必須保留此子資料夾
+│   ├── xiru.lua                # 預編輯、聲調／簡拼／ng 顯示、短語翻譯、反查
+│   ├── xiru_fancha.lua         # 普通話反查內嵌資料
+│   └── xiru_phrases.lua        # 擴展詞庫資料（所有讀音組合即時比對、按詞頻排序）
+└── opencc/                     # 必須保留此子資料夾：字形標準（原封不動搬自 SiqYin/wugniu_suwu）
+    ├── s2wy.json / t2wy.json / SWCharacters.txt / SWPhrases.txt   # 吳語漢字標準
+    ├── s2sy.json / t2sy.json / SYCharacters.txt                   # 雪螢漢字標準
+    └── TSCharacters.txt/.ocd/.ocd2 / TSPhrases.txt/.ocd/.ocd2     # 配套簡繁字典
 ```
 
 **不需要放入 Rime 使用者資料夾**（僅開發、生成或說明用途）：`tools/`（含 `.cache/`、`source.tsv`、`ai_derived.tsv`、`char_readings.tsv`、`*build*.py` 等）、`images/`、`README*.md`、`.git/`，以及原始詞庫 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`（僅供生成 `xiru_phrases.lua`）與已淘汰的 `*.xiru.dict.yaml`。
@@ -373,3 +377,4 @@ python tools/build_dict.py
 - **多音詞所有組合皆可搜出**：每個詞逐字枚舉全部讀音組合。例：「明」有 meng/ming 兩讀、「末」有 miq/moq 兩讀，`ming'mo`、`ming'moq`、`meng'mo`、`meng'miq` 四種輸入皆可搜出「明末」。由 `lua/xiru_phrases.lua` + `phrase_translator` 即時比對（不展開進 Rime 詞典，`table.bin` 僅約 0.35 MB，手機部署快速穩定）。
 - **候選詞排序完全按詞頻**：只依詞頻（Rime `essay.txt` 常用詞頻，未收者再按各字常用度加總），與聲調、讀音順序完全無關。
 - 疑母 ng 聲母可省略：`ngai` 可簡輸為 `ai`（哀）、`ngan`→`an`（岸）、`ngo`→`o`（我）；預編輯碼與候選注音仍會顯示 `ngai`、`ngan`、`ngo` 完整原拼。
+- **字形標準**：預設輸出「吳語漢字」標準（與 wugniu_suwu 相同，經 `opencc/s2wy.json`；如 為→爲、即→卽、既→旣、眾→衆）；可於方案選單切換：漢字、吳語漢字（預設）、香港漢字、臺灣漢字、日本漢字、汉字、雪螢漢字。

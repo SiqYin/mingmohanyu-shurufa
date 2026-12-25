@@ -194,10 +194,14 @@
 ├── xiruermuzi.dict.yaml        # 主词典
 ├── xiruermuzi.word.dict.yaml   # 单字字音表（含 AI 推导字音）
 ├── default.custom.yaml         # 可选：或在自己现有的同名文件 schema_list 顶部加 - {schema: xiruermuzi}
-└── lua/                        # 必须保留此子文件夹
-    ├── xiru.lua                # 预编辑、声调/简拼/ng 显示、短语翻译、反查
-    ├── xiru_fancha.lua         # 普通话反查内嵌资料
-    └── xiru_phrases.lua        # 扩展词库资料（所有读音组合即时比对、按词频排序）
+├── lua/                        # 必须保留此子文件夹
+│   ├── xiru.lua                # 预编辑、声调/简拼/ng 显示、短语翻译、反查
+│   ├── xiru_fancha.lua         # 普通话反查内嵌资料
+│   └── xiru_phrases.lua        # 扩展词库资料（所有读音组合即时比对、按词频排序）
+└── opencc/                     # 必须保留此子文件夹：字形标准（原封不动搬自 SiqYin/wugniu_suwu）
+    ├── s2wy.json / t2wy.json / SWCharacters.txt / SWPhrases.txt   # 吳語漢字标准
+    ├── s2sy.json / t2sy.json / SYCharacters.txt                   # 雪螢漢字标准
+    └── TSCharacters.txt/.ocd/.ocd2 / TSPhrases.txt/.ocd/.ocd2     # 配套简繁字典
 ```
 
 **不需要放进 Rime 用户资料夹**（仅开发、生成或说明用途）：`tools/`（含 `.cache/`、`source.tsv`、`ai_derived.tsv`、`char_readings.tsv`、`*build*.py` 等）、`images/`、`README*.md`、`.git/`，以及原始词库 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`（仅供生成 `xiru_phrases.lua`）和已淘汰的 `*.xiru.dict.yaml`。放入无关文件不影响 Rime，但没有必要，也容易混淆。
@@ -210,7 +214,7 @@
   - `xiruermuzi.dict.yaml`
   - `xiruermuzi.word.dict.yaml`
   - `default.custom.yaml`（或在自己现有的 `default.custom.yaml` 的 `schema_list:` 顶部加入 `- {schema: xiruermuzi}`）
-- **放哪些子文件夹**（保持层级）：`/storage/emulated/0/rime/lua/`，内含 `xiru.lua`、`xiru_fancha.lua`、`xiru_phrases.lua` 三个文件。
+- **放哪些子文件夹**（保持层级）：`/storage/emulated/0/rime/lua/`（`xiru.lua`、`xiru_fancha.lua`、`xiru_phrases.lua`）与 `/storage/emulated/0/rime/opencc/`（`opencc/` 整个文件夹原样复制，勿改文件名）。
 - **不需要复制**：`sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`（原始词库，仅转换来源）、旧版 `sougouciku.xiru.dict.yaml`、`luna_pinyin.sogou.xiru.dict.yaml`（已淘汰，如手机上仍有请删除）、`tools/`、`images/`、`README*`、`.git/`。
 - 部署前建议删除 `/storage/emulated/0/rime/build/` 中旧的 `xiruermuzi.*`（或整个 `build/`），让 Trime 重新编译。
 - 日志若出现 `Failed to deploy theme config file '思无邪45键.trime.yaml'`，是 Trime 当前所选皮肤文件缺失，请在 Trime 设置中重新选择已安装的皮肤（与方案无关，但可能导致键盘显示或应用异常）。
@@ -374,3 +378,4 @@ python tools/build_dict.py
 - **多音词所有组合均可搜出**：对扩展词库中每个词，逐字枚举其全部读音组合。例如「明」有 meng/ming 两读、「末」有 miq/moq 两读，`ming'mo`、`ming'moq`、`meng'mo`、`meng'miq` 四种输入均可搜出「明末」。实现方式为 `lua/xiru_phrases.lua` + `phrase_translator` 即时比对（不再把组合展开进 Rime 词典，编译后的 `table.bin` 仅约 0.35 MB，手机部署快速稳定）。
 - **候选词排序完全按词频**：候选词的先后只取决于词频（取 Rime `essay.txt` 常用词频，未收录者再按各字常用度加总），与声调、读音顺序完全无关。
 - 疑母 ng 聲母可省略：`ngai` 可簡輸為 `ai`（哀）、`ngan`→`an`（岸）、`ngo`→`o`（我）；預編輯碼與候選注音仍會顯示 `ngai`、`ngan`、`ngo` 完整原拼。
+- **字形標準**：預設輸出「吳語漢字」標準（與 wugniu_suwu 相同，經 `opencc/s2wy.json`；如 為→爲、即→卽、既→旣、眾→衆）；可在方案選單切換：漢字、吳語漢字（預設）、香港漢字、臺灣漢字、日本漢字、汉字、雪螢漢字。全部標準原樣搬自 `SiqYin/wugniu_suwu` 的 `opencc/` 與方案設定。

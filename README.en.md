@@ -20,6 +20,8 @@
 8. [Files](#s8)
 9. [Data sources and regeneration](#s9)
 10. [Acknowledgements](#s10)
+11. [AI-derived readings](#s11)
+12. [New input rules](#s12)
 
 ---
 
@@ -31,7 +33,7 @@ The *Xiru Ermuzi* (西儒耳目資) is a late-Ming phonological work compiled by
 
 The scheme lists 21 initials (including the zero initial), 62 finals (45 open-syllable, 17 entering-tone) and five tones. Source readings consist of an initial letter plus a final (with tone mark); IPA follows UntPhesoca, “AWs-343 Xiru Ermuzi phonology”; pinyin marks the tone with digits 1–5 at the end of the syllable, and entering-tone syllables also take the coda q. Examples: 西 sī [si⁴⁴] si1; 江 kiām [kjaŋ⁴⁴] giang1; 國 kuĕ [kwɛʔ²³] guéq5; 八 pă [paʔ²³] baq5.
 
-The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,472 readings. When building the input dictionary, characters are normalised to the standard traditional set of Rime's essay.txt (八股文) where possible: all 10,453 source characters are retained and none are omitted; 486 are converted to their standard traditional counterparts, while 9,967 variant or rare characters without a standard counterpart are kept as-is. The final dictionary contains 10,173 characters and 14,282 readings (identical character-code pairs are merged after conversion); the mapping is in tools/char_normalization.tsv.On top of that, 17,208 Cantonese-only characters with 20,036 AI-derived readings are included (marked as AI-derived), giving 27,175 characters and 34,318 entries in total.
+The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,472 readings. Every headword is normalised to the Rime official traditional standard (OpenCC Standard Traditional — the unified forms on the left-hand side of the HK/TW/JP variant tables: 為→爲, 群→羣, 峰→峯, 眾→衆, 裡→裏, 麵→麪, 眞→真, 旣→既, 卽→即, 敎→教): all 10,453 source characters are retained (9,939 kept, 514 converted; identical character-code pairs merged). The main dictionary has 10,161 characters / 14,274 readings. On top of that, AI-derived readings for Cantonese-only characters add 16,955 characters / 19,934 entries, giving 27,054 characters / 34,208 entries in total. See tools/char_normalization.tsv for the mappings.
 ---
 
 <a id="s2"></a>
@@ -178,8 +180,8 @@ This is a Rime input method schema for Weasel, Squirrel, Trime, fcitx-rime and o
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
-   - `sougouciku.xiru.dict.yaml`, `luna_pinyin.sogou.xiru.dict.yaml` (both Sogou extension dictionaries, enabled by default and pre-encoded; the raw `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` are conversion sources and need not be copied at runtime)
-   - `lua/xiru.lua`, `lua/xiru_fancha.lua` (keep the `lua` subdirectory)
+   - `lua/xiru.lua`, `lua/xiru_fancha.lua`, `lua/xiru_phrases.lua` (keep the `lua` subfolder)
+   - `opencc/` (copy the whole folder as-is; used for switching to 吳語漢字, HK, TW, JP, 雪螢漢字, Simplified, etc.)
 2. No external `luna_pinyin` (or any other schema) is required: the Mandarin reverse-lookup data is bundled in `lua/xiru_fancha.lua`.
 3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”; Trime: deploy/redeploy).
 4. Switch schema with `F4` or choose **明末漢語** in the schema menu.
@@ -275,11 +277,11 @@ This is implemented in `lua/xiru.lua` (`lua_filter@*xiru*preedit_filter`): a map
 
 <a id="s6"></a>
 
-## 6. Simplified and traditional output
+## 6. Glyph standards and multi-standard switching
 
-Dictionary head characters are standardised traditional forms. **Traditional output is the default**; switch the schema option to 简体 to convert output to simplified characters with Rime's simplifier. Variant glyphs in the source (羣, 畱, 甎, 脣, 䘏, 賉, 擡, etc.) have been normalised to modern standard characters (群, 留, 磚, 唇, 恤, 抬) for everyday use. The original variants and all readings can be looked up on the [character lookup site](https://github.com/SiqYin/xiruermuzi-ziyin).
+All dictionary headwords are normalised to the **Rime official traditional standard** (OpenCC Standard Traditional — the unified forms on the left-hand side of the HK/TW/JP variant tables: 為→爲, 群→羣, 峰→峯, 眾→衆, 裡→裏, 麵→麪, 眞→真, 旣→既, 卽→即, 敎→教), which is the default output. The schema menu can also switch to the OpenCC standards copied verbatim from wugniu_suwu: 吳語漢字, 香港漢字, 臺灣漢字, 日本漢字, 汉字, 雪螢漢字 (all derived from this unified standard). Original variants and all readings can be looked up on the [character lookup site](https://github.com/SiqYin/xiruermuzi-ziyin).
 
-**Extension dictionaries**: both `sougouciku` and the large `luna_pinyin.sogou` are enabled by default through the pre-encoded `sougouciku.xiru.dict.yaml` and `luna_pinyin.sogou.xiru.dict.yaml` imported by `xiruermuzi.dict.yaml`. The raw dictionaries contain only phrases without codes and rely on Rime auto-encoding from the single-character table. This scheme's table covers only the 10,453 source characters of the Xiru Ermuzi (10,173 normalised headwords), so many modern common characters (e.g. 鐵, 型, 苯, 嗎, 啊) are absent; importing the raw dictionaries directly makes Rime report Encode failure for each unencodable phrase and can make deployment extremely slow or hang. `tools/build_ext.py` maps simplified/variant glyphs to table headwords, writes explicit Xiru syllable codes, and keeps only phrases that can actually be typed in this scheme (the raw `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` are left untouched); rerun that script to update the dictionaries. Pre-encoding all 856k entries of the large dictionary produced a 39 MB source file and a 38.5 MB compiled table, which made on-device deployment hang and exhaust memory; `tools/build_ext.py` therefore prunes the large dictionary to all single/double-character words plus words and idioms present in Rime essay.txt (133,314 entries, ~4 MB), keeps the small `sougouciku` dictionary complete (35,759 entries), and with the character table yields about 203k entries: deployment takes ~1.5 s locally and the compiled table is ~6.25 MB, with both dictionaries enabled.
+**Extension lexicon**: `tools/build_ext.py` turns `sougouciku` and the large `luna_pinyin.sogou` into the sectioned table in `lua/xiru_phrases.lua` (frequency-scored, instant matching across all reading combinations of each character) instead of importing pre-encoded extension dictionaries into Rime; the raw `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` remain untouched as conversion sources only. No `.xiru.dict.yaml` files are needed; the compiled `table.bin` is about 0.35 MB, so on-device deployment is fast and stable.
 
 ---
 
@@ -305,13 +307,14 @@ The scheme has no initial `x`, so the `x` key is free and serves as the prefix f
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime schema (backtick Mandarin lookup, tone keys & shorthand, lua preedit and phrase translator)
 ├── xiruermuzi.dict.yaml          主词典（仅引入字音表；扩展词库改由 lua/xiru_phrases.lua 即时比对）
-├── xiruermuzi.word.dict.yaml     character readings (10,173 source chars/14,282 entries + 17,208 AI-derived chars/20,036 entries = 27,175 chars, 34,318 entries)
+├── xiruermuzi.word.dict.yaml     character readings (10,161 source chars/14,274 entries + 16,955 AI-derived chars/19,934 entries = 27,054 chars, 34,208 entries)
 ├── sougouciku.dict.yaml          raw Sogou dictionary (conversion source, not imported directly)
 ├── luna_pinyin.sogou.dict.yaml   raw large Sogou dictionary (~16 MB, conversion source, not imported directly)
 ├── images/                       localized figures (overview, spelling rules)
 ├── lua/
 │   ├── xiru.lua                  preedit filter + Mandarin reverse lookup (fancha_translator)
 │   └── xiru_fancha.lua           bundled Mandarin reverse-lookup data (Mandarin syllable → character / Xiru reading)
+├── opencc/                       OpenCC glyph standards and dictionaries (copied verbatim from wugniu_suwu; HK/TW/JP configs come from Rime built-in OpenCC)
 ├── tools/
 │   ├── char_readings.tsv         字音全表（字、基础码、声调、预编辑码；build_ext.py 输入）
 │   ├── source.tsv                source table + Unt transcription (1,522 rows)
@@ -334,7 +337,7 @@ mingmohanyu-shurufa/
 ## 9. Data sources and regeneration
 
 - Readings come from the *Xiru Ermuzi · Lieyin Yunpu* in osfans/MCPDict; IPA follows UntPhesoca (phesoca), “AWs-343 *Xiru Ermuzi* phonology”; pinyin follows this series' Xiru Ermuzi Pinyin Scheme.
-- Head characters follow the character set of Rime's essay.txt (八股文) and are normalised to standard traditional forms using OpenCC, Unihan variant data and manual links where possible; characters without a standard counterpart are retained, none are omitted (see `tools/char_normalization.tsv`). Weights are based on GB2312 commonness of the simplified form.
+- Headwords are normalised to the **Rime official traditional standard** (OpenCC Standard Traditional), cross-checked with Unihan/OpenCC variant data and manual corrections; characters without a standard counterpart are kept as-is and none are omitted (see `tools/char_normalization.tsv`). Candidate weights follow GB2312 commonness tiers of the simplified form so common characters come first.
 - Regenerate with:
 
 ```bash
@@ -355,16 +358,20 @@ On first run it downloads the OpenCC dictionaries, Unihan variant data and Rime'
 
 ---
 
+<a id="s11"></a>
+
 ## 11. AI-derived readings (characters absent from the source table)
 
 - Compared with the rime-cantonese syllabary (27,006 characters with Cantonese readings), 17,208 characters are absent from the source table (10,453 characters).
-- `tools/ai_derived.tsv` provides 20,229 theoretical readings (20,036 deduplicated dictionary entries). They are merged into `xiruermuzi.word.dict.yaml` with lower weight (after an “AI 推導字音” comment), and into `lua/xiru.lua` and the Mandarin reverse-lookup data. The original `tools/source.tsv` is untouched.
+- `tools/ai_derived.tsv` provides theoretical readings for 17,208 characters; after glyph normalisation and identical character-code merging, 16,955 characters / 19,934 AI-derived readings are written into `xiruermuzi.word.dict.yaml` with lower weight (after an “AI 推導字音” comment), `lua/xiru.lua` and the Mandarin reverse-lookup data. The original `tools/source.tsv` is untouched.
 - Derivation order: rime-book small rhymes matched to source-table readings → variant-character mapping → Cantonese homophones (same jyutping, matching Mandarin, consistent with rime books) → syllable-level Cantonese correspondence. The lookup site marks such readings with a gold frame and an “AI-derived” tag.
 
 
 ---
 
-## 13. New input rules (tones, shorthand, polyphonic words, ranking)
+<a id="s12"></a>
+
+## 12. New input rules (tones, shorthand, polyphonic words, ranking)
 
 - **Display name**: the schema menu shows **明末漢語**.
 - **Optional tone keys**: append `j` (tone 1), `jj` (tone 2), `x` (tone 3), `xx` (tone 4), `q` (entering tone 5) to a syllable, e.g. `baj`, `bax`, `baxx`, `baq`. These keys only narrow candidates; they are never shown in the pinyin annotation and may always be omitted.

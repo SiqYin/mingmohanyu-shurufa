@@ -20,6 +20,8 @@
 8. [ファイル一覧](#s8)
 9. [字音データと再生成](#s9)
 10. [謝辞](#s10)
+11. [AI 推定読音](#s11)
+12. [新しい入力規則](#s12)
 
 ---
 
@@ -31,7 +33,7 @@
 
 本方案は声母 21（ゼロ声母を含む）、韻母 62（舒声 45・入声 17）、声調五類を列挙します。原書の注音は声母字母と小韻（声調記号付き）からなり、IPA は UntPhesoca「AWs-343『西儒耳目資』音系」による転写、拼音は音節末の数字 1–5 で声調を示し、入声は韻尾 q を伴います。例：西 sī [si⁴⁴] si1、江 kiām [kjaŋ⁴⁴] giang1、國 kuĕ [kwɛʔ²³] guéq5、八 pă [paʔ²³] baq5。
 
-原表は『西儒耳目資·列音韻譜』で、10,453 字・14,472 条です。入力辞書の生成時には Rime 八股文（essay.txt）の字集に合わせて可能な限り正規の繁体字へ統一し、原表の 10,453 字はすべて収録して除外は行いません。うち 486 字を対応する規範繁体字へ変換し、標準字の対応がない異体字・生僻字 9,967 字は原字のまま収録しました。最終的な辞書は 10,173 字・14,282 条です（変換後に同一字・同一コードは統合）。原字と規範字の対応は tools/char_normalization.tsv にあります。さらに粤拼対照による AI 推定 17,208 字・20,036 条の読音を追加し（AI 推定と標示）、辞書全体で 27,175 字・34,318 条となります。
+原表は『西儒耳目資·列音韻譜』で、10,453 字・14,472 条です。入力辞書の生成時には、すべての見出し字を Rime 公式繁体標準（OpenCC Standard Traditional、すなわち香港・台湾・日本の変体表の左側にある統一標準：為→爲、群→羣、峰→峯、眾→衆、裡→裏、麵→麪、眞→真、旣→既、卽→即、敎→教）に正規化します。原表 10,453 字はすべて収録して除外せず、9,939 字を保持・514 字を変換（変換後に同一字・同一コードは統合）。主辞書は 10,161 字・14,274 条です。さらに粤拼対照の AI 推定読音 16,955 字・19,934 条を追加し、辞書全体で 27,054 字・34,208 条となります。対応表は tools/char_normalization.tsv にあります。
 ---
 
 <a id="s2"></a>
@@ -178,8 +180,8 @@
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
-   - `sougouciku.xiru.dict.yaml`・`luna_pinyin.sogou.xiru.dict.yaml`（既定で有効になる 2 つの搜狗拡張辞書。事前に符号化済み。元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml` は変換元であり実行時は不要）
-   - `lua/xiru.lua`・`lua/xiru_fancha.lua`（`lua` サブディレクトリごと）
+   - `lua/xiru.lua`・`lua/xiru_fancha.lua`・`lua/xiru_phrases.lua`（`lua` サブフォルダを維持）
+   - `opencc/`（フォルダごとコピー。吳語漢字・香港・臺灣・日本・雪螢漢字・簡体字などの字形標準の切替に使用）
 2. `luna_pinyin`（朙月拼音）などの外部方案は不要です。普通話逆引きデータは `lua/xiru_fancha.lua` に内蔵されています。
 3. Rime を再配置します（小狼毫：トレイアイコン右クリック →「重新部署」、同文 Trime：部署／再部署）。
 4. `F4` または方案メニューから「**明末漢語**」を選びます。
@@ -275,11 +277,11 @@ Weasel・Squirrel・Trime・fcitx-rime のいずれでも、本方案を展開�
 
 <a id="s6"></a>
 
-## 6. 簡体字・繁体字の出力
+## 6. 字形標準と多標準の切替
 
-辞書の字頭は整理した規範的な伝統字形です。**既定では繁体字で出力**し、方案の切替で「简体」にすると Rime の simplifier により簡体字で出力します。原表の異体字（羣・畱・甎・脣・䘏・賉・擡 など）は日常利用のため現代の通行字形（群・留・磚・唇・恤・抬）に統一しました。原表の異体字形と全読音は[字音検索サイト](https://github.com/SiqYin/xiruermuzi-ziyin)で確認できます。
+辞書の見出し字はすべて **Rime 公式繁体標準**（OpenCC Standard Traditional、香港・台湾・日本の変体表の左側にある統一標準：為→爲、群→羣、峰→峯、眾→衆、裡→裏、麵→麪、眞→真、旣→既、卽→即、敎→教）に正規化され、既定ではこの標準で出力します。方案メニューでは wugniu_suwu からそのまま取り込んだ OpenCC 標準（吳語漢字・香港漢字・臺灣漢字・日本漢字・汉字・雪螢漢字）にも切り替え可能です（いずれもこの統一標準から変換）。元の異体字と全読音は[字音検索サイト](https://github.com/SiqYin/xiruermuzi-ziyin)で確認できます。
 
-**拡張辞書**：`sougouciku` と大型の `luna_pinyin.sogou` は既定でどちらも有効で、`xiruermuzi.dict.yaml` が事前符号化済みの `sougouciku.xiru.dict.yaml`・`luna_pinyin.sogou.xiru.dict.yaml` を読み込みます。元の辞書は音節コードを持たない純粋な語彙表で、Rime が字表から自動符号化します。本方案の字表は『西儒耳目資』の原字 10,453 字（規範字頭 10,173 字）のみで、現代の常用字（鐵・型・苯・嗎・啊 など）を多く欠くため、元の辞書をそのまま読み込むと符号化できない語条ごとに Encode failure が発生し、配置が極端に遅くなる／止まることがあります。`tools/build_ext.py` が簡体字・異体字を字表の字頭へ変換し、西儒音節コードを明示的に書き出し、本方案で入力可能な語条だけを収録します（元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml` はそのまま保持）。辞書を更新する際は同スクリプトを再実行してください。大型辞書の 85 万条をすべて事前符号化すると 39 MB、コンパイル後の table は 38.5 MB になり、携帯端末では展開が長時間止まりメモリ不足で落ちます。そのため `tools/build_ext.py` は大型辞書を、全 1・2 字語および Rime essay 常用語表に含まれる語句・成語（133,314 条、約 4 MB）に絞り込み、小型 `sougouciku` は全量（35,759 条）を保持します。字音表と合わせ約 20.3 万条で、ローカル展開は約 1.5 秒、table は約 6.25 MB となり、両辞書とも有効のまま使えます。
+**拡張語彙**：`tools/build_ext.py` は `sougouciku` と大型の `luna_pinyin.sogou` を `lua/xiru_phrases.lua` の区分け表（詞頻スコア順、各字の全読音組合を即時照合）へ変換し、事前符号化した拡張辞書を Rime に取り込む方式は廃止しました。元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml` は変換元としてそのまま保持し、`.xiru.dict.yaml` は不要です。コンパイル後の `table.bin` は約 0.35 MB で、端末での展開は高速・安定です。
 
 ---
 
@@ -305,13 +307,14 @@ Weasel・Squirrel・Trime・fcitx-rime のいずれでも、本方案を展開�
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（` 接頭辞の普通話逆引き・声調キーと簡拼・lua preedit と短語翻訳）
 ├── xiruermuzi.dict.yaml          主词典（仅引入字音表；扩展词库改由 lua/xiru_phrases.lua 即时比对）
-├── xiruermuzi.word.dict.yaml     単字字音表（原表 10,173 字・14,282 条＋AI 推定 17,208 字・20,036 条＝27,175 字・34,318 条）
+├── xiruermuzi.word.dict.yaml     単字字音表（原表 10,161 字・14,274 条＋AI 推定 16,955 字・19,934 条＝27,054 字・34,208 条）
 ├── sougouciku.dict.yaml          元の搜狗辞書（変換元、直接読み込まない）
 ├── luna_pinyin.sogou.dict.yaml   元の大型搜狗辞書（約 16 MB、変換元、直接読み込まない）
 ├── images/                       4言語の例図（概要、表記規則）
 ├── lua/
 │   ├── xiru.lua                  preedit フィルタ + 普通話逆引き（fancha_translator）
 │   └── xiru_fancha.lua           普通話逆引きの内蔵データ（普通話音節 → 漢字／西儒読音）
+├── opencc/                       OpenCC 字形標準と辞書（wugniu_suwu からそのまま移入。香港・台湾・日本向けは Rime 内蔵 OpenCC）
 ├── tools/
 │   ├── char_readings.tsv         字音全表（字、基础码、声调、预编辑码；build_ext.py 输入）
 │   ├── source.tsv                原表＋Unt 転写（1,522 行）
@@ -334,7 +337,7 @@ mingmohanyu-shurufa/
 ## 9. 字音データと再生成
 
 - 字音は osfans/MCPDict 所収の『西儒耳目資·列音韻譜』、音標は UntPhesoca（phesoca）「AWs-343『西儒耳目資』音系」、拼音は本系列の「西儒耳目資拼音方案」によります。
-- 字頭は Rime 八股文（`essay.txt`）の字集を基準とし、OpenCC・Unihan の異体資料と手動補完で可能な限り規範的な繁体字に統一しています。標準字の対応がない字は原字のまま保持し、除外は行いません（`tools/char_normalization.tsv`）。候補の重みは簡体字の GB2312 常用度に基づいて並べています。
+- 見出し字は **Rime 公式繁体標準**（OpenCC Standard Traditional）に正規化し、Unihan／OpenCC の異体字資料と手動補正で照合しました。標準字がない字は元のまま収録し、いかなる字も除外しません（`tools/char_normalization.tsv` 参照）。候補の重みは簡体字の GB2312 常用度順で、常用字が優先されます。
 - 再生成：
 
 ```bash
@@ -355,16 +358,20 @@ python tools/build_dict.py
 
 ---
 
+<a id="s11"></a>
+
 ## 十一、AI 推定読音（原表未収録の字）
 
 - 粤拼字庫（rime-cantonese）で粤語拼音を持つ 27,006 字のうち、17,208 字が原表（10,453 字）に未収録です。
-- `tools/ai_derived.tsv` がこれらに 20,229 条の理論読音（重複除去後 20,036 条）を与え、`xiruermuzi.word.dict.yaml` に低い重みで追記し（「AI 推導字音」コメントで区別）、`lua/xiru.lua` と普通話逆引きデータにも反映しています。原表 `tools/source.tsv` は変更していません。
+- `tools/ai_derived.tsv` は 17,208 字の理論読音を与えます。字形正規化と同一字・同一コードの統合後、16,955 字・19,934 条の AI 推定読音が低い重みで `xiruermuzi.word.dict.yaml`（「AI 推導字音」コメント付き）・`lua/xiru.lua`・普通話逆引き資料に組み込まれます。元の `tools/source.tsv` は未変更です。
 - 導出順序：韻書の小韻を原表字音に対応 → 異体字対応 → 粤語同音字（同一粤拼・官話音一致・韻書と整合）→ 粤拼音節対応。検索サイトでは金色の枠線と「AI推定」タグで表示します。
 
 
 ---
 
-## 13. 新しい入力規則（声調・簡拼・多音字語・並び順）
+<a id="s12"></a>
+
+## 12. 新しい入力規則（声調・簡拼・多音字語・並び順）
 
 - **表示名**：方案メニューでは「明末漢語」と表示されます。
 - **声調キー（省略可）**：音節の後に `j`（一声）・`jj`（二声）・`x`（三声）・`xx`（四声）・`q`（入声）を付けられます（`baj`・`bax`・`baxx`・`baq`）。これらは候補を絞るためだけのもので、ピンイン表示には決して出ず、常に省略可能です。

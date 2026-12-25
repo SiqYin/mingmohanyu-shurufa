@@ -20,6 +20,8 @@
 8. [文件清单](#s8)
 9. [字音来源与重新生成](#s9)
 10. [致谢](#s10)
+11. [AI 推導字音（原表未收之字）](#s11)
+12. [新版输入规则（声调、简拼、多音词与排序）](#s12)
 
 ---
 
@@ -31,7 +33,7 @@
 
 本方案列 21 个声母（含零声母）、62 个韵母（舒声 45、入声 17）与五类声调。原书注音由声母字母与小韵（带调号）组成；IPA 依 UntPhesoca〈AWs-343《西儒耳目资》音系〉转写；拼音在音节末尾以数字 1–5 标调，入声另带韵尾 q。例：西 sī [si⁴⁴] si1；江 kiām [kjaŋ⁴⁴] giang1；国 kuĕ [kwɛʔ²³] guéq5；八 pă [paʔ²³] baq5。
 
-原始字音表取自《西儒耳目资·列音韵谱》，共 10,453 个单字、14,472 条读音。生成输入法词库时，按 Rime 八股文（essay.txt）的字集归一并尽量转换为规范繁体字：原表 10,453 字全部收录，不作剔除；其中 486 字转换为对应的规范繁体字，9,967 个无标准字对应的异体字或生僻字按原字收入。最终词库共 10,173 字、14,282 条读音（转换后同字同码合并），原字与规范字的对应见 tools/char_normalization.tsv。另加入粤拼对照 AI 推导：17,208 字、20,036 条读音（标记为 AI 推导），词库合计 27,175 字、34,318 条。
+原始字音表取自《西儒耳目资·列音韵谱》，共 10,453 个单字、14,472 条读音。生成输入法词库时，全部字头规范到 Rime 官方繁体标准（OpenCC Standard Traditional，即港台日变体表左侧的统一标准：為→爲、群→羣、峰→峯、眾→衆、裡→裏、麵→麪、眞→真、旣→既、卽→即、敎→教 等）：原表 10,453 字全部收录，不作剔除；其中保留 9,939 字、转换 514 字（转换后同字同码合并）。主词表共 10,161 字、14,274 条读音；另加入粤拼对照 AI 推导字音（原表未收）16,955 字、19,934 条，词库合计 27,054 字、34,208 条。原字与规范字对应见 tools/char_normalization.tsv。
 ---
 
 <a id="s2"></a>
@@ -178,8 +180,8 @@
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
-   - `sougouciku.xiru.dict.yaml`、`luna_pinyin.sogou.xiru.dict.yaml`（默认启用的两个搜狗扩展词库，已预先编码；原始 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml` 为转换来源，运行时不需复制）
-   - `lua/xiru.lua`、`lua/xiru_fancha.lua`（需保留 `lua` 子目录）
+   - `lua/xiru.lua`、`lua/xiru_fancha.lua`、`lua/xiru_phrases.lua`（需保留 `lua` 子目录）
+   - `opencc/`（整个子目录原样复制；用于切换吳語漢字、香港、臺灣、日本、雪螢漢字与简体等字形标准）
 2. 不需另装 `luna_pinyin`（朙月拼音）或其他外部方案：普通话反查资料已内嵌于 `lua/xiru_fancha.lua`。
 3. 重新部署（小狼毫：右键托盘图标 →「重新部署」；同文 Trime：部署/重新部署）。
 4. 切换方案：按 `F4`，或在方案选单中选择「**明末漢語**」。
@@ -279,11 +281,11 @@
 
 <a id="s6"></a>
 
-## 六、简体与繁体输出
+## 六、字形标准与多标准切换
 
-词库字头为整理后的规范传统字形，**默认输出繁体**；在方案选单切换为「简体」时经 Rime 的 simplifier 输出简体字形。异体字（如 羣、畱、甎、脣、䘏、賉、擡）已归一为现代通行字形（群、留、砖、唇、恤、抬），以便日常使用；原始异体字形与全部读音可在[字音查询站](https://github.com/SiqYin/xiruermuzi-ziyin)查阅。
+词库字头全部规范为 **Rime 官方繁体标准**（OpenCC Standard Traditional，即香港、台湾、日本变体表左侧的统一标准：為→爲、群→羣、峰→峯、眾→衆、裡→裏、麵→麪、眞→真、旣→既、卽→即、敎→教 等），默认直接输出此标准。方案选单另可切换原样搬自 wugniu_suwu 的 OpenCC 标准：吳語漢字、香港漢字、臺灣漢字、日本漢字、汉字、雪螢漢字（均由该统一标准折合）。原始异体字形与全部读音可在[字音查询站](https://github.com/SiqYin/xiruermuzi-ziyin)查阅。
 
-**扩展词库**：`sougouciku` 与大型 `luna_pinyin.sogou` 两个搜狗词库默认皆已启用，由 `xiruermuzi.dict.yaml` 引入预先编码的 `sougouciku.xiru.dict.yaml` 与 `luna_pinyin.sogou.xiru.dict.yaml`。原始词库是不含音节码的纯词表，需由 Rime 参照字表自动编码；本方案字表只收《西儒耳目资》的 10,453 个原字（10,173 个规范字头），缺少大量现代常用字（如 铁、型、苯、吗、啊 等），直接导入原始词库会让 Rime 逐条 Encode failure、部署极慢甚至卡死。`tools/build_ext.py` 已把原始词库中可映射的简化／异体字形转为字表字头并写出显式西儒音节码，只保留能用本方案打出的词条（原始 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml` 保留不动）；要更新词库时重新运行该脚本即可。大型词库若把 85 万条全部预先编码，文件达 39 MB、编译后 table 达 38.5 MB，手机部署会长时间卡在部署并内存耗尽；因此 `tools/build_ext.py` 对大型词库精简化：保留全部单字、双字词及 Rime essay 常用词表内的词语与成语（共 133,314 条、约 4 MB），小型词库 `sougouciku` 全量保留（35,759 条），加上字音表共约 20.3 万条，本机部署约 1.5 秒、编译 table 约 6.25 MB，两库均正常启用。
+**扩展词库**：`tools/build_ext.py` 将 `sougouciku` 与大型 `luna_pinyin.sogou` 转为 `lua/xiru_phrases.lua` 的分区分段词表（按词频分数排序，逐字全部读音组合即时比对），不再把预编码扩展词典导入 Rime；原始词库 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml` 保留不动，仅作转换来源。因此无需复制任何 `.xiru.dict.yaml`，编译后的 `table.bin` 约 0.35 MB，手机部署快速稳定。
 
 ---
 
@@ -308,7 +310,7 @@
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（` 前缀普通话反查、声调与简拼、lua 预编辑及短语翻译）
 ├── xiruermuzi.dict.yaml          主词典（仅引入字音表；扩展词库改由 lua/xiru_phrases.lua 即时比对）
-├── xiruermuzi.word.dict.yaml     单字字音表（原表 10,173 字、14,282 条 + AI 推导 17,208 字、20,036 条，合计 27,175 字、34,318 条）
+├── xiruermuzi.word.dict.yaml     单字字音表（原表 10,161 字、14,274 条 + AI 推导 16,955 字、19,934 条，合计 27,054 字、34,208 条）
 ├── sougouciku.dict.yaml          原始搜狗词库（转换来源，不直接导入）
 ├── luna_pinyin.sogou.dict.yaml   原始大型搜狗词库（约 16 MB，转换来源，不直接导入）
 ├── images/                       四语例图（总览、拼写规则）
@@ -316,6 +318,7 @@ mingmohanyu-shurufa/
 │   ├── xiru.lua                  Lua 组件（预编辑过滤、声调／简拼显示、扩展词库短语翻译、普通话反查）
 │   ├── xiru_fancha.lua           普通话反查内嵌资料（普通话读音 → 汉字／西儒读音带调）
 │   └── xiru_phrases.lua          扩展词库资料（各字全部读音 + 词频分数字，供所有读音组合即时比对）
+├── opencc/                       OpenCC 字形标准与字典（原样搬自 wugniu_suwu；港臺日標準由 Rime 內建 OpenCC 提供）
 ├── tools/
 │   ├── char_readings.tsv         字音全表（字、基础码、声调、预编辑码；build_ext.py 输入）
 │   ├── source.tsv                《西儒耳目资·列音韵谱》＋Unt 转写（1,522 行）
@@ -338,7 +341,7 @@ mingmohanyu-shurufa/
 ## 九、字音来源与重新生成
 
 - 字音来自 osfans/MCPDict 所收《西儒耳目资·列音韵谱》，音标依 UntPhesoca（phesoca）〈AWs-343《西儒耳目资》音系〉转写；拼音依据本系列「西儒耳目资拼音方案」。
-- 词库字头以 Rime 八股文（`essay.txt`）的字集为标准，经 OpenCC、Unihan 异体资料与人工补充尽量归一为规范繁体字；无标准字对应者保留原字，不剔除任何字，对照见 `tools/char_normalization.tsv`。候选权重按简体字在 GB2312 中的常用层级排序，常用字优先。
+- 詞庫字頭依 **Rime 官方繁體標準**（OpenCC Standard Traditional）規範化，並以 Unihan／OpenCC 異體資料與人工補充校核；無標準字對應者保留原字，不剔除任何字，對照見 `tools/char_normalization.tsv`。候選權重按簡體字在 GB2312 中的常用層級排序，常用字優先。
 - 重新生成：
 
 ```bash
@@ -359,16 +362,20 @@ python tools/build_dict.py
 
 ---
 
+<a id="s11"></a>
+
 ## 十一、AI 推導字音（原表未收之字）
 
 - 對照粵拼字庫（rime-cantonese）27,006 個有粵語拼音的漢字，其中 17,208 字為原表（10,453 字）所未收。
-- `tools/ai_derived.tsv` 為這些字折合 20,036 條理論讀音（20,229 條讀音經去重後寫入詞庫），均以較低權重併入 `xiruermuzi.word.dict.yaml`（檔內以「AI 推導字音」註解區隔）及 `lua/xiru.lua`、普通話反查資料；原表 `tools/source.tsv` 未改動。
+- `tools/ai_derived.tsv` 為這些字折合 17,208 字的理論讀音；經字形規範與同字同碼合併後，寫入詞庫的 AI 推導為 16,955 字、19,934 條讀音，均以較低權重併入 `xiruermuzi.word.dict.yaml`（檔內以「AI 推導字音」註解區隔）及 `lua/xiru.lua`、普通話反查資料；原表 `tools/source.tsv` 未改動。
 - 推導次序：韻書（《切韻正心》《廣韻》《集韻》）小韻對應原表字音 → 異體字映射 → 粵語同音字（同粵拼、官話音相合、與韻書對得上者優先）→ 粵拼音節對應。查詢站中同類讀音以金色框線及「AI推導」標籤標示。
 
 
 ---
 
-## 十三、新版输入规则（声调、简拼、多音词与排序）
+<a id="s12"></a>
+
+## 十二、新版输入规则（声调、简拼、多音词与排序）
 
 - **方案显示名**：系统方案菜单显示为「明末漢語」。
 - **声调辅助输入（可省略）**：音节后加 `j` 一声、`jj` 二声、`x` 三声、`xx` 四声、`q` 入声。例如 `baj` 一声（巴）、`bax` 三声（把）、`baxx` 四声（伯）、`baq` 入声（八）；声调输入字母仅用于辅助选词，永远不会出现在拼音显示中，且全部可省略（直接打 `ba`）。

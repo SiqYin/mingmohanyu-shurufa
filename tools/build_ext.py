@@ -158,20 +158,42 @@ def main():
             phrases[ph] = score
             stats[src_name] += 1
 
-    out_lines = [
-        "-- lua/xiru_phrases.lua —— 擴展詞庫詞語與各字讀音表（供 lua/xiru.lua 的 phrase_translator 使用）",
-        "-- 由 tools/build_ext.py 自 sougouciku.dict.yaml、luna_pinyin.sogou.dict.yaml 轉換。",
-        "-- 格式：R|字|基礎碼,聲調,預編輯碼寫法;...   P|詞頻分數|詞語",
-        "return [==[",
-    ]
+    # 依「長度 + 首字讀音基礎碼」分區，執行時只解析需要的分區，避免每次按鍵解析 16 萬詞
+    sections = {}
+    for ph, score in phrases.items():
+        ch0 = ph[0]
+        bases = sorted({b for b, t, pre in readings.get(ch0, [])})
+        for base in bases:
+            sections.setdefault((len(ph), base), []).append((score, ph))
+    data_parts = []
+    idx_entries = []
+    pos = 0
+    for key in sorted(sections):
+        ln, base = key
+        items = sorted(sections[key], key=lambda x: (-x[0], x[1]))
+        chunk = "".join(f"{ph}|{score}\n" for score, ph in items)
+        blen = len(chunk.encode("utf-8"))
+        idx_entries.append(f"{ln},{base},{pos},{blen}")
+        data_parts.append(chunk)
+        pos += blen
+    syls = sorted({b for ch in readings for b, t, pre in readings[ch]})
+    read_lines = []
     for ch in sorted(readings, key=ord):
         items = ";".join(f"{b},{t},{pre}" for b, t, pre in readings[ch])
-        out_lines.append(f"R|{ch}|{items}")
-    for ph, score in sorted(phrases.items(), key=lambda kv: (-kv[1], kv[0])):
-        out_lines.append(f"P|{score}|{ph}")
-    out_lines.append("]==]")
-    OUT.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
-    print(f"詞語 {len(phrases)}（{dict(stats)}）；{OUT.name} {OUT.stat().st_size} bytes")
+        read_lines.append(f"{ch}|{items}")
+    out = (
+        "-- lua/xiru_phrases.lua —— 擴展詞庫詞語與各字讀音表（供 lua/xiru.lua 的 phrase_translator 使用）\n"
+        "-- 由 tools/build_ext.py 自 sougouciku.dict.yaml、luna_pinyin.sogou.dict.yaml 轉換。\n"
+        "-- 結構：syl 音節表；index 分區索引（長度,首音節,起,長）；read 各字讀音；data 分區詞表（詞|詞頻分）。\n"
+        "return {\n"
+        f'syl = "{"|".join(syls)}",\n'
+        f'index = "{";".join(idx_entries)}",\n'
+        "read = [==[\n" + "\n".join(read_lines) + "\n]==],\n"
+        "data = [==[\n" + "".join(data_parts) + "]==],\n"
+        "}\n"
+    )
+    OUT.write_text(out, encoding="utf-8")
+    print(f"詞語 {len(phrases)}（{dict(stats)}）、分區 {len(sections)}；{OUT.name} {OUT.stat().st_size} bytes")
 
 
 if __name__ == "__main__":

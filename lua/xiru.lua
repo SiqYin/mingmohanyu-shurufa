@@ -37554,6 +37554,10 @@ for line in RAW:gmatch('[^\n]+') do
   end
 end
 
+local SYL_RAW = [==[
+ba|bai|ban|bang|bau|be|beng|beu|bi|biau|bie|bien|bieu|bin|bing|bo|bu|buei|buen|buon|ca|cai|can|cang|cau|ce|cen|ceng|ceu|cha|chai|chan|chang|chau|che|chen|cheng|cheu|chi|chin|ching|cho|chu|chuang|chue|chuen|chui|chun|chung|ci|ciang|ciau|cie|cien|cieu|cin|cing|cio|co|cu|cui|cun|cung|cuon|cy|cyu|cyuen|cyun|da|dai|dan|dang|dau|de|deng|deu|di|diau|die|dien|dieu|ding|do|du|dui|dun|dung|duon|fa|fan|fang|feu|fi|fo|fu|fue|fuen|fung|gai|gan|gang|gau|ge|gen|geng|geu|gi|gia|giai|giang|giau|gie|gien|gieu|gin|ging|gio|giu|giung|go|gu|gua|guai|guan|guang|gue|guei|guen|gueng|gung|guo|guon|gyu|gyue|gyuen|gyun|hai|han|hang|hau|he|hen|heng|heu|hi|hia|hiai|hiang|hiau|hie|hien|hieu|hin|hing|hio|hiu|hiung|ho|hu|hua|huai|huan|huang|hue|huei|huen|hung|huo|huon|hyu|hyue|hyuen|hyun|kai|kan|kang|kau|ke|ken|keng|keu|ki|kia|kiai|kiang|kiau|kie|kien|kieu|kin|king|kio|kiu|kiung|ko|ku|kua|kuai|kuan|kuang|kuei|kuen|kueng|kung|kuo|kuon|kyu|kyue|kyuen|kyun|la|lai|lan|lang|lau|le|leng|leu|li|liang|liau|lie|lien|lieu|lin|ling|lio|lo|lu|lui|lun|lung|luon|lyu|lyue|lyuen|lyun|ma|mai|man|mang|mau|me|meng|meu|mi|miau|mie|mien|mieu|min|ming|mo|mu|muei|muen|mui|mung|muon|na|nai|nan|nang|nau|ne|neng|neu|ngai|ngan|ngang|ngau|nge|ngen|ngeng|ngeu|ngo|ngu|nguei|nguo|ni|niang|niau|nie|nien|nieu|nin|ning|nio|no|nu|nui|nun|nung|nuon|nyu|o|pa|pai|pan|pang|pau|pe|peng|peu|pi|piau|pie|pien|pin|ping|po|pu|puei|puen|pung|puon|rang|rau|re|ren|reng|reu|rin|ro|ru|rue|ruen|rui|run|rung|sa|sai|san|sang|sau|se|sen|seng|seu|sha|shai|shan|shang|shau|she|shen|sheu|shi|shiau|shieu|shin|shing|sho|shu|shua|shuai|shuang|shue|shuen|shui|shun|shung|si|siang|siau|sie|sien|sieu|sin|sing|sio|so|su|sue|sui|sun|sung|suon|sy|syu|syue|syuen|syun|ta|tai|tan|tang|tau|te|teng|teu|ti|tiau|tie|tien|ting|to|tu|tui|tun|tung|tuon|va|vai|van|vang|vi|vu|vue|vuen|wa|wai|wan|wang|wei|wen|wo|won|wu|wung|ya|yai|yang|yau|ye|yen|yeu|yi|yin|ying|yiu|yl|yo|yu|yue|yuen|yun|yung|za|zai|zan|zang|zau|ze|zen|zeng|zeu|zha|zhai|zhan|zhang|zhau|zhe|zhen|zheng|zheu|zhi|zhin|zhing|zho|zhu|zhua|zhuang|zhue|zhuen|zhui|zhun|zhung|zi|ziang|ziau|zie|zien|zieu|zin|zing|zio|zo|zu|zui|zun|zung|zuon|zy|zyu|zyue|zyuen
+]==]
+
 local function clean_code(code)
   code = (code or ''):lower():gsub('[^a-z0-9]', '')
   return code
@@ -37750,71 +37754,44 @@ function M.fancha_translator(input, seg, env)
   end
 end
 
--- ───────────────────────── 詞語擴展詞庫（所有讀音組合即時比對） ─────────────────────────
--- 資料格式（lua/xiru_phrases.lua，由 tools/build_ext.py 生成）：
---   R|漢字|基礎碼,聲調,預編輯碼寫法;...   （該字所有讀音）
---   P|詞頻分數|詞語                        （擴展詞庫詞語，長度 2–8 字；分數與聲調無關）
-local PHRASES = nil
+-- ───────────────────────── 詞語擴展詞庫（所有讀音組合即時比對、按詞頻組合排序） ─────────────────────────
+-- 資料由 lua/xiru_phrases.lua 提供：syl 音節表、index 分區索引、read 各字讀音、data 分區詞表。
+-- 為避免每次按鍵都解析全部詞庫，依「詞長 + 首字讀音基礎碼」分區，只在需要時解析對應分區並快取。
+local SYL_SET = {}
+for s in SYL_RAW:gmatch('[^|]+') do SYL_SET[s] = true end
 
-local function phrases_data()
-  if PHRASES then return PHRASES end
-  PHRASES = { idx = {}, by_len = {}, readings = {}, syls = {}, first_by_syl = {} }
-  local ok, data = pcall(require, 'xiru_phrases')
-  if not ok or type(data) ~= 'string' then return PHRASES end
-  for line in data:gmatch('[^\n]+') do
-    local tag = line:sub(1, 1)
-    if tag == 'R' then
-      local ch, rest = line:match('^R|(.-)|(.*)$')
-      if ch then
-        local list = {}
-        for item in rest:gmatch('[^;]+') do
-          local b, t, pre = item:match('^([a-z]+),(%d),(.*)$')
-          if b then
-            list[#list + 1] = { base = b, tone = tonumber(t), pre = pre }
-            PHRASES.syls[b] = true
-          end
-        end
-        PHRASES.readings[ch] = list
+local PH = nil
+
+local function load_ph()
+  if PH then return PH end
+  PH = { idx = {}, sets = {}, sets_bt = {}, read = {}, sec_cache = {}, sec_n = 0, data = '', loaded = false }
+  local ok, D = pcall(require, 'xiru_phrases')
+  if not ok or type(D) ~= 'table' then return PH end
+  for ln, base, st, en in (D.index or ''):gmatch('(%d+),([a-z]+),(%d+),(%d+)') do
+    PH.idx[ln .. '|' .. base] = { tonumber(st), tonumber(en) }
+  end
+  PH.data = D.data or ''
+  local read_raw = D.read or ''
+  for line in read_raw:gmatch('[^\n]+') do
+    local ch, rest = line:match('^(.-)|(.*)$')
+    if ch then
+      local list = {}
+      for b, t, pre in rest:gmatch('([a-z]+),(%d),([^;]+)') do
+        local tn = tonumber(t)
+        list[#list + 1] = { base = b, tone = tn, pre = pre }
+        local sb = PH.sets[b]
+        if not sb then sb = {}; PH.sets[b] = sb end
+        sb[ch] = true
+        local k = b .. '|' .. tn
+        local sbt = PH.sets_bt[k]
+        if not sbt then sbt = {}; PH.sets_bt[k] = sbt end
+        sbt[ch] = true
       end
-    elseif tag == 'P' then
-      local score, ph = line:match('^P|(%d+)|(.*)$')
-      if ph then
-        local n = nchars(ph)
-        if n >= 2 and n <= 8 then
-          local idx = PHRASES.idx[n]
-          if not idx then idx = {}; PHRASES.idx[n] = idx end
-          local chars = split_chars(ph)
-          local first = chars[1]
-          local list = idx[first]
-          if not list then list = {}; idx[first] = list end
-          list[#list + 1] = { chars = chars, ph = ph, score = tonumber(score) or 0 }
-        end
-      end
+      PH.read[ch] = list
     end
   end
-  -- 建立「基礎音節 → 可作詞首的字」索引，加快每次按鍵查詢
-  for n, idx in pairs(PHRASES.idx) do
-    for first in pairs(idx) do
-      local rs = PHRASES.readings[first]
-      if rs then
-        for _, r in ipairs(rs) do
-          local t = PHRASES.first_by_syl[r.base]
-          if not t then t = {}; PHRASES.first_by_syl[r.base] = t end
-          t[first] = true
-        end
-      end
-    end
-  end
-  return PHRASES
-end
-
-local function char_has(d, ch, base, tone)
-  local rs = d.readings[ch]
-  if not rs then return false end
-  for _, rd in ipairs(rs) do
-    if rd.base == base and (tone == 0 or rd.tone == tone) then return true end
-  end
-  return false
+  PH.loaded = true
+  return PH
 end
 
 local function base_variants(base)
@@ -37824,7 +37801,35 @@ local function base_variants(base)
   return v
 end
 
+local function char_ok(P, ch, base, tone)
+  if tone == 0 then
+    local s = P.sets[base]
+    return s ~= nil and s[ch] == true
+  end
+  local s = P.sets_bt[base .. '|' .. tone]
+  return s ~= nil and s[ch] == true
+end
+
+local function match_variant(P, ch, base, tone)
+  for _, vb in ipairs(base_variants(base)) do
+    if char_ok(P, ch, vb, tone) then return vb end
+  end
+  return nil
+end
+
+local function reading_of(P, ch, base, tone)
+  local rs = P.read[ch]
+  if not rs then return base, 0 end
+  for _, vb in ipairs(base_variants(base)) do
+    for _, r in ipairs(rs) do
+      if r.base == vb and (tone == 0 or r.tone == tone) then return r.pre, r.tone end
+    end
+  end
+  return base, 0
+end
+
 local TONE_MARKS = { {'jj', 2}, {'xx', 4}, {'j', 1}, {'x', 3}, {'q', 5} }
+local SEG_CACHE_RAW, SEG_CACHE = nil, nil
 
 local function segment_chunk(chunk, out, path)
   if #out >= 12 then return end
@@ -37834,14 +37839,21 @@ local function segment_chunk(chunk, out, path)
     out[#out + 1] = copy
     return
   end
-  local d = phrases_data()
-  for l = math.min(#chunk, 6), 1, -1 do
+  local maxl = math.min(#chunk, 6)
+  if maxl > 8 then maxl = 8 end
+  for l = maxl, 1, -1 do
     local b = chunk:sub(1, l)
-    if d.syls[b] then
+    if SYL_SET[b] then
       local rest = chunk:sub(l + 1)
-      path[#path + 1] = { base = b, tone = 0 }
-      segment_chunk(rest, out, path)
-      path[#path] = nil
+      if rest == '' then
+        path[#path + 1] = { base = b, tone = 0 }
+        segment_chunk(rest, out, path)
+        path[#path] = nil
+      else
+        path[#path + 1] = { base = b, tone = 0 }
+        segment_chunk(rest, out, path)
+        path[#path] = nil
+      end
       for _, mk in ipairs(TONE_MARKS) do
         if rest:sub(1, #mk[1]) == mk[1] then
           path[#path + 1] = { base = b, tone = mk[2] }
@@ -37853,62 +37865,56 @@ local function segment_chunk(chunk, out, path)
   end
 end
 
-function M.phrase_translator(input, seg, env)
-  if not input or input == '' then return end
-  if input:match('^`') then return end
-  local raw = input:lower():gsub('[^a-z]', '')
-  if raw == '' then return end
-  local d = phrases_data()
-  local segs = {}
-  segment_chunk(raw, segs, {})
-  if #segs == 0 then return end
-  local out, seen = {}, {}
-  for _, sylls in ipairs(segs) do
-    local n = #sylls
-    local idx = n >= 2 and d.idx[n] or nil
-    if idx then
-      local firsts = {}
-      for _, vb in ipairs(base_variants(sylls[1].base)) do
-        local t = d.first_by_syl[vb]
-        if t then for f in pairs(t) do firsts[f] = true end end
-      end
-      for first in pairs(firsts) do
-        local okfirst = false
-        for _, vb in ipairs(base_variants(sylls[1].base)) do
-          if char_has(d, first, vb, sylls[1].tone) then okfirst = true; break end
-        end
-        if okfirst then
-          local items = idx[first]
-          if items then
-          for k = 1, #items do
-            local item = items[k]
-            local chars = item.chars
-            local okall = true
-            for i = 2, n do
-              local oki = false
-              for _, vb in ipairs(base_variants(sylls[i].base)) do
-                if char_has(d, chars[i], vb, sylls[i].tone) then oki = true; break end
-              end
-              if not oki then okall = false; break end
+-- 取得（並快取）某「詞長|首音節」分區的詞語清單
+local function get_section(P, key)
+  local c = P.sec_cache[key]
+  if c then return c end
+  local range = P.idx[key]
+  if not range then return nil end
+  local chunk = P.data:sub(range[1] + 1, range[1] + range[2])
+  local list = {}
+  for line in chunk:gmatch('[^\n]+') do
+    local ph, sc = line:match('^(.-)|(%d+)$')
+    if ph then
+      list[#list + 1] = { ph = ph, score = tonumber(sc) or 0, chars = split_chars(ph) }
+    end
+  end
+  if P.sec_n >= 40 then P.sec_cache = {}; P.sec_n = 0 end
+  P.sec_cache[key] = list
+  P.sec_n = P.sec_n + 1
+  return list
+end
+
+-- 比對從 sylls[i] 起、長度 L 的詞語；回傳依詞頻降序的候選詞清單
+local function match_at(P, sylls, i, L)
+  local res, seen = {}, {}
+  local base1 = sylls[i].base
+  for _, vb in ipairs(base_variants(base1)) do
+    local list = get_section(P, L .. '|' .. vb)
+    if list then
+      for k = 1, #list do
+        local item = list[k]
+        if not seen[item.ph] then
+          local chars = item.chars
+          local okall = true
+          for j = 2, L do
+            local ch = chars[j]
+            local out_ch = ch
+            if not ch or not match_variant(P, ch, sylls[i + j - 1].base, sylls[i + j - 1].tone) then
+              okall = false; break
             end
-            if okall and not seen[item.ph] then
+          end
+          if okall then
+            -- 首字亦須符合（分區已按首字讀音分組，仍按聲調條件復核）
+            if match_variant(P, chars[1], base1, sylls[i].tone) then
               seen[item.ph] = true
               local pres, coms = {}, {}
-              for i = 1, n do
-                local ch = chars[i]
-                local rs = d.readings[ch] or {}
-                local hit = nil
-                for _, vb in ipairs(base_variants(sylls[i].base)) do
-                  for _, r in ipairs(rs) do
-                    if r.base == vb and (sylls[i].tone == 0 or r.tone == sylls[i].tone) then hit = r; break end
-                  end
-                  if hit then break end
-                end
-                local pre = hit and hit.pre or sylls[i].base
-                pres[#pres + 1] = pre
-                coms[#coms + 1] = hit and (pre .. hit.tone) or pre
+              for j = 1, L do
+                local pre, tn = reading_of(P, chars[j], sylls[i + j - 1].base, sylls[i + j - 1].tone)
+                pres[j] = pre
+                coms[j] = pre .. tn
               end
-              out[#out + 1] = {
+              res[#res + 1] = {
                 ph = item.ph,
                 pre = table.concat(pres, ''),
                 com = table.concat(coms, ' '),
@@ -37916,17 +37922,129 @@ function M.phrase_translator(input, seg, env)
               }
             end
           end
-          end
         end
       end
     end
   end
-  -- 候選詞排序：完全按詞頻分數（不以聲調排序）；分數相同時按字形排序
+  if #res > 1 then
+    table.sort(res, function(a, b)
+      if a.score ~= b.score then return a.score > b.score end
+      return a.ph < b.ph
+    end)
+  end
+  -- 每個音節片段只取詞頻最高的 16 個同音詞，避免組合爆炸
+  if #res > 16 then
+    local cut = {}
+    for k = 1, 16 do cut[k] = res[k] end
+    return cut
+  end
+  return res
+end
+
+function M.phrase_translator(input, seg, env)
+  if not input or input == '' then return end
+  if input:match('^`') then return end
+  local raw = input:lower():gsub('[^a-z]', '')
+  if raw == '' or #raw < 2 then return end
+  local segs
+  if raw == SEG_CACHE_RAW then
+    segs = SEG_CACHE
+  else
+    segs = {}
+    segment_chunk(raw, segs, {})
+    local has_multi = false
+    for _, s in ipairs(segs) do if #s >= 2 then has_multi = true; break end end
+    if not has_multi then return end
+    SEG_CACHE_RAW, SEG_CACHE = raw, segs
+  end
+
+  local P = load_ph()
+  if not P.loaded then return end
+
+  local out_map = {}
+
+  local function add_out(text, pre, com, score)
+    local old = out_map[text]
+    if (not old) or score > old.score then
+      out_map[text] = { ph = text, pre = pre, com = com, score = score }
+    elseif old and old.pre == nil then
+      old.pre = pre; old.com = com
+    end
+  end
+
+  for _, sylls in ipairs(segs) do
+    local n = #sylls
+    if n >= 2 then
+      -- 先算好各位置的詞語匹配（動態規劃用）
+      local matches = {}
+      for i = 1, n do
+        for L = 2, math.min(8, n - i + 1) do
+          local ms = match_at(P, sylls, i, L)
+          if #ms > 0 then matches[i .. '|' .. L] = ms end
+        end
+      end
+      -- 以詞為單位組合整串輸入（例如 漢語 + 輸入法 → 漢語輸入法），依詞頻和排序
+      local dp = { [0] = { { score = 0, text = '', pre = '', com = '' } } }
+      for i = 0, n - 1 do
+        local states = dp[i]
+        if states then
+          for L = 2, math.min(8, n - i) do
+            local ms = matches[(i + 1) .. '|' .. L]
+            if ms then
+              local target = dp[i + L]
+              if not target then target = {}; dp[i + L] = target end
+              local existing = {}
+              for k = 1, #target do existing[target[k].text] = target[k] end
+              for _, st in ipairs(states) do
+                for k = 1, #ms do
+                  local w = ms[k]
+                  local ntext = st.text .. w.ph
+                  local nscore = st.score + w.score
+                  local old = existing[ntext]
+                  if old then
+                    if nscore > old.score then old.score = nscore end
+                  else
+                    local ns = {
+                      score = nscore, text = ntext,
+                      pre = (st.pre == '' and '' or st.pre) .. w.pre,
+                      com = (st.com == '' and '' or (st.com .. ' ')) .. w.com,
+                    }
+                    existing[ntext] = ns
+                    target[#target + 1] = ns
+                  end
+                end
+              end
+              -- 每個位置只保留詞頻最高的 24 個組合
+              if #target > 24 then
+                table.sort(target, function(a, b)
+                  if a.score ~= b.score then return a.score > b.score end
+                  return a.text < b.text
+                end)
+                for k = #target, 25, -1 do target[k] = nil end
+              end
+            end
+          end
+        end
+      end
+      local finals = dp[n]
+      if finals then
+        for k = 1, #finals do
+          local st = finals[k]
+          add_out(st.text, st.pre, st.com, st.score)
+        end
+      end
+    end
+  end
+
+  local out = {}
+  for _, v in pairs(out_map) do out[#out + 1] = v end
   table.sort(out, function(a, b)
     if a.score ~= b.score then return a.score > b.score end
     return a.ph < b.ph
   end)
-  for i = 1, #out do
+  local limit = #out
+  if limit > 60 then limit = 60 end
+  for i = 1, limit do
     local it = out[i]
     local c = Candidate('xiru_phrase', seg.start, seg._end, it.ph, it.com)
     c.preedit = it.pre

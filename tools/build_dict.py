@@ -446,8 +446,9 @@ def main():
         tone = int(code[-1])
         add_disp(ch, bare, py, tone)
     data = "\n".join(f"{k}|{v[0]}|{v[1]}" for k, v in sorted(disp.items()))
+    syls = sorted({code[:-1] for (ch, code) in list(entries.keys()) + list(ai_entries.keys())})
     template = TEMPLATE.read_text(encoding="utf-8")
-    lua = template.replace("@@DATA@@", data)
+    lua = template.replace("@@DATA@@", data).replace("@@SYLS@@", "|".join(syls))
     (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
 
     # 字頭讀音表（供 tools/build_reverse.py 生成普通話反查 Lua 資料）

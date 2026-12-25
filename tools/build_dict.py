@@ -416,6 +416,16 @@ def main():
     lua = template.replace("@@DATA@@", data)
     (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
 
+    # 字頭讀音表（供 tools/build_reverse.py 生成普通話反查 Lua 資料）
+    readings = defaultdict(list)
+    for (ch, code), (py, w) in entries.items():
+        readings[ch].append((w, py))
+    read_lines = ["漢字\t拼音\t權重"]
+    for ch in sorted(readings):
+        for w, py in sorted(readings[ch], key=lambda x: (-x[0], x[1])):
+            read_lines.append(f"{ch}\t{py}\t{w}")
+    (ROOT / "tools" / "readings.tsv").write_text("\n".join(read_lines) + "\n", encoding="utf-8")
+
     # 異體字對映表：西表原字 -> 規範繁體字（保留／轉換）
     norm_lines = ["西表原字\t規範繁體\t處理"]
     stats = collections.Counter()

@@ -3,7 +3,7 @@
 
 schema:
   schema_id: xiruermuzi
-  name: 明末汉语・西儒耳目资
+  name: 明末漢語・西儒耳目資
   version: "0.1.0"
   author:
     - 雪螢 SiqYin <siqyin@qq.com>（方案、詞庫）
@@ -24,9 +24,6 @@ schema:
 
     普通話拼音反查：以 x 起頭（x 在明末拼音中不作為聲母，空出專用），
     例如 xchun、xguo；候選註釋顯示對應的西儒耳目資讀音。
-
-dependencies:
-  - luna_pinyin
 
 switches:
   - name: ascii_mode
@@ -54,7 +51,7 @@ engine:
   segmentors:
     - ascii_segmentor
     - matcher
-    - affix_segmentor@luna_pinyin
+    - affix_segmentor@fancha
     - abc_segmentor
     - punct_segmentor
     - fallback_segmentor
@@ -62,11 +59,10 @@ engine:
     - punct_translator
     - script_translator
     - reverse_lookup_translator
-    - script_translator@luna_pinyin
+    - lua_translator@*xiru*fancha_translator
   filters:
     - simplifier
     - uniquifier
-    - reverse_lookup_filter@xiru_reverse_lookup
     - lua_filter@*xiru*preedit_filter
 
 speller:
@@ -83,23 +79,12 @@ translator:
   contextual_suggestions: false
 
 # 普通話拼音反查：x 起頭（明末拼音無 x 聲母，故以 x 為專用前綴）
-luna_pinyin:
-  tag: luna_pinyin
-  dictionary: luna_pinyin
+# 由 lua/xiru.lua 的 fancha_translator 查內嵌資料（lua/xiru_fancha.lua），
+# 不依賴外部 luna_pinyin 方案或額外詞典。
+fancha:
+  tag: fancha
   prefix: "x"
   tips: 〔普通話〕
-  preedit_format:
-    - xform/([nl])v/$1ü/
-    - xform/([nl])ue/$1üe/
-    - xform/([jqxy])v/$1u/
-
-# 反查結果顯示西儒耳目資讀音（由 lua/xiru.lua 改寫為正確寫法）
-xiru_reverse_lookup:
-  tags: [luna_pinyin]
-  overwrite_comment: true
-  dictionary: xiruermuzi
-  comment_format:
-    - xform/\s/ /
 
 punctuator:
   import_preset: default
@@ -110,4 +95,4 @@ key_binder:
 recognizer:
   import_preset: default
   patterns:
-    luna_pinyin: "^x[a-z']*$"
+    fancha: "^x[a-z']*$"

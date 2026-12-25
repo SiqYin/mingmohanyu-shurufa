@@ -31,7 +31,7 @@
 
 本方案は声母 21（ゼロ声母を含む）、韻母 62（舒声 45・入声 17）、声調五類を列挙します。原書の注音は声母字母と小韻（声調記号付き）からなり、IPA は UntPhesoca「AWs-343『西儒耳目資』音系」による転写、拼音は音節末の数字 1–5 で声調を示し、入声は韻尾 q を伴います。例：西 sī [si⁴⁴] si1、江 kiām [kjaŋ⁴⁴] giang1、國 kuĕ [kwɛʔ²³] guéq5、八 pă [paʔ²³] baq5。
 
-原表は『西儒耳目資·列音韻譜』で、10,453 字・14,480 条です。入力辞書の生成時には Rime 八股文（essay.txt）の字集に合わせて可能な限り正規の繁体字へ統一し、原表の 10,453 字はすべて収録して除外は行いません。うち 486 字を対応する規範繁体字へ変換し、標準字の対応がない異体字・生僻字 9,967 字は原字のまま収録しました。最終的な辞書は 10,173 字・14,290 条です（変換後に同一字・同一コードは統合）。原字と規範字の対応は tools/char_normalization.tsv にあります。
+原表は『西儒耳目資·列音韻譜』で、10,453 字・14,472 条です。入力辞書の生成時には Rime 八股文（essay.txt）の字集に合わせて可能な限り正規の繁体字へ統一し、原表の 10,453 字はすべて収録して除外は行いません。うち 486 字を対応する規範繁体字へ変換し、標準字の対応がない異体字・生僻字 9,967 字は原字のまま収録しました。最終的な辞書は 10,173 字・14,282 条です（変換後に同一字・同一コードは統合）。原字と規範字の対応は tools/char_normalization.tsv にあります。
 ---
 
 <a id="s2"></a>
@@ -178,12 +178,11 @@
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
-   - `sougouciku.dict.yaml`（既定で有効になる拡張辞書）
-   - `luna_pinyin.sogou.dict.yaml`（大型拡張辞書。既定では無効）
-   - `lua/xiru.lua`（`lua` サブディレクトリごと）
-2. Rime 組み込みの `luna_pinyin`（朙月拼音）辞書があることを確認します（普通話逆引きに使用）。
-3. Rime を再配置します（小狼毫：トレイアイコン右クリック →「重新部署」）。
-4. `F4` または方案メニューから「**明末汉语・西儒耳目资**」を選びます。
+   - `lua/xiru.lua`・`lua/xiru_fancha.lua`（`lua` サブディレクトリごと）
+   - （任意）`sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml`：拡張辞書。既定では無効です（第 6 節参照）。
+2. `luna_pinyin`（朙月拼音）などの外部方案は不要です。普通話逆引きデータは `lua/xiru_fancha.lua` に内蔵されています。
+3. Rime を再配置します（小狼毫：トレイアイコン右クリック →「重新部署」、同文 Trime：部署／再部署）。
+4. `F4` または方案メニューから「**明末漢語・西儒耳目資**」を選びます。
 
 > librime-lua 対応が必要です（主要な Rime フロントエンドには組み込まれています）。
 
@@ -238,7 +237,7 @@
 - `chu` と入力し、既定候補が「除」（`chû2`）なら **`chû`**、「鋤」（`chu2`）なら **`chu`**。
 - `zhuen` と入力し、既定候補が「磚」（`zhuén1`）なら **`zhuén`**。
 
-実装は `lua/xiru.lua`（`lua_filter@*xiru*preedit_filter`）にあります。「漢字＋字母コード → 正しい表記」の対応表で候補の preedit とコメントを書き換え、候補順や逆引きには影響しません。
+実装は `lua/xiru.lua`（`lua_filter@*xiru*preedit_filter`）にあります。「漢字＋字母コード → 正しい表記」の対応表で候補の preedit とコメントを書き換え、候補順には影響しません。普通話逆引きは同じファイルの `fancha_translator`（`lua_translator@*xiru*fancha_translator`）が `lua/xiru_fancha.lua` の内蔵データを読んで処理します。
 
 ---
 
@@ -248,7 +247,7 @@
 
 辞書の字頭は整理した規範的な伝統字形です。**既定では繁体字で出力**し、方案の切替で「简体」にすると Rime の simplifier により簡体字で出力します。原表の異体字（羣・畱・甎・脣・䘏・賉・擡 など）は日常利用のため現代の通行字形（群・留・磚・唇・恤・抬）に統一しました。原表の異体字形と全読音は[字音検索サイト](https://github.com/SiqYin/xiruermuzi-ziyin)で確認できます。
 
-**拡張辞書**：主辞書 `xiruermuzi.dict.yaml` は `sougouciku` を既定で読み込みます。大型辞書 `luna_pinyin.sogou`（約 16 MB）も `import_tables` に記載していますが、その行は既定で `#` によりコメントアウトされています。使用する場合は `xiruermuzi.dict.yaml` の `# - luna_pinyin.sogou` 行頭の `#` を削除して再配置してください。辞書が大きいため、初回のビルドと読み込みには時間がかかります。
+**拡張辞書**：`sougouciku` と大型辞書 `luna_pinyin.sogou`（約 16 MB）はリポジトリに残していますが、`xiruermuzi.dict.yaml` の `import_tables` では**どちらも既定で `#` によりコメントアウトされ、配置に含まれません**。これらの辞書には本方案の字頭にない簡体字語条が大量に含まれ、有効にすると配置時に Encode failure やログが大量発生し、モバイル（特に同文 Trime）では配置が止まったり入力方式がクラッシュしたりします。安定のため既定では無効にしています。どうしても使う場合は該当行の先頭の `#` を削除して再配置し、所要時間と安定性をご自身で判断してください。通常の入力には不要です。
 
 ---
 
@@ -259,10 +258,10 @@
 西儒拼音方案には `x` 声母がないため、`x` キーを普通話拼音の逆引き接頭辞に使います。
 
 - `x` の後に普通話拼音を入力（`xguo`・`xchun`・`xjiang` など）。候補のコメントに対応する西儒耳目資の読音が表示されます（國 → `guéq`、唇 → `chûn`）。
-- 逆引きは Rime 組み込みの `luna_pinyin` 辞書を使用します。選択と出力は通常どおりです。
+- 逆引きデータは `lua/xiru_fancha.lua` に内蔵され、`lua/xiru.lua` の `fancha_translator` が直接候補を生成します。**外部の `luna_pinyin` などの方案には依存しません**。選択と出力は通常どおりです。
 - 例：`xguo` → 國（コメント guéq）・過（guo）・郭（guoq）など、`xchun` → 春・唇・純（コメント chûn）など。
 
-> 普通話拼音では従来どおり `v` を ü の代わりに使えます（`xv` など）。
+> 普通話拼音では ü を `v` で入力します（`xnv` 女、`xlv` 旅 など）。Rime の慣例どおりです。
 
 ---
 
@@ -273,18 +272,21 @@
 ```text
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 接頭辞の普通話逆引き・簡繁切替・lua preedit）
-├── xiruermuzi.dict.yaml          主辞書（字音表を読み込み）
-├── xiruermuzi.word.dict.yaml     単字字音表（10,173 字・14,290 条。コードは変体字母を折合した拼音＋声調数字）
-├── sougouciku.dict.yaml          拡張辞書（既定で有効）
-├── luna_pinyin.sogou.dict.yaml   大型拡張辞書（約 16 MB、既定では # でコメントアウト）
+├── xiruermuzi.dict.yaml          主辞書（字音表を読み込み。拡張辞書は既定でコメントアウト）
+├── xiruermuzi.word.dict.yaml     単字字音表（10,173 字・14,282 条。コードは変体字母を折合した拼音＋声調数字）
+├── sougouciku.dict.yaml          拡張辞書（既定で # コメントアウト、配置に含まれない）
+├── luna_pinyin.sogou.dict.yaml   大型拡張辞書（約 16 MB、既定で # コメントアウト、配置に含まれない）
 ├── images/                       4言語の例図（概要、表記規則）
 ├── lua/
-│   └── xiru.lua                  preedit と候補コメントの書き換え（表記対応表つき）
+│   ├── xiru.lua                  preedit フィルタ + 普通話逆引き（fancha_translator）
+│   └── xiru_fancha.lua           普通話逆引きの内蔵データ（普通話音節 → 漢字／西儒読音）
 ├── tools/
 │   ├── source.tsv                原表＋Unt 転写（1,522 行）
-│   ├── build_dict.py             辞書と lua/xiru.lua を生成（Rime 八股文標準の繁体字に統一）
+│   ├── build_dict.py             辞書・lua/xiru.lua・readings.tsv を生成（Rime 八股文標準の繁体字に統一）
+│   ├── build_reverse.py          lua/xiru_fancha.lua（普通話逆引き内蔵データ）を生成
+│   ├── readings.tsv              字頭ごとの西儒読音表（build_reverse.py の入力）
 │   ├── char_normalization.tsv    原表の字 → 規範繁体字（保持／変換）
-│   └── xiru_filter_template.lua  Lua フィルタのテンプレート
+│   └── xiru_filter_template.lua  Lua テンプレート（preedit フィルタ + 逆引き）
 ├── README.md                     简体中文（既定）
 ├── README.zh-Hant.md             繁體中文
 ├── README.en.md                  English

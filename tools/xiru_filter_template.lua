@@ -139,4 +139,39 @@ function M.preedit_filter(input, env)
   end
 end
 
+-- 普通話拼音反查（x 前綴）：資料內嵌於 lua/xiru_fancha.lua，按需載入
+local FANCHA = nil
+local function fancha_map()
+  if FANCHA then return FANCHA end
+  FANCHA = {}
+  local ok, data = pcall(require, 'xiru_fancha')
+  if not ok or type(data) ~= 'string' then return FANCHA end
+  for line in data:gmatch('[^\n]+') do
+    local code, ch, w, comment = line:match('^([^|]+)|([^|]+)|([^|]+)|(.*)$')
+    if code and ch then
+      local list = FANCHA[code]
+      if not list then list = {}; FANCHA[code] = list end
+      list[#list + 1] = { ch = ch, w = tonumber(w) or 0, comment = comment or '' }
+    end
+  end
+  for _, list in pairs(FANCHA) do
+    table.sort(list, function(a, b)
+      if a.w ~= b.w then return a.w > b.w end
+      return a.ch < b.ch
+    end)
+  end
+  return FANCHA
+end
+
+function M.fancha_translator(input, seg, env)
+  if not seg or not seg.has_tag or not seg:has_tag('fancha') then return end
+  local suffix = (input or ''):lower():gsub("'", ''):gsub('^x', '')
+  if suffix == '' then return end
+  local list = fancha_map()[suffix]
+  if not list then return end
+  for _, item in ipairs(list) do
+    yield(Candidate('xiru_fancha', seg.start, seg._end, item.ch, item.comment))
+  end
+end
+
 return M

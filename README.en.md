@@ -31,7 +31,7 @@ The *Xiru Ermuzi* (西儒耳目資) is a late-Ming phonological work compiled by
 
 The scheme lists 21 initials (including the zero initial), 62 finals (45 open-syllable, 17 entering-tone) and five tones. Source readings consist of an initial letter plus a final (with tone mark); IPA follows UntPhesoca, “AWs-343 Xiru Ermuzi phonology”; pinyin marks the tone with digits 1–5 at the end of the syllable, and entering-tone syllables also take the coda q. Examples: 西 sī [si⁴⁴] si1; 江 kiām [kjaŋ⁴⁴] giang1; 國 kuĕ [kwɛʔ²³] guéq5; 八 pă [paʔ²³] baq5.
 
-The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,480 readings. When building the input dictionary, characters are normalised to the standard traditional set of Rime's essay.txt (八股文) where possible: all 10,453 source characters are retained and none are omitted; 486 are converted to their standard traditional counterparts, while 9,967 variant or rare characters without a standard counterpart are kept as-is. The final dictionary contains 10,173 characters and 14,290 readings (identical character-code pairs are merged after conversion); the mapping is in tools/char_normalization.tsv.
+The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,472 readings. When building the input dictionary, characters are normalised to the standard traditional set of Rime's essay.txt (八股文) where possible: all 10,453 source characters are retained and none are omitted; 486 are converted to their standard traditional counterparts, while 9,967 variant or rare characters without a standard counterpart are kept as-is. The final dictionary contains 10,173 characters and 14,282 readings (identical character-code pairs are merged after conversion); the mapping is in tools/char_normalization.tsv.
 ---
 
 <a id="s2"></a>
@@ -178,12 +178,11 @@ This is a Rime input method schema for Weasel, Squirrel, Trime, fcitx-rime and o
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
-   - `sougouciku.dict.yaml` (extension dictionary, enabled by default)
-   - `luna_pinyin.sogou.dict.yaml` (large extension dictionary, disabled by default)
-   - `lua/xiru.lua` (keep the `lua` subdirectory)
-2. Make sure the built-in `luna_pinyin` dictionary is available (it is needed for Mandarin reverse lookup).
-3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”).
-4. Switch schema with `F4` or choose **明末汉语・西儒耳目资** in the schema menu.
+   - `lua/xiru.lua`, `lua/xiru_fancha.lua` (keep the `lua` subdirectory)
+   - (optional) `sougouciku.dict.yaml`, `luna_pinyin.sogou.dict.yaml`: extension dictionaries, disabled by default (see section 6).
+2. No external `luna_pinyin` (or any other schema) is required: the Mandarin reverse-lookup data is bundled in `lua/xiru_fancha.lua`.
+3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”; Trime: deploy/redeploy).
+4. Switch schema with `F4` or choose **明末漢語・西儒耳目資** in the schema menu.
 
 > The schema requires librime-lua support (included in mainstream Rime frontends).
 
@@ -238,7 +237,7 @@ When you type a string, the preedit is not a raw echo of the keys: it shows **th
 - Type `chu`; if the default candidate is 除 (`chû2`), it shows **`chû`**; if it is 鋤 (`chu2`), it shows **`chu`**.
 - Type `zhuen`; if the default candidate is 磚 (`zhuén1`), it shows **`zhuén`**.
 
-This is implemented in `lua/xiru.lua` (`lua_filter@*xiru*preedit_filter`): a map from “character + letter code” to the proper spelling rewrites the candidate's preedit and comment without changing ranking or reverse lookup.
+This is implemented in `lua/xiru.lua` (`lua_filter@*xiru*preedit_filter`): a map from “character + letter code” to the proper spelling rewrites the candidate's preedit and comment without changing ranking. Mandarin reverse lookup is handled by `fancha_translator` (`lua_translator@*xiru*fancha_translator`) in the same file, reading the bundled data in `lua/xiru_fancha.lua`.
 
 ---
 
@@ -248,7 +247,7 @@ This is implemented in `lua/xiru.lua` (`lua_filter@*xiru*preedit_filter`): a map
 
 Dictionary head characters are standardised traditional forms. **Traditional output is the default**; switch the schema option to 简体 to convert output to simplified characters with Rime's simplifier. Variant glyphs in the source (羣, 畱, 甎, 脣, 䘏, 賉, 擡, etc.) have been normalised to modern standard characters (群, 留, 磚, 唇, 恤, 抬) for everyday use. The original variants and all readings can be looked up on the [character lookup site](https://github.com/SiqYin/xiruermuzi-ziyin).
 
-**Extension dictionaries**: the main dictionary `xiruermuzi.dict.yaml` imports `sougouciku` by default. The large dictionary `luna_pinyin.sogou` (about 16 MB) is also listed in `import_tables`, but its line is commented out with `#`. To use it, delete the leading `#` from `# - luna_pinyin.sogou` in `xiruermuzi.dict.yaml` and redeploy; the first build and load take longer because of its size.
+**Extension dictionaries**: `sougouciku` and the large `luna_pinyin.sogou` (about 16 MB) are kept in the repository, but **both are commented out with `#` in `import_tables` of `xiruermuzi.dict.yaml` and are not deployed by default**. They contain many simplified-word entries whose characters are not in this scheme's headword set; enabling them floods deployment with Encode failures and log output and can make mobile frontends (especially Trime) hang during deployment or even crash. They are therefore disabled by default for stability. If you really need them, remove the leading `#` from the relevant line and redeploy at your own discretion regarding build time and stability; ordinary typing does not need them.
 
 ---
 
@@ -259,10 +258,10 @@ Dictionary head characters are standardised traditional forms. **Traditional out
 The scheme has no initial `x`, so the `x` key is free and serves as the prefix for Mandarin pinyin reverse lookup:
 
 - Type `x` followed by Hanyu Pinyin, e.g. `xguo`, `xchun`, `xjiang`; candidates come from the Mandarin dictionary and their comments show the corresponding Xiru Ermuzi reading (國 → `guéq`, 唇 → `chûn`).
-- Reverse lookup relies on Rime's built-in `luna_pinyin` dictionary; selection and output work as usual.
+- The reverse-lookup data is bundled in `lua/xiru_fancha.lua` and candidates are produced directly by `fancha_translator` in `lua/xiru.lua`, with **no dependency on an external `luna_pinyin` or any other schema**; selection and output work as usual.
 - Examples: `xguo` → 國 (comment guéq), 過 (guo), 郭 (guoq), etc.; `xchun` → 春, 唇, 純 (comment chûn), etc.
 
-> In Mandarin pinyin, `v` may still be used for ü (e.g. `xv`), as usual in Rime.
+> In Mandarin pinyin, ü is entered as `v` (e.g. `xnv` for 女, `xlv` for 旅), as usual in Rime.
 
 ---
 
@@ -273,18 +272,21 @@ The scheme has no initial `x`, so the `x` key is free and serves as the prefix f
 ```text
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime schema (x-prefix Mandarin lookup, simplified/traditional, lua preedit)
-├── xiruermuzi.dict.yaml          main dictionary (imports the reading table)
-├── xiruermuzi.word.dict.yaml     character readings (10,173 characters, 14,290 entries; code = folded pinyin + tone digit)
-├── sougouciku.dict.yaml          extension dictionary (enabled by default)
-├── luna_pinyin.sogou.dict.yaml   large extension dictionary (~16 MB, commented out by default)
+├── xiruermuzi.dict.yaml          main dictionary (imports the reading table; extension dictionaries commented out)
+├── xiruermuzi.word.dict.yaml     character readings (10,173 characters, 14,282 entries; code = folded pinyin + tone digit)
+├── sougouciku.dict.yaml          extension dictionary (commented out by default, not deployed)
+├── luna_pinyin.sogou.dict.yaml   large extension dictionary (~16 MB, commented out by default, not deployed)
 ├── images/                       localized figures (overview, spelling rules)
 ├── lua/
-│   └── xiru.lua                  preedit and comment rewriting (with spelling map)
+│   ├── xiru.lua                  preedit filter + Mandarin reverse lookup (fancha_translator)
+│   └── xiru_fancha.lua           bundled Mandarin reverse-lookup data (Mandarin syllable → character / Xiru reading)
 ├── tools/
 │   ├── source.tsv                source table + Unt transcription (1,522 rows)
-│   ├── build_dict.py             builds dictionaries and lua/xiru.lua (normalised to the Rime essay.txt standard)
+│   ├── build_dict.py             builds dictionaries, lua/xiru.lua and readings.tsv (normalised to the Rime essay.txt standard)
+│   ├── build_reverse.py          builds lua/xiru_fancha.lua (bundled Mandarin reverse-lookup data)
+│   ├── readings.tsv              Xiru reading table per character (input to build_reverse.py)
 │   ├── char_normalization.tsv    source character → standard traditional character (kept / mapped)
-│   └── xiru_filter_template.lua  Lua filter template
+│   └── xiru_filter_template.lua  Lua template (preedit filter + reverse lookup)
 ├── README.md                     Simplified Chinese (default)
 ├── README.zh-Hant.md             Traditional Chinese
 ├── README.en.md                  English

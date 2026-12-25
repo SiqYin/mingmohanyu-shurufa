@@ -217,7 +217,7 @@ use_preset_vocabulary: true
 䀣	maq5	500
 䀶	liang4	500
 䀸	zhi4	500
-䀽	yen4	500
+䀽	yen2	500
 䁁	liang4	500
 䁆	ngan3	500
 䁑	sheq5	500
@@ -271,8 +271,8 @@ use_preset_vocabulary: true
 䉭	lieq5	500
 䉳	sien1	500
 䉳	sien3	500
-䉷	nien4	500
-䉷	yen4	500
+䉷	nien2	500
+䉷	yen2	500
 䋊	zhing1	500
 䋐	yueq5	500
 䋙	yl3	490
@@ -578,7 +578,7 @@ use_preset_vocabulary: true
 乳	ru3	100000
 乳	ru4	100000
 乾	gan1	99990
-乾	kien4	99990
+乾	kien2	99990
 乿	zhi4	500
 亂	luon4	99990
 了	liau3	100000
@@ -698,7 +698,7 @@ use_preset_vocabulary: true
 伾	puei1	500
 伾	puei3	500
 佃	dien4	100000
-佃	tien4	100000
+佃	tien2	100000
 佅	mai4	500
 但	dan3	100000
 但	dan4	100000
@@ -791,7 +791,7 @@ use_preset_vocabulary: true
 侹	ting4	500
 侻	toq5	500
 便	bien4	100000
-便	pien4	100000
+便	pien2	100000
 俁	yu3	19990
 係	hi4	99990
 促	cuq5	100000
@@ -1042,10 +1042,8 @@ use_preset_vocabulary: true
 儀	yi2	99990
 儂	nung2	19990
 儃	chen2	500
-儃	chen4	500
 儃	dan4	500
 儃	shen2	500
-儃	shen4	500
 儃	tan3	500
 億	yiq5	99990
 儆	ging3	20000
@@ -1217,7 +1215,7 @@ use_preset_vocabulary: true
 出	chui4	100000
 出	chuq5	100000
 函	han2	100000
-函	hien4	100000
+函	hien2	100000
 刀	dau1	100000
 刀	diau1	100000
 刁	diau1	100000
@@ -1275,7 +1273,7 @@ use_preset_vocabulary: true
 削	sioq5	100000
 剋	keq5	99990
 剌	laq5	20000
-前	cien4	100000
+前	cien2	100000
 前	zien3	100000
 剎	chaq5	99990
 剒	coq5	500
@@ -1691,7 +1689,7 @@ use_preset_vocabulary: true
 咮	zhu1	500
 咮	zhu4	500
 咷	tau2	500
-咸	hien4	100000
+咸	hien2	100000
 咺	hyuen1	500
 咺	hyuen3	500
 咻	hieu1	20000
@@ -1822,9 +1820,9 @@ use_preset_vocabulary: true
 喣	hyu3	500
 喤	huang2	500
 喤	hung2	500
-喦	nien4	500
+喦	nien2	500
 喦	nieq5	500
-喦	yen4	500
+喦	yen2	500
 喧	hyuen1	100000
 喨	liang4	500
 喪	sang1	99990
@@ -1832,7 +1830,6 @@ use_preset_vocabulary: true
 喬	kiau2	99990
 喭	ngan4	500
 單	chen2	99990
-單	chen4	99990
 單	dan1	99990
 單	shen2	99990
 單	shen3	99990
@@ -1857,7 +1854,7 @@ use_preset_vocabulary: true
 嗒	taq5	20000
 嗓	sang3	100000
 嗔	chin1	20000
-嗔	tien4	20000
+嗔	tien2	20000
 嗗	waq5	500
 嗚	wu4	99990
 嗛	kien3	500
@@ -1913,8 +1910,10 @@ use_preset_vocabulary: true
 噒	lin4	500
 噓	hyu1	99990
 噓	hyu4	99990
+噞	nien2	500
 噞	nien3	500
 噞	nien4	500
+噞	yen2	500
 噞	yen3	500
 噞	yen4	500
 噢	yu3	20000
@@ -1955,8 +1954,8 @@ use_preset_vocabulary: true
 嚮	hiang4	99990
 嚲	do3	490
 嚳	kuq5	19990
-嚴	nien4	99990
-嚴	yen4	99990
+嚴	nien2	99990
+嚴	yen2	99990
 嚶	ying1	19990
 嚻	hiau1	500
 嚼	zioq5	100000
@@ -2079,10 +2078,9 @@ use_preset_vocabulary: true
 城	ching2	100000
 城	shing2	100000
 埏	chen2	20000
-埏	chen4	20000
 埏	shen1	20000
 埏	shen2	20000
-埏	shen4	20000
+埏	yen2	20000
 埏	yen4	20000
 埒	lieq5	20000
 埒	lyuq5	20000
@@ -2257,8 +2255,8 @@ use_preset_vocabulary: true
 壞	huai4	99990
 壟	lung3	99990
 壤	rang3	100000
-壧	nien4	500
-壧	yen4	500
+壧	nien2	500
+壧	yen2	500
 壩	ba4	99990
 士	shi4	100000
 士	sy3	100000
@@ -2349,7 +2347,7 @@ use_preset_vocabulary: true
 奡	ngau4	500
 奢	she1	100000
 奧	ngau4	99990
-奩	lien4	19990
+奩	lien2	19990
 奪	doq5	99990
 奪	dui4	99990
 奫	yun1	500
@@ -2374,8 +2372,8 @@ use_preset_vocabulary: true
 妄	vang4	100000
 妊	rin2	100000
 妊	rin4	100000
-妍	nien4	20000
-妍	yen4	20000
+妍	nien2	20000
+妍	yen2	20000
 妎	hai4	500
 妎	hi4	500
 妒	du4	100000
@@ -2518,7 +2516,7 @@ use_preset_vocabulary: true
 婼	choq5	500
 婾	teu1	500
 婿	si4	100000
-媊	cien4	500
+媊	cien2	500
 媌	mau2	500
 媒	muei2	100000
 媒	muei4	100000
@@ -2557,7 +2555,7 @@ use_preset_vocabulary: true
 嫉	ziq5	100000
 嫋	niau3	19990
 嫋	roq5	19990
-嫌	hien4	100000
+嫌	hien2	100000
 嫕	yi4	500
 嫖	biau4	20000
 嫗	yu3	19990
@@ -2576,7 +2574,7 @@ use_preset_vocabulary: true
 嫳	pieq5	500
 嫵	vu3	19990
 嫷	to3	500
-嫻	hien4	19990
+嫻	hien2	19990
 嫽	liau4	500
 嫿	hueq5	490
 嬅	hua4	500
@@ -2586,10 +2584,8 @@ use_preset_vocabulary: true
 嬉	hi1	20000
 嬉	hi4	20000
 嬋	chen2	19990
-嬋	chen4	19990
 嬋	daq5	19990
 嬋	shen2	19990
-嬋	shen4	19990
 嬌	giau1	99990
 嬔	fan4	500
 嬖	bi4	20000
@@ -2942,7 +2938,7 @@ use_preset_vocabulary: true
 嵫	zy1	20000
 嵬	nguei2	20000
 嵬	nguei3	20000
-嵮	tien4	500
+嵮	tien2	500
 嵯	chi1	20000
 嵯	co1	20000
 嵯	cy1	20000
@@ -3011,16 +3007,16 @@ use_preset_vocabulary: true
 巑	cuon2	500
 巒	luon2	99990
 巔	dien1	19990
-巖	nien4	99990
-巖	yen4	99990
-巗	nien4	500
-巗	yen4	500
+巖	nien2	99990
+巖	yen2	99990
+巗	nien2	500
+巗	yen2	500
 巘	nien3	490
 巘	yen3	490
 川	chuen1	100000
 州	zheu1	100000
 巡	syun2	100000
-巡	yen4	100000
+巡	yen2	100000
 巢	chau2	100000
 巢	ziau3	100000
 工	gung1	100000
@@ -3059,7 +3055,7 @@ use_preset_vocabulary: true
 帖	tieq5	100000
 帗	fueq5	500
 帗	fuq5	500
-帘	lien4	100000
+帘	lien2	100000
 帙	zheq5	20000
 帚	zheu3	100000
 帛	beq5	100000
@@ -3126,9 +3122,9 @@ use_preset_vocabulary: true
 幱	lan2	500
 干	gan1	100000
 平	bing4	100000
-平	pien4	100000
+平	pien2	100000
 平	ping2	100000
-年	nien4	100000
+年	nien2	100000
 并	bing1	100000
 幸	hing3	100000
 幹	gan4	99990
@@ -3188,7 +3184,7 @@ use_preset_vocabulary: true
 廆	huei3	500
 廇	lieu4	500
 廈	hia3	99990
-廉	lien4	100000
+廉	lien2	100000
 廊	lang2	100000
 廋	seu1	500
 廌	zhai3	500
@@ -3202,7 +3198,6 @@ use_preset_vocabulary: true
 廙	yi4	500
 廙	yiq5	500
 廛	chen2	20000
-廛	chen4	20000
 廝	sy1	19990
 廞	hin1	490
 廟	miau4	99990
@@ -3225,6 +3220,7 @@ use_preset_vocabulary: true
 廯	sien1	500
 廱	yung1	500
 廳	ting1	99990
+延	yen2	100000
 延	yen4	100000
 廷	ding4	100000
 廷	ting2	100000
@@ -3262,7 +3258,7 @@ use_preset_vocabulary: true
 弢	tau1	500
 弣	fu3	500
 弤	di3	500
-弦	hien4	100000
+弦	hien2	100000
 弧	hu2	100000
 弨	chau1	500
 弩	nu3	20000
@@ -3507,7 +3503,7 @@ use_preset_vocabulary: true
 恪	koq5	20000
 恫	dung4	100000
 恫	tung1	100000
-恬	tien4	100000
+恬	tien2	100000
 恭	gung1	100000
 息	siq5	100000
 恰	kiaq5	100000
@@ -3579,7 +3575,7 @@ use_preset_vocabulary: true
 惓	kyuen2	500
 惔	dan3	500
 惔	tan2	500
-惔	yen4	500
+惔	yen2	500
 惕	tiq5	100000
 惘	vang3	20000
 惙	zhueq5	500
@@ -3740,7 +3736,7 @@ use_preset_vocabulary: true
 憋	pieq5	100000
 憍	giau1	500
 憎	zeng1	100000
-憐	lien4	99990
+憐	lien2	99990
 憐	ling2	99990
 憑	bing4	99990
 憑	ping2	99990
@@ -3763,7 +3759,7 @@ use_preset_vocabulary: true
 憧	zhuang4	20000
 憨	han1	100000
 憩	ki4	20000
-憪	hien4	500
+憪	hien2	500
 憫	min3	99990
 憬	giung3	20000
 憭	liau3	500
@@ -3976,7 +3972,7 @@ use_preset_vocabulary: true
 拍	boq5	100000
 拍	peq5	100000
 拏	nu2	500
-拑	kien4	500
+拑	kien2	500
 拒	gyu3	100000
 拓	toq5	100000
 拔	baq5	100000
@@ -4202,7 +4198,7 @@ use_preset_vocabulary: true
 援	yuen2	100000
 援	yuen4	100000
 揵	gien3	500
-揵	kien4	500
+揵	kien2	500
 搉	gioq5	500
 搉	kioq5	500
 搊	ceu1	500
@@ -4306,10 +4302,8 @@ use_preset_vocabulary: true
 撠	giq5	500
 撢	yin2	500
 撣	chen2	99990
-撣	chen4	99990
 撣	dan4	99990
 撣	shen2	99990
-撣	shen4	99990
 撤	cheq5	100000
 撥	boq5	99990
 撦	che3	500
@@ -5178,7 +5172,7 @@ use_preset_vocabulary: true
 楥	yuen2	500
 楦	hyuen4	20000
 楨	zhing1	19990
-楩	pien4	500
+楩	pien2	500
 楫	ziq5	20000
 楬	gieq5	500
 楬	kiaq5	500
@@ -5318,6 +5312,7 @@ use_preset_vocabulary: true
 樺	zen1	19990
 樺	zhin1	19990
 樾	yueq5	20000
+樿	shen2	490
 樿	shen4	490
 樿	zhen3	490
 橀	hi1	500
@@ -5389,7 +5384,7 @@ use_preset_vocabulary: true
 檿	yen3	500
 櫂	zhau4	500
 櫄	chun1	500
-櫋	mien4	500
+櫋	mien2	500
 櫍	zheq5	490
 櫎	huang3	500
 櫐	lui3	500
@@ -5481,6 +5476,7 @@ use_preset_vocabulary: true
 歘	hiuq5	500
 歙	hiq5	20000
 歙	sheq5	20000
+歛	lien2	500
 歛	lien4	500
 歜	can3	500
 歜	chuq5	500
@@ -5724,7 +5720,7 @@ use_preset_vocabulary: true
 沾	chen4	100000
 沾	tien1	100000
 沾	tieq5	100000
-沿	yen4	100000
+沿	yen2	100000
 沿	yuen2	100000
 況	huang4	99990
 泂	hiung3	500
@@ -5862,7 +5858,7 @@ use_preset_vocabulary: true
 涌	yung3	100000
 涍	hiau1	500
 涎	dien4	100000
-涎	sien4	100000
+涎	sien2	100000
 涑	seu1	20000
 涑	seu4	20000
 涑	suq5	20000
@@ -6088,7 +6084,7 @@ use_preset_vocabulary: true
 滅	hyueq5	99990
 滅	mieq5	99990
 滇	dien1	100000
-滇	tien4	100000
+滇	tien2	100000
 滈	hioq5	500
 滉	huang3	500
 滋	zy1	100000
@@ -6148,7 +6144,7 @@ use_preset_vocabulary: true
 漚	ngeu4	99990
 漠	moq5	100000
 漢	han4	99990
-漣	lien4	99990
+漣	lien2	99990
 漦	li2	500
 漦	shi2	500
 漩	syuen2	20000
@@ -6175,7 +6171,7 @@ use_preset_vocabulary: true
 漷	kuoq5	500
 漸	can1	99990
 漸	chan1	99990
-漸	cien4	99990
+漸	cien2	99990
 漸	zhan3	99990
 漸	zien1	99990
 漸	zien3	99990
@@ -6275,10 +6271,8 @@ use_preset_vocabulary: true
 澳	yiuq5	100000
 澴	huan2	500
 澶	chen2	20000
-澶	chen4	20000
 澶	dan4	20000
 澶	shen2	20000
-澶	shen4	20000
 澹	dan3	20000
 澹	dan4	20000
 澹	tan2	20000
@@ -6287,7 +6281,7 @@ use_preset_vocabulary: true
 澿	gin4	500
 激	giq5	100000
 濁	zhoq5	99990
-濂	lien4	20000
+濂	lien2	20000
 濃	nung2	99990
 濄	go1	490
 濄	guo1	490
@@ -6354,7 +6348,6 @@ use_preset_vocabulary: true
 瀋	chin3	99990
 瀌	biau1	500
 瀍	chen2	500
-瀍	chen4	500
 瀏	lieu2	19990
 瀏	lieu3	19990
 瀏	lieu4	19990
@@ -6434,8 +6427,8 @@ use_preset_vocabulary: true
 災	zai1	99990
 炅	giung3	20000
 炊	chui1	100000
-炎	nien4	100000
-炎	yen4	100000
+炎	nien2	100000
+炎	yen2	100000
 炒	chau3	100000
 炕	kang4	100000
 炘	hin1	500
@@ -6473,7 +6466,7 @@ use_preset_vocabulary: true
 烽	fung1	100000
 焄	hyun1	500
 焉	yen1	100000
-焉	yen4	100000
+焉	yen2	100000
 焌	cuq5	500
 焌	cyuq5	500
 焌	zun4	500
@@ -6540,7 +6533,7 @@ use_preset_vocabulary: true
 熊	hiung2	100000
 熏	hyun1	100000
 熏	hyun4	100000
-熑	lien4	500
+熑	lien2	500
 熒	ying2	99990
 熒	yung2	99990
 熙	hi1	100000
@@ -6588,7 +6581,7 @@ use_preset_vocabulary: true
 燕	yen1	100000
 燕	yen4	100000
 燖	cin2	490
-燖	sien4	490
+燖	sien2	490
 燖	sin2	490
 營	ying2	99990
 營	yung2	99990
@@ -6698,7 +6691,7 @@ use_preset_vocabulary: true
 犉	ruen2	500
 犉	run2	500
 犍	gien1	20000
-犍	kien4	20000
+犍	kien2	20000
 犎	fung1	500
 犒	kau4	20000
 犕	bi4	500
@@ -6811,6 +6804,7 @@ use_preset_vocabulary: true
 獩	wei4	500
 獪	guai4	19990
 獪	guei4	19990
+獫	lien2	19990
 獫	lien4	19990
 獬	hiai3	20000
 獬	zhai3	20000
@@ -7097,14 +7091,16 @@ use_preset_vocabulary: true
 甔	dan4	500
 甕	wung4	99990
 甕	yung1	99990
+甗	nien2	500
 甗	nien3	500
 甗	nien4	500
+甗	yen2	500
 甗	yen3	500
 甗	yen4	500
 甘	gan1	100000
 甚	shin3	100000
 甚	shin4	100000
-甜	tien4	100000
+甜	tien2	100000
 甝	han2	500
 生	seng1	100000
 生	seng4	100000
@@ -7117,7 +7113,7 @@ use_preset_vocabulary: true
 甫	fu3	100000
 甬	yung3	20000
 甯	ning4	20000
-田	tien4	100000
+田	tien2	100000
 由	yeu2	100000
 甲	giaq5	100000
 申	shin1	100000
@@ -7130,7 +7126,7 @@ use_preset_vocabulary: true
 畀	bi4	20000
 畇	yun2	500
 畈	fan4	20000
-畋	tien4	20000
+畋	tien2	20000
 界	giai4	100000
 畎	gyuen3	20000
 畏	nguei1	100000
@@ -7295,7 +7291,7 @@ use_preset_vocabulary: true
 癉	dan4	19990
 癉	do3	19990
 癉	do4	19990
-癎	hien4	500
+癎	hien2	500
 癏	guan1	500
 癑	nung3	500
 癖	piq5	20000
@@ -7442,7 +7438,7 @@ use_preset_vocabulary: true
 眜	moq5	500
 眝	zhu3	500
 真	zhin1	100000
-眠	mien4	100000
+眠	mien2	100000
 眡	shi4	500
 眢	won1	20000
 眢	yuen1	20000
@@ -7452,7 +7448,7 @@ use_preset_vocabulary: true
 眥	zi4	19990
 眥	zy4	19990
 眨	zaq5	100000
-眩	hien4	100000
+眩	hien2	100000
 眩	hyuen2	100000
 眩	hyuen4	100000
 眭	hi2	20000
@@ -7557,7 +7553,7 @@ use_preset_vocabulary: true
 瞳	tung2	100000
 瞶	guei4	490
 瞶	huei4	490
-瞷	hien4	500
+瞷	hien2	500
 瞻	zhen1	100000
 瞼	gien3	19990
 瞽	gu3	20000
@@ -7568,7 +7564,7 @@ use_preset_vocabulary: true
 矇	mung3	99990
 矍	gioq5	20000
 矎	hiung4	500
-矏	mien4	500
+矏	mien2	500
 矐	hoq5	500
 矑	lu2	500
 矓	lung3	490
@@ -7611,8 +7607,8 @@ use_preset_vocabulary: true
 砊	kang4	500
 砌	ci4	100000
 砑	ya4	20000
-研	nien4	100000
-研	yen4	100000
+研	nien2	100000
+研	yen2	100000
 砠	zyu1	500
 砢	lo3	500
 砥	zhi1	20000
@@ -7662,8 +7658,8 @@ use_preset_vocabulary: true
 碗	won3	100000
 碝	ruen2	500
 碝	ruen3	500
-碞	nien4	500
-碞	yen4	500
+碞	nien2	500
+碞	yen2	500
 碞	yin2	500
 碣	gi4	20000
 碣	gieq5	20000
@@ -7689,9 +7685,9 @@ use_preset_vocabulary: true
 磊	lui3	100000
 磋	co1	100000
 磋	co4	100000
-磌	tien4	500
+磌	tien2	500
 磍	hiaq5	500
-磏	lien4	500
+磏	lien2	500
 磐	puon2	100000
 磑	nguei4	490
 磓	dui1	500
@@ -7837,7 +7833,6 @@ use_preset_vocabulary: true
 禨	gi1	500
 禨	gi4	500
 禪	chen2	19990
-禪	chen4	19990
 禪	shen2	19990
 禪	shen4	19990
 禪	zhen4	19990
@@ -8138,7 +8133,7 @@ use_preset_vocabulary: true
 筳	ting2	500
 筴	giaq5	490
 筴	gieq5	490
-筵	yen4	20000
+筵	yen2	20000
 箄	bi1	500
 箄	bi3	500
 箄	bi4	500
@@ -8160,7 +8155,7 @@ use_preset_vocabulary: true
 箙	fuq5	500
 箛	gu1	500
 箜	kung1	20000
-箝	kien4	20000
+箝	kien2	20000
 箠	zhui3	500
 管	guon3	100000
 箭	zien4	100000
@@ -8249,12 +8244,12 @@ use_preset_vocabulary: true
 簬	lu4	500
 簶	luq5	500
 簷	dan4	500
-簷	yen4	500
+簷	yen2	500
 簸	bo3	20000
 簸	bo4	20000
 簹	dang1	490
 簺	sai4	500
-簾	lien4	99990
+簾	lien2	99990
 簿	boq5	100000
 簿	bu3	100000
 簿	bu4	100000
@@ -8422,7 +8417,7 @@ use_preset_vocabulary: true
 絀	chuq5	19990
 絁	shi1	500
 終	zhung1	99990
-絃	hien4	99990
+絃	hien2	99990
 組	zu3	99990
 絅	giung1	490
 絅	king3	490
@@ -8482,6 +8477,7 @@ use_preset_vocabulary: true
 經	ging1	99990
 經	ging4	99990
 綕	zhi4	500
+綖	yen2	490
 綖	yen3	490
 綖	yen4	490
 綜	zung4	99990
@@ -8527,7 +8523,7 @@ use_preset_vocabulary: true
 綻	zhen4	99990
 綽	choq5	99990
 綾	ling2	19990
-綿	mien4	99990
+綿	mien2	99990
 緀	ci1	500
 緀	ci3	500
 緁	cieq5	500
@@ -8554,6 +8550,7 @@ use_preset_vocabulary: true
 締	ti2	99990
 緡	min2	19990
 緢	miau2	500
+緣	yen2	99990
 緣	yen4	99990
 緣	yuen2	99990
 緣	yuen4	99990
@@ -8574,7 +8571,7 @@ use_preset_vocabulary: true
 練	lien4	99990
 緵	zung1	500
 緵	zung4	500
-緶	pien4	19990
+緶	pien2	19990
 緷	guen3	500
 緷	huen2	500
 緷	huen3	500
@@ -8722,7 +8719,6 @@ use_preset_vocabulary: true
 纍	lui2	99990
 纍	lui3	99990
 纏	chen2	99990
-纏	chen4	99990
 纑	lu2	500
 纒	zhen4	500
 纓	ying1	99990
@@ -8948,7 +8944,7 @@ use_preset_vocabulary: true
 聞	vuen2	99990
 聞	vuen4	99990
 聧	kuei1	500
-聯	lien4	99990
+聯	lien2	99990
 聰	cung1	99990
 聱	ngau2	20000
 聲	shing1	99990
@@ -9045,7 +9041,7 @@ use_preset_vocabulary: true
 胵	chi1	500
 胷	hiung1	500
 胹	yl2	500
-胼	pien4	20000
+胼	pien2	20000
 能	nai2	100000
 能	neng2	100000
 胾	zhi4	500
@@ -9115,7 +9111,7 @@ use_preset_vocabulary: true
 腯	tuq5	500
 腰	yau1	100000
 腱	gien3	20000
-腱	kien4	20000
+腱	kien2	20000
 腳	gioq5	99990
 腴	yu2	20000
 腶	duon4	500
@@ -9254,7 +9250,7 @@ use_preset_vocabulary: true
 舴	zeq5	20000
 舵	do4	100000
 舶	beq5	100000
-舷	hien4	100000
+舷	hien2	100000
 舸	go1	20000
 舸	go3	20000
 船	chuen2	100000
@@ -9488,6 +9484,7 @@ use_preset_vocabulary: true
 莕	hing3	500
 莖	heng2	99990
 莘	sin1	20000
+莚	yen2	500
 莚	yen4	500
 莛	ting2	20000
 莛	ting3	20000
@@ -9682,7 +9679,7 @@ use_preset_vocabulary: true
 蓫	chuq5	500
 蓫	zhuq5	500
 蓬	pung2	100000
-蓮	lien4	99990
+蓮	lien2	99990
 蓯	cung1	19990
 蓯	zung3	19990
 蓰	shi1	20000
@@ -9881,6 +9878,7 @@ use_preset_vocabulary: true
 蘙	yi4	500
 蘜	giuq5	500
 蘝	hien1	500
+蘝	lien2	500
 蘝	lien4	500
 蘞	lien3	19990
 蘠	ciang2	500
@@ -9916,7 +9914,7 @@ use_preset_vocabulary: true
 虐	yoq5	100000
 虒	sy1	500
 虓	hiau1	500
-虔	kien4	20000
+虔	kien2	20000
 處	chu3	99990
 處	chu4	99990
 虖	hu1	500
@@ -9980,7 +9978,7 @@ use_preset_vocabulary: true
 蚷	kyu2	500
 蚺	ren2	20000
 蚻	zhaq5	500
-蚿	hien4	500
+蚿	hien2	500
 蛃	bing3	500
 蛄	gu1	20000
 蛆	cyu1	100000
@@ -10026,8 +10024,8 @@ use_preset_vocabulary: true
 蜎	yuen1	500
 蜎	yuen3	500
 蜑	dan3	500
+蜒	yen2	100000
 蜒	yen3	100000
-蜒	yen4	100000
 蜓	dien3	20000
 蜓	ting2	20000
 蜘	zhi1	100000
@@ -10083,7 +10081,7 @@ use_preset_vocabulary: true
 蝙	bien1	20000
 蝛	nguei1	500
 蝛	wei1	500
-蝝	yen4	500
+蝝	yen2	500
 蝝	yuen2	500
 蝟	nguei4	19990
 蝟	wei4	19990
@@ -10164,19 +10162,15 @@ use_preset_vocabulary: true
 蟫	tan2	500
 蟫	yin2	500
 蟬	chen2	99990
-蟬	chen4	99990
 蟬	shen2	99990
 蟬	shen3	99990
-蟬	shen4	99990
 蟰	siau1	500
 蟲	chung2	99990
 蟲	zhung4	99990
 蟹	hiai3	100000
 蟻	yi3	99990
 蟾	chen2	20000
-蟾	chen4	20000
 蟾	shen2	20000
-蟾	shen4	20000
 蠁	hiang3	490
 蠁	hiang4	490
 蠅	ying2	99990
@@ -10231,7 +10225,7 @@ use_preset_vocabulary: true
 行	hang4	100000
 行	heng2	100000
 行	heng4	100000
-行	hien4	100000
+行	hien2	100000
 行	hing2	100000
 行	hing3	100000
 行	hing4	100000
@@ -10479,7 +10473,7 @@ use_preset_vocabulary: true
 覴	ching4	500
 覷	cyu4	19990
 覸	gien4	500
-覸	hien4	500
+覸	hien2	500
 覺	giau4	99990
 覺	gioq5	99990
 覼	lo2	500
@@ -10523,8 +10517,8 @@ use_preset_vocabulary: true
 觽	hi2	500
 觽	huei2	500
 言	hyun4	100000
-言	nien4	100000
-言	yen4	100000
+言	nien2	100000
+言	yen2	100000
 訂	ding4	99990
 訃	fu4	99990
 訇	hung1	20000
@@ -10685,7 +10679,7 @@ use_preset_vocabulary: true
 誶	sui4	19990
 誶	zuq5	19990
 誷	vang3	500
-誸	hien4	500
+誸	hien2	500
 誹	fi1	99990
 誹	fi3	99990
 誹	fi4	99990
@@ -10728,7 +10722,7 @@ use_preset_vocabulary: true
 諝	syu1	490
 諝	syu3	490
 諞	bien3	19990
-諞	pien4	19990
+諞	pien2	19990
 諟	shi3	490
 諤	ngoq5	19990
 諤	nioq5	19990
@@ -10740,7 +10734,7 @@ use_preset_vocabulary: true
 諱	huei4	99990
 諲	yin1	490
 諳	ngan1	19990
-諴	hien4	490
+諴	hien2	490
 諵	nan2	500
 諶	shin2	19990
 諷	fung4	99990
@@ -10776,7 +10770,7 @@ use_preset_vocabulary: true
 謗	bang4	99990
 謘	chi2	500
 謘	zhi4	500
-謙	hien4	99990
+謙	hien2	99990
 謙	kien1	99990
 謚	shi4	19990
 講	giang3	99990
@@ -10800,7 +10794,7 @@ use_preset_vocabulary: true
 謹	gin3	99990
 謻	chi2	500
 謼	hu1	500
-謾	mien4	99990
+謾	mien2	99990
 謾	muon2	99990
 謾	muon4	99990
 譁	hua2	99990
@@ -11018,7 +11012,7 @@ use_preset_vocabulary: true
 賞	shang3	99990
 賡	geng1	19990
 賡	geng4	19990
-賢	hien4	99990
+賢	hien2	99990
 賣	suq5	99990
 賤	zien4	99990
 賦	fu4	99990
@@ -11254,7 +11248,6 @@ use_preset_vocabulary: true
 躒	liq5	19990
 躓	zhi4	19990
 躔	chen2	20000
-躔	chen4	20000
 躕	chu2	19990
 躗	wei4	500
 躙	lin4	500
@@ -11357,7 +11350,7 @@ use_preset_vocabulary: true
 輥	huen3	99990
 輦	lien3	19990
 輦	nien3	19990
-輧	pien4	500
+輧	pien2	500
 輨	guon3	500
 輩	buei4	99990
 輪	lun2	99990
@@ -11527,8 +11520,8 @@ use_preset_vocabulary: true
 逢	pang2	100000
 逢	pung2	100000
 連	lan4	99990
+連	lien2	99990
 連	lien3	99990
-連	lien4	99990
 逬	beng4	500
 逬	bing4	500
 逭	huon4	20000
@@ -11666,7 +11659,7 @@ use_preset_vocabulary: true
 郈	heu4	500
 郊	giau1	100000
 郎	lang2	100000
-郔	yen4	500
+郔	yen2	500
 郕	ching2	500
 郕	shing2	500
 郚	ngu2	500
@@ -11879,7 +11872,7 @@ use_preset_vocabulary: true
 釘	ding1	99990
 釘	ding4	99990
 釜	fu3	100000
-針	kien4	99990
+針	kien2	99990
 針	zhin1	99990
 針	zhin4	99990
 釣	diau4	99990
@@ -11907,7 +11900,7 @@ use_preset_vocabulary: true
 鈋	ngo2	500
 鈍	dun4	99990
 鈏	yin3	500
-鈐	kien4	19990
+鈐	kien2	19990
 鈒	saq5	490
 鈒	seq5	490
 鈔	chau1	99990
@@ -11924,7 +11917,7 @@ use_preset_vocabulary: true
 鈹	pi1	19990
 鈹	puei1	19990
 鈿	dien4	19990
-鈿	tien4	19990
+鈿	tien2	19990
 鉀	giaq5	99990
 鉅	gyu3	99990
 鉅	gyu4	99990
@@ -11939,8 +11932,8 @@ use_preset_vocabulary: true
 鉍	biq5	19990
 鉎	seng1	500
 鉒	zhu4	500
-鉗	kien4	99990
-鉛	yen4	99990
+鉗	kien2	99990
+鉛	yen2	99990
 鉛	yuen2	99990
 鉞	yueq5	19990
 鉟	pi1	500
@@ -11968,7 +11961,7 @@ use_preset_vocabulary: true
 銚	diau4	19990
 銚	yau2	19990
 銛	sien1	490
-銜	hien4	99990
+銜	hien2	99990
 銳	dui4	99990
 銳	rui4	99990
 銶	kieu2	490
@@ -11983,9 +11976,7 @@ use_preset_vocabulary: true
 鋈	wuq5	20000
 鋊	yiuq5	500
 鋋	chen2	500
-鋋	chen4	500
 鋋	shen2	500
-鋋	shen4	500
 鋌	ding3	19990
 鋎	huan3	500
 鋎	huon3	500
@@ -12032,7 +12023,7 @@ use_preset_vocabulary: true
 錟	tan2	19990
 錟	yen3	19990
 錠	ding4	99990
-錢	cien4	99990
+錢	cien2	99990
 錢	zien3	99990
 錣	zhui4	500
 錤	gi1	490
@@ -12073,12 +12064,12 @@ use_preset_vocabulary: true
 鍮	teu1	500
 鍰	huan2	19990
 鍵	gien3	99990
-鍵	kien4	99990
+鍵	kien2	99990
 鍸	hu2	500
 鍾	zhung1	99990
 鎈	cha1	500
 鎊	pang1	99990
-鎌	lien4	99990
+鎌	lien2	99990
 鎔	yung2	490
 鎖	so3	99990
 鎗	ceng1	500
@@ -12204,9 +12195,9 @@ use_preset_vocabulary: true
 閌	kang4	19990
 閎	hung2	19990
 閏	run4	99990
-閑	hien4	99990
+閑	hien2	99990
 閒	gien1	99990
-閒	hien4	99990
+閒	hien2	99990
 間	gien4	99990
 閔	vuen2	19990
 閛	peng1	500
@@ -12250,7 +12241,7 @@ use_preset_vocabulary: true
 闍	du1	490
 闍	she2	490
 闐	dien4	19990
-闐	tien4	19990
+闐	tien2	19990
 闑	guei4	490
 闑	nieq5	490
 闒	taq5	490
@@ -12299,7 +12290,7 @@ use_preset_vocabulary: true
 阻	zhu3	100000
 阻	zu3	100000
 阼	zu4	20000
-阽	yen4	20000
+阽	yen2	20000
 阿	o1	100000
 陀	to2	100000
 陀	yi2	100000
@@ -12426,7 +12417,7 @@ use_preset_vocabulary: true
 雱	pang1	500
 雲	yun2	99990
 雵	yang1	500
-零	lien4	100000
+零	lien2	100000
 零	ling4	100000
 雷	lui2	100000
 雹	boq5	100000
@@ -12692,8 +12683,8 @@ use_preset_vocabulary: true
 額	ngeq5	99990
 顎	ngoq5	19990
 顎	nioq5	19990
-顏	nien4	99990
-顏	yen4	99990
+顏	nien2	99990
+顏	yen2	99990
 顐	huen3	500
 顐	huen4	500
 顑	hien3	500
@@ -12769,7 +12760,7 @@ use_preset_vocabulary: true
 飽	bau3	99990
 飾	sheq5	99990
 餁	rin3	500
-餂	nien4	500
+餂	nien2	500
 餂	tien3	500
 餂	tien4	500
 餅	bing3	99990
@@ -12793,7 +12784,7 @@ use_preset_vocabulary: true
 餞	zien4	99990
 餟	zhui4	500
 餤	tan2	500
-餤	yen4	500
+餤	yen2	500
 餥	fi1	500
 餧	nguei4	500
 餧	wei4	500
@@ -12894,7 +12885,7 @@ use_preset_vocabulary: true
 駝	to2	99990
 駟	siq5	19990
 駟	sy4	19990
-駢	pien4	19990
+駢	pien2	19990
 駣	dau3	500
 駣	zhau3	500
 駥	rung2	500
@@ -12930,7 +12921,7 @@ use_preset_vocabulary: true
 騙	pien4	99990
 騛	fi1	500
 騜	huang2	500
-騝	kien4	500
+騝	kien2	500
 騠	ti2	490
 騢	hia2	500
 騣	zung1	500
@@ -13012,7 +13003,7 @@ use_preset_vocabulary: true
 骻	kua3	500
 骼	geq5	20000
 骾	geng3	500
-骿	pien4	500
+骿	pien2	500
 髀	bi3	20000
 髁	ho3	20000
 髁	huo3	20000
@@ -13175,7 +13166,7 @@ use_preset_vocabulary: true
 鯫	cien3	19990
 鯫	zeu1	19990
 鯫	zieu1	19990
-鯰	nien4	19990
+鯰	nien2	19990
 鯷	ti2	490
 鯹	sing1	500
 鯽	ziq5	19990
@@ -13191,7 +13182,7 @@ use_preset_vocabulary: true
 鰣	shi2	19990
 鰥	guan1	19990
 鰩	yau2	19990
-鰬	kien4	500
+鰬	kien2	500
 鰭	ki2	19990
 鰶	zhi4	490
 鰷	tiau2	19990
@@ -13359,7 +13350,7 @@ use_preset_vocabulary: true
 鷯	liau2	19990
 鷯	liau4	19990
 鷲	zieu4	19990
-鷳	hien4	19990
+鷳	hien2	19990
 鷷	cyun1	500
 鷷	zun1	500
 鷸	yuq5	19990
@@ -13386,10 +13377,10 @@ use_preset_vocabulary: true
 鸝	li2	19990
 鸞	luon2	19990
 鹵	lu3	99990
-鹹	hien4	99990
+鹹	hien2	99990
 鹺	co2	19990
 鹻	gien3	500
-鹽	yen4	99990
+鹽	yen2	99990
 鹿	luq5	100000
 麀	yeu1	500
 麁	cu1	500
@@ -13422,8 +13413,8 @@ use_preset_vocabulary: true
 麗	li2	99990
 麗	li3	99990
 麗	li4	99990
-麙	nien4	500
-麙	yen4	500
+麙	nien2	500
+麙	yen2	500
 麚	gia1	500
 麛	mi2	500
 麛	muei2	500
@@ -13455,16 +13446,17 @@ use_preset_vocabulary: true
 黌	hung2	19990
 黍	shu3	100000
 黎	li2	100000
+黏	nien2	20000
 黏	nien4	20000
 黐	chi1	500
 黑	heq5	100000
 黓	yiq5	500
-黔	kien4	100000
+黔	kien2	100000
 黔	kin2	100000
 黕	dan3	500
 黖	hi4	500
 默	meq5	100000
-黚	kien4	500
+黚	kien2	500
 黛	dai4	20000
 黜	chuq5	20000
 黝	yeu3	20000
@@ -13764,7 +13756,7 @@ use_preset_vocabulary: true
 𣒅	zhin4	500
 𣒎	hi2	500
 𣔾	sui4	500
-𣖉	shen4	500
+𣖉	shen2	500
 𣗽	pi2	500
 𣘨	o3	500
 𣘼	ki3	500
@@ -13803,7 +13795,7 @@ use_preset_vocabulary: true
 𤃶	teng4	500
 𤄗	bau4	500
 𤄷	lo2	500
-𤅬	cien4	500
+𤅬	cien2	500
 𤅬	cin2	500
 𤅰	yoq5	500
 𤈦	huei3	500
@@ -13863,7 +13855,7 @@ use_preset_vocabulary: true
 𥈎	hiaq5	500
 𥉈	tiq5	500
 𥉍	chi1	500
-𥊺	hien4	500
+𥊺	hien2	500
 𥊼	ceng4	500
 𥊼	cheng4	500
 𥋝	ming3	500
@@ -13902,7 +13894,7 @@ use_preset_vocabulary: true
 𥣮	zieq5	500
 𥣯	yeu1	500
 𥥹	lieu4	500
-𥧑	tien4	500
+𥧑	tien2	500
 𥧱	rung2	500
 𥧲	zin3	500
 𥫀	kuai1	500
@@ -13979,7 +13971,7 @@ use_preset_vocabulary: true
 𦠆	zhuen3	500
 𦡙	giai4	500
 𦡧	yeq5	500
-𦢨	sien4	500
+𦢨	sien2	500
 𦢩	seu1	500
 𦢸	poq5	500
 𦧇	shi3	500
@@ -14031,7 +14023,7 @@ use_preset_vocabulary: true
 𧑅	yueq5	500
 𧑙	zuq5	500
 𧒏	shin3	500
-𧓍	pien4	500
+𧓍	pien2	500
 𧓍	pin2	500
 𧔍	hi2	500
 𧔞	yuen2	500
@@ -14130,7 +14122,7 @@ use_preset_vocabulary: true
 𨰠	lo2	500
 𨴗	dieq5	500
 𨵦	yu2	500
-𨶒	yen4	500
+𨶒	yen2	500
 𨷚	pin1	500
 𨷻	lan2	500
 𨸰	giuq5	500
@@ -14216,7 +14208,7 @@ use_preset_vocabulary: true
 𩯭	bin4	500
 𩯶	zi4	500
 𩰹	ging4	500
-𩱕	cien4	500
+𩱕	cien2	500
 𩱕	cin2	500
 𩱕	sin2	500
 𩱦	chau3	500

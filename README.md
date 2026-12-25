@@ -31,7 +31,7 @@
 
 本方案列 21 个声母（含零声母）、62 个韵母（舒声 45、入声 17）与五类声调。原书注音由声母字母与小韵（带调号）组成；IPA 依 UntPhesoca〈AWs-343《西儒耳目资》音系〉转写；拼音在音节末尾以数字 1–5 标调，入声另带韵尾 q。例：西 sī [si⁴⁴] si1；江 kiām [kjaŋ⁴⁴] giang1；国 kuĕ [kwɛʔ²³] guéq5；八 pă [paʔ²³] baq5。
 
-原始字音表取自《西儒耳目资·列音韵谱》，共 10,453 个单字、14,480 条读音。生成输入法词库时，按 Rime 八股文（essay.txt）的字集归一并尽量转换为规范繁体字：原表 10,453 字全部收录，不作剔除；其中 486 字转换为对应的规范繁体字，9,967 个无标准字对应的异体字或生僻字按原字收入。最终词库共 10,173 字、14,290 条读音（转换后同字同码合并），原字与规范字的对应见 tools/char_normalization.tsv。
+原始字音表取自《西儒耳目资·列音韵谱》，共 10,453 个单字、14,472 条读音。生成输入法词库时，按 Rime 八股文（essay.txt）的字集归一并尽量转换为规范繁体字：原表 10,453 字全部收录，不作剔除；其中 486 字转换为对应的规范繁体字，9,967 个无标准字对应的异体字或生僻字按原字收入。最终词库共 10,173 字、14,282 条读音（转换后同字同码合并），原字与规范字的对应见 tools/char_normalization.tsv。
 ---
 
 <a id="s2"></a>
@@ -178,12 +178,11 @@
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
-   - `sougouciku.dict.yaml`（默认启用的扩展词库）
-   - `luna_pinyin.sogou.dict.yaml`（大型扩展词库，默认未启用）
-   - `lua/xiru.lua`（需保留 `lua` 子目录）
-2. 确认已安装 Rime 自带的 `luna_pinyin`（朙月拼音）词典，供普通话反查使用。
-3. 重新部署（小狼毫：右键托盘图标 →「重新部署」）。
-4. 切换方案：按 `F4`，或在方案选单中选择「**明末汉语・西儒耳目资**」。
+   - `lua/xiru.lua`、`lua/xiru_fancha.lua`（需保留 `lua` 子目录）
+   - （可选）`sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`：扩展词库，默认未启用，见第六节。
+2. 不需另装 `luna_pinyin`（朙月拼音）或其他外部方案：普通话反查资料已内嵌于 `lua/xiru_fancha.lua`。
+3. 重新部署（小狼毫：右键托盘图标 →「重新部署」；同文 Trime：部署/重新部署）。
+4. 切换方案：按 `F4`，或在方案选单中选择「**明末漢語・西儒耳目資**」。
 
 > 本方案需要 librime-lua 支持（主流 Rime 前端已内建）。
 
@@ -238,7 +237,7 @@
 - 输入 `chu`，默认候选若为「除」（`chû2`）→ 显示 **`chû`**；若为「锄」（`chu2`）→ 显示 **`chu`**。
 - 输入 `zhuen`，默认候选「砖」（`zhuén1`）→ 显示 **`zhuén`**。
 
-实现位于 `lua/xiru.lua`（`lua_filter@*xiru*preedit_filter`）：依词库读音生成「字＋字母码 → 正确写法」对照，改写候选的 preedit 与注释；不改变候选排序，也不影响反查。
+实现位于 `lua/xiru.lua`（`lua_filter@*xiru*preedit_filter`）：依词库读音生成「字＋字母码 → 正确写法」对照，改写候选的 preedit 与注释；不改变候选排序。普通话反查由同一文件的 `fancha_translator`（`lua_translator@*xiru*fancha_translator`）读取 `lua/xiru_fancha.lua` 的资料。
 
 ---
 
@@ -248,7 +247,7 @@
 
 词库字头为整理后的规范传统字形，**默认输出繁体**；在方案选单切换为「简体」时经 Rime 的 simplifier 输出简体字形。异体字（如 羣、畱、甎、脣、䘏、賉、擡）已归一为现代通行字形（群、留、砖、唇、恤、抬），以便日常使用；原始异体字形与全部读音可在[字音查询站](https://github.com/SiqYin/xiruermuzi-ziyin)查阅。
 
-**扩展词库**：主词典 `xiruermuzi.dict.yaml` 已默认引入 `sougouciku` 词库；大型词库 `luna_pinyin.sogou`（约 16 MB）也列在 `import_tables` 中，但该行默认以 `#` 注释。如需使用，请删除 `xiruermuzi.dict.yaml` 中 `# - luna_pinyin.sogou` 一行行首的 `#` 后重新部署；该词库较大，首次加载与部署耗时较长。
+**扩展词库**：`sougouciku` 与大型词库 `luna_pinyin.sogou`（约 16 MB）虽保留在仓库中，但在 `xiruermuzi.dict.yaml` 的 `import_tables` 里**默认均以 `#` 注释，不参与部署**。这两个词库含大量未收于本方案字头的简化字词条，启用后部署阶段会产生大量 Encode failure／日志，移动端（尤其同文 Trime）容易卡在部署甚至把输入法卡崩；为稳定起见默认关闭。如确需使用，自行删去对应行首的 `#` 后重新部署，并自行评估耗时与稳定性；一般打字不需要启用。
 
 ---
 
@@ -259,10 +258,10 @@
 西儒拼音方案没有 `x` 声母，`x` 键空出，作为普通话拼音反查的前缀：
 
 - 输入 `x` 加普通话拼音，如 `xguo`、`xchun`、`xjiang`，即以普通话拼音检索候选；候选注释显示对应的西儒耳目资读音（如 国 → `guéq`、唇 → `chûn`）。
-- 反查依赖 Rime 自带的 `luna_pinyin`（朙月拼音）词典；反查时仍按 Rime 原有方式选字，选出的字照常输出。
+- 反查资料内嵌于 `lua/xiru_fancha.lua`，由 `lua/xiru.lua` 的 `fancha_translator` 直接生成候选，**不依赖外部 `luna_pinyin` 或其他方案**；选出的字照常输出。
 - 示例：`xguo` → 国（注释 guéq）、过（guo）、郭（guoq）等；`xchun` → 春/唇/纯（注释 chûn）等。
 
-> 普通话拼音中 `v` 仍可用于 ü（如 `xv` 女/旅 等），依 Rime 惯例。
+> 普通话拼音中 ü 以 `v` 输入（如 `xnv` 女、`xlv` 旅），依 Rime 惯例。
 
 ---
 
@@ -273,18 +272,21 @@
 ```text
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 前缀普通话反查、简繁切换、lua 预编辑）
-├── xiruermuzi.dict.yaml          主词典（引入字音表）
-├── xiruermuzi.word.dict.yaml     单字字音表（10,173 字、14,290 条；码为折合体字母的拼音＋调号数字）
-├── sougouciku.dict.yaml          扩展词库（默认启用）
-├── luna_pinyin.sogou.dict.yaml   大型扩展词库（约 16 MB，默认以 # 注释）
+├── xiruermuzi.dict.yaml          主词典（引入字音表；扩展词库默认以 # 注释）
+├── xiruermuzi.word.dict.yaml     单字字音表（10,173 字、14,282 条；码为折合体字母的拼音＋调号数字）
+├── sougouciku.dict.yaml          扩展词库（默认以 # 注释，不参与部署）
+├── luna_pinyin.sogou.dict.yaml   大型扩展词库（约 16 MB，默认以 # 注释，不参与部署）
 ├── images/                       四语例图（总览、拼写规则）
 ├── lua/
-│   └── xiru.lua                  预编辑与候选注释改写（含字音写法对照）
+│   ├── xiru.lua                  预编辑过滤 + 普通话反查（fancha_translator）
+│   └── xiru_fancha.lua           普通话反查内嵌资料（普通话音节 → 汉字／西儒读音）
 ├── tools/
 │   ├── source.tsv                《西儒耳目资·列音韵谱》＋Unt 转写（1,522 行）
-│   ├── build_dict.py             生成词库与 lua/xiru.lua（按 Rime 八股文标准繁体归一）
+│   ├── build_dict.py             生成词库、lua/xiru.lua 与 readings.tsv（按 Rime 八股文标准繁体归一）
+│   ├── build_reverse.py          生成 lua/xiru_fancha.lua（普通话反查内嵌资料）
+│   ├── readings.tsv              字头西儒读音表（build_reverse.py 输入）
 │   ├── char_normalization.tsv    西表原字 → 规范繁体字（保留／转换）
-│   └── xiru_filter_template.lua  lua 过滤器模板
+│   └── xiru_filter_template.lua  lua 模板（预编辑过滤 + 反查）
 ├── README.md                     简体中文（默认）
 ├── README.zh-Hant.md             繁體中文
 ├── README.en.md                  English

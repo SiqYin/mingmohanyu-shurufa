@@ -10,8 +10,9 @@ sort: by_weight
 use_preset_vocabulary: true
 import_tables:
   - xiruermuzi.word
-  - sougouciku
-  # 大型詞庫（約 16 MB），載入較慢；如需使用，刪除下一行行首的 # 號後重新部署。
+  # 以下兩個擴展詞庫含大量無碼詞條，預設不啟用；取消註釋後行動端或會卡慢。
+  # 如需使用，刪除行首的 # 號後重新部署。
+  # - sougouciku
   # - luna_pinyin.sogou
 
 ...

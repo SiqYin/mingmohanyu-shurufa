@@ -333,23 +333,22 @@ def base_char_weight(simp, ch, essay_freq):
 
 
 def tiered_orig_weight(base_w, tier, priority):
-    """原表讀音按 tier 1–4 嚴格分層賦權，存古優先分在同層內形成清晰梯度。"""
-    # 同層存古加分：priority - (5-tier)*1000 通常在 [0, 260]
-    sub = max(0, min(300, priority - (5 - tier) * 1000))
+    """原表讀音按 tier 1–4 嚴格分層賦權，無截斷保留現代頻率與同位存古梯度。"""
+    sub = max(0, priority - (5 - tier) * 1000)
     if tier == 1:
-        # 常用主流音：100k ~ 400k；存古異讀額外 +sub*12 (~+3,000)，確保 nguei > wei, huon > huan, guo > go
-        return base_w + sub * 15
+        # 常用主流音：100k ~ 400k；sub*20 完整保留 Pinlu 頻率差與同位存古差（無 300 截斷）
+        return base_w + sub * 20
     if tier == 2:
-        # 合法次要多音：基準的 ~35%（常見字約 35k ~ 130k，仍顯著低於同音 T1 常見字）
+        # 合法次要多音：基準的 ~30%（約 30k ~ 115k，顯著低於同音 T1 常用字）
         if base_w >= 80000:
-            return int(base_w * 0.30) + sub * 5
-        return max(3000, int(base_w * 0.55) + sub * 3)
+            return int(base_w * 0.30) + sub * 10
+        return max(3000, int(base_w * 0.55) + sub * 5)
     if tier == 3:
-        # 文言／切韻獨見冷僻音（如 潭 sin2, 信 shîn1, 下 hu3）：壓低至 800 ~ 2,500
-        scaled = int(800 + min(1500, (base_w / 400000.0) * 1500)) + sub
+        # 文言／切韻獨見冷僻音：壓低至 800 ~ 2,500
+        scaled = int(800 + min(1500, (base_w / 400000.0) * 1500)) + min(200, sub)
         return min(2500, max(800, scaled))
-    # Tier 4 罕見異讀／疑誤音（如 馬 sin1, 武 fu1, 就 liang4）：60 ~ 120（絕不刪除，但退到最後）
-    return min(120, max(60, 60 + int(sub * 0.2)))
+    # Tier 4 罕見異讀／疑誤音（如 馬 sin1, 武 fu1, 就 liang4, 潭 sin2）：60 ~ 120（絕不刪音）
+    return min(120, max(60, 60 + int(min(300, sub) * 0.2)))
 
 
 def tiered_ai_weight(tier, priority):

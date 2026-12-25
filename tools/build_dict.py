@@ -422,6 +422,16 @@ def main():
     header = next(reader)
     assert header[0] == "攝號", header
 
+    # 原表原有字集合：若某字的規範目標字本來就在原表中，則保留原字，不把它轉併入目標字
+    src_raw_chars = set()
+    for row in reader:
+        if len(row) >= 12:
+            for c in row[5] + row[6]:
+                if is_han(c):
+                    src_raw_chars.add(c)
+    reader = csv.reader(raw, delimiter="\t")
+    next(reader)
+
     entries = {}          # (char, code) -> (display, weight)
     for row in reader:
         if len(row) < 12:
@@ -443,6 +453,10 @@ def main():
                     std = oc_canon(base)
                     if std != base:
                         act = "mapped"
+                    # 原表已有規範目標字時保留原字，不合併、不吞掉原字音
+                    if std != ch and std in src_raw_chars:
+                        std = ch
+                        act = "kept"
                     norm_map[ch] = (std, act)
                 else:
                     norm_map[ch] = (None, act)
@@ -461,7 +475,11 @@ def main():
     ai_path = ROOT / "tools" / "ai_derived.tsv"
     if ai_path.exists():
         for r in csv.DictReader(ai_path.read_text(encoding="utf-8").splitlines(), delimiter="\t"):
-            ch = oc_canon(r["字"])
+            orig = r["字"]
+            ch = oc_canon(orig)
+            # 原表已有該規範字時，保留原本的傳統異體字（如 AI 的 為 不併入原表的 爲），各自保留讀音
+            if ch != orig and ch in src_raw_chars and orig not in st:
+                ch = orig
             code = input_code(r["拼音"], int(r["调"]))
             if (ch, code) in entries or (ch, code) in ai_entries:
                 continue

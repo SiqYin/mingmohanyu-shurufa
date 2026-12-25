@@ -182,14 +182,14 @@
    - `lua/xiru.lua`・`lua/xiru_fancha.lua`（`lua` サブディレクトリごと）
 2. `luna_pinyin`（朙月拼音）などの外部方案は不要です。普通話逆引きデータは `lua/xiru_fancha.lua` に内蔵されています。
 3. Rime を再配置します（小狼毫：トレイアイコン右クリック →「重新部署」、同文 Trime：部署／再部署）。
-4. `F4` または方案メニューから「**明末漢語・西儒耳目資**」を選びます。
+4. `F4` または方案メニューから「**明末漢語**」を選びます。
 
 ### Android（同文 Trime）で必要なファイルとフォルダ
 
 - **置き場所**：`/storage/emulated/0/rime/`（Trime のユーザーフォルダ。`rime/build/` ではない。余分な階層も作らない）。
-- **ファイル**（`/storage/emulated/0/rime/` 直下）：`xiruermuzi.schema.yaml`、`xiruermuzi.dict.yaml`、`xiruermuzi.word.dict.yaml`、`sougouciku.xiru.dict.yaml`、`luna_pinyin.sogou.xiru.dict.yaml`、`default.custom.yaml`（既存の `schema_list:` 先頭に `- {schema: xiruermuzi}` を追加でも可）。
-- **サブフォルダ**（階層維持）：`/storage/emulated/0/rime/lua/` に `xiru.lua` と `xiru_fancha.lua`。
-- **コピー不要**：元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml`（計約 18 MB）、`tools/`、`images/`、`README*`、`.git/`。
+- **ファイル**（`/storage/emulated/0/rime/` 直下）：`xiruermuzi.schema.yaml`、`xiruermuzi.dict.yaml`、`xiruermuzi.word.dict.yaml`、`default.custom.yaml`（既存の `schema_list:` 先頭に `- {schema: xiruermuzi}` を追加でも可）。
+- **サブフォルダ**（階層維持）：`/storage/emulated/0/rime/lua/` に `xiru.lua`・`xiru_fancha.lua`・`xiru_phrases.lua`。
+- **コピー不要**：`sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml`（変換元）、旧 `sougouciku.xiru.dict.yaml`・`luna_pinyin.sogou.xiru.dict.yaml`（廃止。端末に残っていれば削除）、`tools/`、`images/`、`README*`、`.git/`。
 - 展開前に `/storage/emulated/0/rime/build/` 内の古い `xiruermuzi.*`（または `build/` 全体）を削除してください。
 - ログに `Failed to deploy theme config file '思无邪45键.trime.yaml'` と出る場合、Trime の選択中テーマファイルが欠けています。Trime 設定でインストール済みテーマを選び直してください（本方案とは無関係ですがキーボード表示やアプリ異常の原因になります）。
 
@@ -267,11 +267,11 @@
 
 西儒拼音方案には `x` 声母がないため、`x` キーを普通話拼音の逆引き接頭辞に使います。
 
-- `x` の後に普通話拼音を入力（`xguo`・`xchun`・`xjiang` など）。候補のコメントに対応する西儒耳目資の読音が表示されます（國 → `guéq`、唇 → `chûn`）。
+- バッククォート `` ` `` の後に普通話拼音を入力（`` `guo ``・`` `chun ``・`` `qiu `` など、粤拼入力法と同じ記号）。候補のコメントに対応する西儒耳目資の読音が声調付きで表示されます（丘 → `kieu1`）。
 - 逆引きデータは `lua/xiru_fancha.lua` に内蔵され、`lua/xiru.lua` の `fancha_translator` が直接候補を生成します。**外部の `luna_pinyin` などの方案には依存しません**。選択と出力は通常どおりです。
-- 例：`xguo` → 國（コメント guéq）・過（guo）・郭（guoq）など、`xchun` → 春・唇・純（コメント chûn）など。
+- 例：`` `guo `` → 國・過・郭 など、`` `qiu `` → 丘（コメント kieu1）・求 など。
 
-> 普通話拼音では ü を `v` で入力します（`xnv` 女、`xlv` 旅 など）。Rime の慣例どおりです。
+> 普通話拼音では ü を `v` で入力します（`` `nv `` 女、`` `lv `` 旅 など）。Rime の慣例どおりです。
 
 ---
 
@@ -281,11 +281,9 @@
 
 ```text
 mingmohanyu-shurufa/
-├── xiruermuzi.schema.yaml        Rime 方案（x 接頭辞の普通話逆引き・簡繁切替・lua preedit）
-├── xiruermuzi.dict.yaml          主辞書（字音表と事前符号化済み拡張辞書 2 つを読み込み、preset 語彙は無効）
+├── xiruermuzi.schema.yaml        Rime 方案（` 接頭辞の普通話逆引き・声調キーと簡拼・lua preedit と短語翻訳）
+├── xiruermuzi.dict.yaml          主词典（仅引入字音表；扩展词库改由 lua/xiru_phrases.lua 即时比对）
 ├── xiruermuzi.word.dict.yaml     単字字音表（原表 10,173 字・14,282 条＋AI 推定 17,208 字・20,036 条＝27,175 字・34,318 条）
-├── sougouciku.xiru.dict.yaml     搜狗拡張辞書（全量 35,759 条、事前符号化済み、既定で有効）
-├── luna_pinyin.sogou.xiru.dict.yaml 大型搜狗拡張辞書（常用語・成語 133,314 条に精選、事前符号化済み、既定で有効）
 ├── sougouciku.dict.yaml          元の搜狗辞書（変換元、直接読み込まない）
 ├── luna_pinyin.sogou.dict.yaml   元の大型搜狗辞書（約 16 MB、変換元、直接読み込まない）
 ├── images/                       4言語の例図（概要、表記規則）
@@ -293,10 +291,11 @@ mingmohanyu-shurufa/
 │   ├── xiru.lua                  preedit フィルタ + 普通話逆引き（fancha_translator）
 │   └── xiru_fancha.lua           普通話逆引きの内蔵データ（普通話音節 → 漢字／西儒読音）
 ├── tools/
+│   ├── char_readings.tsv         字音全表（字、基础码、声调、预编辑码；build_ext.py 输入）
 │   ├── source.tsv                原表＋Unt 転写（1,522 行）
 │   ├── build_dict.py             辞書・lua/xiru.lua・readings.tsv を生成（Rime 八股文標準の繁体字に統一）
 │   ├── build_reverse.py          lua/xiru_fancha.lua（普通話逆引き内蔵データ）を生成
-│   ├── build_ext.py              元の搜狗辞書 2 つを事前符号化して .xiru.dict.yaml を生成
+│   ├── build_ext.py              生成 lua/xiru_phrases.lua（扩展到词库与各字读音、词频分数）
 │   ├── readings.tsv              字頭ごとの西儒読音表（build_reverse.py の入力）
 │   ├── char_normalization.tsv    原表の字 → 規範繁体字（保持／変換）
 │   └── xiru_filter_template.lua  Lua テンプレート（preedit フィルタ + 逆引き）
@@ -339,3 +338,16 @@ python tools/build_dict.py
 - 粤拼字庫（rime-cantonese）で粤語拼音を持つ 27,006 字のうち、17,208 字が原表（10,453 字）に未収録です。
 - `tools/ai_derived.tsv` がこれらに 20,229 条の理論読音（重複除去後 20,036 条）を与え、`xiruermuzi.word.dict.yaml` に低い重みで追記し（「AI 推導字音」コメントで区別）、`lua/xiru.lua` と普通話逆引きデータにも反映しています。原表 `tools/source.tsv` は変更していません。
 - 導出順序：韻書の小韻を原表字音に対応 → 異体字対応 → 粤語同音字（同一粤拼・官話音一致・韻書と整合）→ 粤拼音節対応。検索サイトでは金色の枠線と「AI推定」タグで表示します。
+
+
+---
+
+## 13. 新しい入力規則（声調・簡拼・多音字語・並び順）
+
+- **表示名**：方案メニューでは「明末漢語」と表示されます。
+- **声調キー（省略可）**：音節の後に `j`（一声）・`jj`（二声）・`x`（三声）・`xx`（四声）・`q`（入声）を付けられます（`baj`・`bax`・`baxx`・`baq`）。これらは候補を絞るためだけのもので、ピンイン表示には決して出ず、常に省略可能です。
+- **入声 q の省略可**：`ba` でも「八」が候補に出ます。予編集コードは元の全拼 `baq` のまま（q を保持し、声調数字は表示しない）。
+- **簡拼互換**：`ui` で `uei`、`un` で `uen` を代用できます（`gui` で 歸・傀、予編集コードは `guei`；`chun` は `chuen` の 川・穿 にも対応し、予編集コードは `chuén`）。
+- **候補コメントに声調**：候補横のピンイン注記は既定で声調数字付き（丘 `kieu1`、唇 `chûn2`、八 `baq5`）。予編集コードは声調数字なしの元の全拼です。
+- **多音字語は全組み合わせで検索可能**：各字の全読音を組み合わせるため、明（meng/ming）＋末（miq/moq）は `ming'mo`・`ming'moq`・`meng'mo`・`meng'miq` の 4 通りすべてで「明末」が出ます。`lua/xiru_phrases.lua` と `phrase_translator` が即時照合するため、Rime 辞書へ展開せず、`table.bin` は約 0.35 MB のままで携帯展开も高速・安定です。
+- **候補語の並びは詞頻のみ**（Rime essay.txt の常用詞頻、未収録は各字の常用度合計）。声調や読音順は一切考慮しません。

@@ -182,14 +182,14 @@ This is a Rime input method schema for Weasel, Squirrel, Trime, fcitx-rime and o
    - `lua/xiru.lua`, `lua/xiru_fancha.lua` (keep the `lua` subdirectory)
 2. No external `luna_pinyin` (or any other schema) is required: the Mandarin reverse-lookup data is bundled in `lua/xiru_fancha.lua`.
 3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”; Trime: deploy/redeploy).
-4. Switch schema with `F4` or choose **明末漢語・西儒耳目資** in the schema menu.
+4. Switch schema with `F4` or choose **明末漢語** in the schema menu.
 
 ### Files and folders required on Android (Trime)
 
 - **Where**: `/storage/emulated/0/rime/` (Trime's user data folder; not `rime/build/`, and no extra nested folder).
-- **Files** (directly under `/storage/emulated/0/rime/`): `xiruermuzi.schema.yaml`, `xiruermuzi.dict.yaml`, `xiruermuzi.word.dict.yaml`, `sougouciku.xiru.dict.yaml`, `luna_pinyin.sogou.xiru.dict.yaml`, and `default.custom.yaml` (or add `- {schema: xiruermuzi}` at the top of the existing `schema_list:`).
-- **Subfolder** (keep hierarchy): `/storage/emulated/0/rime/lua/` containing `xiru.lua` and `xiru_fancha.lua`.
-- **Do not copy**: raw `sougouciku.dict.yaml`, `luna_pinyin.sogou.dict.yaml` (~18 MB), `tools/`, `images/`, `README*`, `.git/`.
+- **Files** (directly under `/storage/emulated/0/rime/`): `xiruermuzi.schema.yaml`, `xiruermuzi.dict.yaml`, `xiruermuzi.word.dict.yaml`, and `default.custom.yaml` (or add `- {schema: xiruermuzi}` at the top of the existing `schema_list:`).
+- **Subfolder** (keep hierarchy): `/storage/emulated/0/rime/lua/` containing `xiru.lua`, `xiru_fancha.lua` and `xiru_phrases.lua`.
+- **Do not copy**: `sougouciku.dict.yaml`, `luna_pinyin.sogou.dict.yaml` (raw sources), old `sougouciku.xiru.dict.yaml` / `luna_pinyin.sogou.xiru.dict.yaml` (obsolete — delete if present on the phone), `tools/`, `images/`, `README*`, `.git/`.
 - Before deploying, delete stale `build/xiruermuzi.*` (or the whole `rime/build/`) so Trime recompiles.
 - If the log says `Failed to deploy theme config file '思无邪45键.trime.yaml'`, the selected Trime theme file is missing; re-select an installed theme in Trime settings (unrelated to this scheme, but it may break the keyboard UI/app).
 
@@ -267,11 +267,11 @@ Dictionary head characters are standardised traditional forms. **Traditional out
 
 The scheme has no initial `x`, so the `x` key is free and serves as the prefix for Mandarin pinyin reverse lookup:
 
-- Type `x` followed by Hanyu Pinyin, e.g. `xguo`, `xchun`, `xjiang`; candidates come from the Mandarin dictionary and their comments show the corresponding Xiru Ermuzi reading (國 → `guéq`, 唇 → `chûn`).
+- Type a backtick `` ` `` followed by Hanyu Pinyin, e.g. `` `guo ``, `` `chun ``, `` `qiu `` (the same prefix as rime-cantonese); candidates come from the Mandarin dictionary and their comments show the corresponding Xiru Ermuzi reading with its tone (丘 → `kieu1`).
 - The reverse-lookup data is bundled in `lua/xiru_fancha.lua` and candidates are produced directly by `fancha_translator` in `lua/xiru.lua`, with **no dependency on an external `luna_pinyin` or any other schema**; selection and output work as usual.
-- Examples: `xguo` → 國 (comment guéq), 過 (guo), 郭 (guoq), etc.; `xchun` → 春, 唇, 純 (comment chûn), etc.
+- Examples: `` `guo `` → 國, 過, 郭, etc.; `` `qiu `` → 丘 (comment kieu1), 求, etc.
 
-> In Mandarin pinyin, ü is entered as `v` (e.g. `xnv` for 女, `xlv` for 旅), as usual in Rime.
+> In Mandarin pinyin, ü is entered as `v` (e.g. `` `nv `` for 女, `` `lv `` for 旅), as usual in Rime.
 
 ---
 
@@ -281,11 +281,9 @@ The scheme has no initial `x`, so the `x` key is free and serves as the prefix f
 
 ```text
 mingmohanyu-shurufa/
-├── xiruermuzi.schema.yaml        Rime schema (x-prefix Mandarin lookup, simplified/traditional, lua preedit)
-├── xiruermuzi.dict.yaml          main dictionary (imports the reading table and both pre-encoded extension dictionaries; preset vocabulary off)
+├── xiruermuzi.schema.yaml        Rime schema (backtick Mandarin lookup, tone keys & shorthand, lua preedit and phrase translator)
+├── xiruermuzi.dict.yaml          主词典（仅引入字音表；扩展词库改由 lua/xiru_phrases.lua 即时比对）
 ├── xiruermuzi.word.dict.yaml     character readings (10,173 source chars/14,282 entries + 17,208 AI-derived chars/20,036 entries = 27,175 chars, 34,318 entries)
-├── sougouciku.xiru.dict.yaml     Sogou extension dictionary (complete, 35,759 entries, pre-encoded, enabled by default)
-├── luna_pinyin.sogou.xiru.dict.yaml  large Sogou extension dictionary (pruned to 133,314 common words/idioms, pre-encoded, enabled by default)
 ├── sougouciku.dict.yaml          raw Sogou dictionary (conversion source, not imported directly)
 ├── luna_pinyin.sogou.dict.yaml   raw large Sogou dictionary (~16 MB, conversion source, not imported directly)
 ├── images/                       localized figures (overview, spelling rules)
@@ -293,10 +291,11 @@ mingmohanyu-shurufa/
 │   ├── xiru.lua                  preedit filter + Mandarin reverse lookup (fancha_translator)
 │   └── xiru_fancha.lua           bundled Mandarin reverse-lookup data (Mandarin syllable → character / Xiru reading)
 ├── tools/
+│   ├── char_readings.tsv         字音全表（字、基础码、声调、预编辑码；build_ext.py 输入）
 │   ├── source.tsv                source table + Unt transcription (1,522 rows)
 │   ├── build_dict.py             builds dictionaries, lua/xiru.lua and readings.tsv (normalised to the Rime essay.txt standard)
 │   ├── build_reverse.py          builds lua/xiru_fancha.lua (bundled Mandarin reverse-lookup data)
-│   ├── build_ext.py              pre-encodes the two raw Sogou dictionaries into .xiru.dict.yaml
+│   ├── build_ext.py              生成 lua/xiru_phrases.lua（扩展到词库与各字读音、词频分数）
 │   ├── readings.tsv              Xiru reading table per character (input to build_reverse.py)
 │   ├── char_normalization.tsv    source character → standard traditional character (kept / mapped)
 │   └── xiru_filter_template.lua  Lua template (preedit filter + reverse lookup)
@@ -339,3 +338,16 @@ On first run it downloads the OpenCC dictionaries, Unihan variant data and Rime'
 - Compared with the rime-cantonese syllabary (27,006 characters with Cantonese readings), 17,208 characters are absent from the source table (10,453 characters).
 - `tools/ai_derived.tsv` provides 20,229 theoretical readings (20,036 deduplicated dictionary entries). They are merged into `xiruermuzi.word.dict.yaml` with lower weight (after an “AI 推導字音” comment), and into `lua/xiru.lua` and the Mandarin reverse-lookup data. The original `tools/source.tsv` is untouched.
 - Derivation order: rime-book small rhymes matched to source-table readings → variant-character mapping → Cantonese homophones (same jyutping, matching Mandarin, consistent with rime books) → syllable-level Cantonese correspondence. The lookup site marks such readings with a gold frame and an “AI-derived” tag.
+
+
+---
+
+## 13. New input rules (tones, shorthand, polyphonic words, ranking)
+
+- **Display name**: the schema menu shows **明末漢語**.
+- **Optional tone keys**: append `j` (tone 1), `jj` (tone 2), `x` (tone 3), `xx` (tone 4), `q` (entering tone 5) to a syllable, e.g. `baj`, `bax`, `baxx`, `baq`. These keys only narrow candidates; they are never shown in the pinyin annotation and may always be omitted.
+- **Entering coda q is optional**: typing `ba` also matches 八, and the preedit still shows the original full spelling `baq` (q kept, no tone digit).
+- **Spelling shorthand**: `ui` may stand for `uei`, and `un` for `uen` (typing `gui` yields 歸/傀 and the preedit shows `guei`; typing `chun` also matches `chuen` words such as 川/穿 and the preedit shows `chuén`).
+- **Candidate comments carry tones**: pinyin comments next to candidates include the tone digit by default (丘 `kieu1`, 唇 `chûn2`, 八 `baq5`), while the preedit keeps the toneless full spelling.
+- **All reading combinations of a word work**: every character’s full reading set is combined, so 明 (meng/ming) + 末 (miq/moq) yields 明末 for all four inputs `ming'mo`, `ming'moq`, `meng'mo`, `meng'miq`. Implemented on the fly by `lua/xiru_phrases.lua` + `phrase_translator`; no Cartesian expansion into the compiled Rime dictionary (`table.bin` stays ~0.35 MB for fast, stable mobile deployment).
+- **Word candidates are ranked purely by word frequency** (Rime essay.txt frequency, then character commonness as tiebreak), never by tone or reading order.

@@ -86,7 +86,7 @@ def main():
 
     data = "\n".join(f"{code}|{ch}|{w}|{comment}" for code, ch, w, comment in rows)
     lua = (
-        "-- lua/xiru_fancha.lua —— 普通話拼音反查資料（供 lua/xiru.lua 的 x 前綴反查使用）\n"
+        "-- lua/xiru_fancha.lua —— 普通話拼音反查資料（供 lua/xiru.lua 的 ` 前綴反查使用）\n"
         "-- 由 tools/build_reverse.py 生成，勿手改。\n"
         "-- 格式：普通話音節|漢字|權重|西儒耳目資讀音\n"
         "return [==[\n" + data + "\n]==]\n"

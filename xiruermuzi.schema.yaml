@@ -3,7 +3,7 @@
 
 schema:
   schema_id: xiruermuzi
-  name: 明末漢語・西儒耳目資
+  name: 明末漢語
   version: "0.1.0"
   author:
     - 雪螢 SiqYin <siqyin@qq.com>（方案、詞庫）
@@ -17,13 +17,19 @@ schema:
 
     拼寫以「西儒耳目資拼音方案」為準：
       - 聲調以數字 1–5 標於音節末，輸入時不須打調號數字；
-      - 入聲以韻尾 q 表喉塞音 [ʔ]，如 baq 八、gueq 國；
+      - 入聲以韻尾 q 表喉塞音 [ʔ]，如 baq 八、gueq 國；輸入入聲時 q 可省略；
       - 變體字母依本體字母輸入：û→u、î→i、é→e，
         如 chun 得「唇」（chûn）、si 得「西」、zhuen 得「磚」（zhuén）。
-    預編輯碼會自動顯示預設候選的正確寫法（保留變體字母、不顯示調號數字）。
 
-    普通話拼音反查：以 x 起頭（x 在明末拼音中不作為聲母，空出專用），
-    例如 xchun、xguo；候選註釋顯示對應的西儒耳目資讀音。
+    聲調輔助輸入（可省略）：音節後可加 j 一聲、jj 二聲、x 三聲、xx 四聲、q 入聲。
+    簡拼相容：ui 可代 uei、un 可代 uen。預編輯碼一律顯示原始全拼（保留 q，不顯示調號數字）；
+    候選注音註釋預設帶聲調數字，如 chûn2、baq5。
+
+    普通話拼音反查：以 ` 起頭（與粵拼輸入法相同符號），例如 `chun、`guo；
+    候選註釋顯示對應的西儒耳目資讀音（帶聲調）。
+
+    擴展詞庫（搜狗兩庫）由 lua/xiru_phrases.lua 即時按各字所有讀音組合比對，
+    任何一字多讀組合皆可搜出該詞。
 
 switches:
   - name: ascii_mode
@@ -57,6 +63,7 @@ engine:
     - fallback_segmentor
   translators:
     - punct_translator
+    - lua_translator@*xiru*phrase_translator
     - script_translator
     - lua_translator@*xiru*fancha_translator
   filters:
@@ -65,11 +72,23 @@ engine:
     - lua_filter@*xiru*preedit_filter
 
 speller:
-  # 聲調數字不入碼；變體字母在詞庫碼中已折合為本體字母（û→u、î→i、é→e）
+  # 聲調輸入字母 j/jj/x/xx/q 與韻母全拼字母皆可輸入；j x q 在原拼寫中不作聲母或韻母，
+  # 只作可省略的聲調輸入字母（j 一聲、jj 二聲、x 三聲、xx 四聲、q 入聲），故字母表為完整 a–z。
   alphabet: abcdefghijklmnopqrstuvwxyz
   delimiter: " '"
   algebra:
-    - xform/\d//
+    # 字典碼＝基礎碼＋聲調數字；先把聲調數字轉成聲調輸入字母：
+    # j 一聲、jj 二聲、x 三聲、xx 四聲、q 入聲（先展開雙字母，再轉單字母，避免大小寫混淆）
+    - xform/4/xx/
+    - xform/2/jj/
+    - xlit/135/jxq/
+    # 聲調輸入字母可省略：保留原形，另衍生去掉末尾聲調字母的基礎形
+    - derive/^(.*)jj$/$1/
+    - derive/^(.*)xx$/$1/
+    - derive/^(.*[^jxq])[jxq]$/$1/
+    # 簡拼相容：ui 可代 uei、un 可代 uen（預編輯碼仍顯示原始全拼）
+    - derive/uei$/ui/
+    - derive/uen$/un/
 
 translator:
   dictionary: xiruermuzi
@@ -77,12 +96,12 @@ translator:
   spelling_hints: 100
   contextual_suggestions: false
 
-# 普通話拼音反查：x 起頭（明末拼音無 x 聲母，故以 x 為專用前綴）
+# 普通話拼音反查：以 ` 起頭（與粵拼輸入法 rime-cantonese 的普通話反查符號一致）
 # 由 lua/xiru.lua 的 fancha_translator 查內嵌資料（lua/xiru_fancha.lua），
 # 不依賴外部 luna_pinyin 方案或額外詞典。
 fancha:
   tag: fancha
-  prefix: "x"
+  prefix: "`"
   tips: 〔普通話〕
 
 punctuator:
@@ -94,4 +113,4 @@ key_binder:
 recognizer:
   import_preset: default
   patterns:
-    fancha: "^x[a-z']*$"
+    fancha: "^`[a-z']*$"

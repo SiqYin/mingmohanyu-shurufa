@@ -12,11 +12,8 @@ sort: by_weight
 # 產生大量 Encode failure 與數十 MB 的 table.bin，行動端部署會卡死。
 import_tables:
   - xiruermuzi.word
-  # 兩個搜狗擴展詞庫預設皆啟用；因本方案字表只收《西儒耳目資》的 10,453 字，
-  # 原始無碼詞庫直接導入會有大量詞條無法編碼（Encode failure）而卡住部署，
-  # 故由 tools/build_ext.py 預先編碼為 .xiru.dict.yaml（原始檔案保留不動）。
-  - sougouciku.xiru
-  - luna_pinyin.sogou.xiru
+  # 兩個搜狗擴展詞庫（sougouciku、luna_pinyin.sogou）已改由 lua/xiru_phrases.lua 的
+  # phrase_translator 即時按「所有讀音組合」比對，不再匯入 Rime 詞典，避免手機端部署膨脹。
 
 ...
 

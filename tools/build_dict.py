@@ -126,6 +126,15 @@ def fold(s):
              .replace("ü", "u").replace("ê", "e"))
 
 
+def input_code(py, tone):
+    """聲調輸入字母之前的字典碼：本體字母折合、去掉入聲韻尾 q，再加聲調數字。
+    入聲的 q 改由 speller.algebra 依聲調數字 5 衍生為聲調輸入字母。"""
+    base = fold(py)
+    if base.endswith("q"):
+        base = base[:-1]
+    return base + str(tone)
+
+
 def is_han(ch):
     o = ord(ch)
     return (0x3400 <= o <= 0x4DBF or 0x4E00 <= o <= 0x9FFF or 0xF900 <= o <= 0xFAFF
@@ -369,7 +378,7 @@ def main():
         if not chars.strip():
             continue
         py, tone = pinyin_syllable(it, fin)
-        code = fold(py) + str(tone)
+        code = input_code(py, tone)
         for ch in chars:
             if not is_han(ch):
                 continue
@@ -391,7 +400,7 @@ def main():
     if ai_path.exists():
         for r in csv.DictReader(ai_path.read_text(encoding="utf-8").splitlines(), delimiter="\t"):
             ch = r["字"]
-            code = fold(r["拼音"]) + str(r["调"])
+            code = input_code(r["拼音"], int(r["调"]))
             if (ch, code) in entries:
                 continue
             ai_entries[(ch, code)] = (r["拼音"], 200)
@@ -415,26 +424,28 @@ def main():
     lines.append("")
     (ROOT / "xiruermuzi.word.dict.yaml").write_text("\n".join(lines), encoding="utf-8")
 
-    # Lua 對照：漢字|字母碼（去調） -> 正確寫法
+    # Lua 對照：漢字|基礎碼|聲調 -> (預編輯碼寫法, 候選註釋帶調寫法)
     disp = {}
     conflicts = 0
+
+    def add_disp(ch, bare, py, tone):
+        key = f"{ch}|{bare}|{tone}"
+        val = (py, f"{py}{tone}")
+        if key in disp and disp[key] != val:
+            conflicts += 1
+            return
+        disp[key] = val
+
     for (ch, code), (py, w) in entries.items():
         bare = re.sub(r"\d+$", "", code)
-        simp = ts.get(ch, ch)
-        for c in (ch, simp):
-            k = f"{c}|{bare}"
-            if k in disp and disp[k] != py:
-                conflicts += 1
-                continue
-            disp[k] = py
+        tone = int(code[-1])
+        add_disp(ch, bare, py, tone)
+        add_disp(ts.get(ch, ch), bare, py, tone)
     for (ch, code), (py, w) in ai_entries.items():
         bare = re.sub(r"\d+$", "", code)
-        k = f"{ch}|{bare}"
-        if k in disp and disp[k] != py:
-            conflicts += 1
-            continue
-        disp[k] = py
-    data = "\n".join(f"{k}|{v}" for k, v in sorted(disp.items()))
+        tone = int(code[-1])
+        add_disp(ch, bare, py, tone)
+    data = "\n".join(f"{k}|{v[0]}|{v[1]}" for k, v in sorted(disp.items()))
     template = TEMPLATE.read_text(encoding="utf-8")
     lua = template.replace("@@DATA@@", data)
     (ROOT / "lua" / "xiru.lua").write_text(lua, encoding="utf-8")
@@ -442,14 +453,28 @@ def main():
     # 字頭讀音表（供 tools/build_reverse.py 生成普通話反查 Lua 資料）
     readings = defaultdict(list)
     for (ch, code), (py, w) in entries.items():
-        readings[ch].append((w, py))
+        readings[ch].append((w, py + str(code[-1])))
     for (ch, code), (py, w) in ai_entries.items():
-        readings[ch].append((w, py))
+        readings[ch].append((w, py + str(code[-1])))
     read_lines = ["漢字\t拼音\t權重"]
     for ch in sorted(readings):
         for w, py in sorted(readings[ch], key=lambda x: (-x[0], x[1])):
             read_lines.append(f"{ch}\t{py}\t{w}")
     (ROOT / "tools" / "readings.tsv").write_text("\n".join(read_lines) + "\n", encoding="utf-8")
+
+    # 字音全表（供 tools/build_ext.py 生成 lua/xiru_phrases.lua）
+    cr = {}
+    for (ch, code), (py, w) in entries.items():
+        key = (ch, code[:-1], int(code[-1]))
+        cr.setdefault(key, (py, py + str(code[-1])))
+    for (ch, code), (py, w) in ai_entries.items():
+        key = (ch, code[:-1], int(code[-1]))
+        cr.setdefault(key, (py, py + str(code[-1])))
+    cr_lines = ["漢字	基礎碼	聲調	預編輯碼	注音"]
+    for (ch, base, tone) in sorted(cr, key=lambda x: (x[0], x[1], x[2])):
+        pre, com = cr[(ch, base, tone)]
+        cr_lines.append(f"{ch}	{base}	{tone}	{pre}	{com}")
+    (ROOT / "tools" / "char_readings.tsv").write_text("\n".join(cr_lines) + "\n", encoding="utf-8")
 
     # 異體字對映表：西表原字 -> 規範繁體字（保留／轉換）
     norm_lines = ["西表原字\t規範繁體\t處理"]

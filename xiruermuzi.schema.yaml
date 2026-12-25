@@ -58,7 +58,6 @@ engine:
   translators:
     - punct_translator
     - script_translator
-    - reverse_lookup_translator
     - lua_translator@*xiru*fancha_translator
   filters:
     - simplifier

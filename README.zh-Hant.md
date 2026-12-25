@@ -31,7 +31,7 @@
 
 本方案列 21 個聲母（含零聲母）、62 個韻母（舒聲 45、入聲 17）與五類聲調。原書注音由聲母字母與小韻（帶調號）組成；IPA 依 UntPhesoca〈AWs-343《西儒耳目資》音系〉轉寫；拼音在音節末尾以數字 1–5 標調，入聲另帶韻尾 q。例：西 sī [si⁴⁴] si1；江 kiām [kjaŋ⁴⁴] giang1；國 kuĕ [kwɛʔ²³] guéq5；八 pă [paʔ²³] baq5。
 
-原始字音表取自《西儒耳目資·列音韻譜》，共 10,453 個單字、14,472 條讀音。產生輸入法詞庫時，按 Rime 八股文（essay.txt）的字集歸一並盡量轉換為規範繁體字：原表 10,453 字全部收錄，不作剔除；其中 486 字轉換為對應的規範繁體字，9,967 個無標準字對應的異體字或生僻字按原字收入。最終詞庫共 10,173 字、14,282 條讀音（轉換後同字同碼合併），原字與規範字的對應見 tools/char_normalization.tsv。
+原始字音表取自《西儒耳目資·列音韻譜》，共 10,453 個單字、14,472 條讀音。產生輸入法詞庫時，按 Rime 八股文（essay.txt）的字集歸一並盡量轉換為規範繁體字：原表 10,453 字全部收錄，不作剔除；其中 486 字轉換為對應的規範繁體字，9,967 個無標準字對應的異體字或生僻字按原字收入。最終詞庫共 10,173 字、14,282 條讀音（轉換後同字同碼合併），原字與規範字的對應見 tools/char_normalization.tsv。另加入粵拼對照 AI 推導：17,208 字、20,036 條讀音（標記為 AI 推導），詞庫合計 27,175 字、34,318 條。
 ---
 
 <a id="s2"></a>
@@ -184,6 +184,22 @@
 3. 重新部署（小狼毫：右鍵系統匣圖示 →「重新部署」；同文 Trime：部署／重新部署）。
 4. 切換方案：按 `F4`，或於方案選單中選擇「**明末漢語・西儒耳目資**」。
 
+### 手機端（同文 Trime）所需檔案与目录
+
+- **放在哪个目录**：`/storage/emulated/0/rime/`（即 Trime 的「使用者資料夾」；不是 `rime/build/`，也不要多套一层子目录）。
+- **放哪些檔案**（直接放在 `/storage/emulated/0/rime/` 下）：
+  - `xiruermuzi.schema.yaml`
+  - `xiruermuzi.dict.yaml`
+  - `xiruermuzi.word.dict.yaml`
+  - `sougouciku.xiru.dict.yaml`
+  - `luna_pinyin.sogou.xiru.dict.yaml`
+  - `default.custom.yaml`（或在自己现有的 `default.custom.yaml` 的 `schema_list:` 顶部加入 `- {schema: xiruermuzi}`）
+- **放哪些子檔案夹**（保持层级）：`/storage/emulated/0/rime/lua/`，內含 `xiru.lua` 与 `xiru_fancha.lua` 两个檔案。
+- **不需要複製**：原始无码词库 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`（共约 18 MB）、`tools/`、`images/`、`README*`、`.git/`。
+- 部署前建议刪除 `/storage/emulated/0/rime/build/` 中舊的 `xiruermuzi.*`（或整个 `build/`），让 Trime 重新編譯。
+- 日誌若出现 `Failed to deploy theme config file '思无邪45键.trime.yaml'`，是 Trime 当前所选面板檔案缺失，请在 Trime 設定中重新选择已安装的面板（與方案無關，但可能導致键盘显示或應用程式異常）。
+
+
 > 本方案需要 librime-lua 支援（主流 Rime 前端已內建）。
 
 ---
@@ -247,7 +263,7 @@
 
 詞庫字頭為整理後之規範傳統字形，**預設輸出繁體**；於方案選單切換為「简体」時經 Rime 之 simplifier 輸出簡體字形。異體字（如 羣、畱、甎、脣、䘏、賉、擡）已歸一為現代通行字形（群、留、磚、唇、恤、抬），以利日常使用；原始異體字形與全部讀音可於[字音查詢站](https://github.com/SiqYin/xiruermuzi-ziyin)查閱。
 
-**擴展詞庫**：`sougouciku` 與大型 `luna_pinyin.sogou` 兩個搜狗詞庫預設皆已啟用，由 `xiruermuzi.dict.yaml` 引入預先編碼的 `sougouciku.xiru.dict.yaml` 與 `luna_pinyin.sogou.xiru.dict.yaml`。原始詞庫是不含音節碼的純詞表，需由 Rime 參照字表自動編碼；本方案字表只收《西儒耳目資》的 10,453 個原字（10,173 個規範字頭），缺少大量現代常用字（如 鐵、型、苯、嗎、啊 等），直接導入原始詞庫會讓 Rime 逐條 Encode failure、部署極慢甚至卡死。`tools/build_ext.py` 已把原始詞庫中可映射的簡化／異體字形轉為字表字頭並寫出顯式西儒音節碼，只保留能用本方案打出的詞條（原始 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml` 保留不動）；要更新詞庫時重新執行該腳本即可。
+**擴展詞庫**：`sougouciku` 與大型 `luna_pinyin.sogou` 兩個搜狗詞庫預設皆已啟用，由 `xiruermuzi.dict.yaml` 引入預先編碼的 `sougouciku.xiru.dict.yaml` 與 `luna_pinyin.sogou.xiru.dict.yaml`。原始詞庫是不含音節碼的純詞表，需由 Rime 參照字表自動編碼；本方案字表只收《西儒耳目資》的 10,453 個原字（10,173 個規範字頭），缺少大量現代常用字（如 鐵、型、苯、嗎、啊 等），直接導入原始詞庫會讓 Rime 逐條 Encode failure、部署極慢甚至卡死。`tools/build_ext.py` 已把原始詞庫中可映射的簡化／異體字形轉為字表字頭並寫出顯式西儒音節碼，只保留能用本方案打出的詞條（原始 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml` 保留不動）；要更新詞庫時重新執行該腳本即可。大型詞庫若把 85 萬條全部預先編碼，檔案達 39 MB、編譯後 table 達 38.5 MB，手機部署會長時間卡在部署並記憶體耗盡；因此 `tools/build_ext.py` 對大型詞庫精簡化：保留全部單字、雙字詞及 Rime essay 常用詞表內的詞語與成語（共 133,314 條、約 4 MB），小型詞庫 `sougouciku` 全量保留（35,759 條），加上字音表共約 20.3 萬條，本機部署約 1.5 秒、編譯 table 約 6.25 MB，兩庫均正常啟用。
 
 ---
 
@@ -273,9 +289,9 @@
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 前綴普通話反查、簡繁切換、lua 預編輯）
 ├── xiruermuzi.dict.yaml          主詞典（引入字音表與兩個預先編碼擴展詞庫；不啟用 preset 詞彙）
-├── xiruermuzi.word.dict.yaml     單字字音表（10,173 字、14,282 條；碼為折合變體字母之拼音＋調號數字）
-├── sougouciku.xiru.dict.yaml     搜狗擴展詞庫（預先編碼，預設啟用）
-├── luna_pinyin.sogou.xiru.dict.yaml 大型搜狗擴展詞庫（預先編碼，預設啟用）
+├── xiruermuzi.word.dict.yaml     單字字音表（原表 10,173 字、14,282 條 + AI 推導 17,208 字、20,036 條，合計 27,175 字、34,318 條）
+├── sougouciku.xiru.dict.yaml     搜狗擴展詞庫（全量 35,759 條，預先編碼，預設啟用）
+├── luna_pinyin.sogou.xiru.dict.yaml 大型搜狗擴展詞庫（精簡為 133,314 條常用詞與成語，預先編碼，預設啟用）
 ├── sougouciku.dict.yaml          原始搜狗詞庫（轉換來源，不直接導入）
 ├── luna_pinyin.sogou.dict.yaml   原始大型搜狗詞庫（約 16 MB，轉換來源，不直接導入）
 ├── images/                       四語例圖（總覽、拼寫規則）

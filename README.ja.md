@@ -31,7 +31,7 @@
 
 本方案は声母 21（ゼロ声母を含む）、韻母 62（舒声 45・入声 17）、声調五類を列挙します。原書の注音は声母字母と小韻（声調記号付き）からなり、IPA は UntPhesoca「AWs-343『西儒耳目資』音系」による転写、拼音は音節末の数字 1–5 で声調を示し、入声は韻尾 q を伴います。例：西 sī [si⁴⁴] si1、江 kiām [kjaŋ⁴⁴] giang1、國 kuĕ [kwɛʔ²³] guéq5、八 pă [paʔ²³] baq5。
 
-原表は『西儒耳目資·列音韻譜』で、10,453 字・14,472 条です。入力辞書の生成時には Rime 八股文（essay.txt）の字集に合わせて可能な限り正規の繁体字へ統一し、原表の 10,453 字はすべて収録して除外は行いません。うち 486 字を対応する規範繁体字へ変換し、標準字の対応がない異体字・生僻字 9,967 字は原字のまま収録しました。最終的な辞書は 10,173 字・14,282 条です（変換後に同一字・同一コードは統合）。原字と規範字の対応は tools/char_normalization.tsv にあります。
+原表は『西儒耳目資·列音韻譜』で、10,453 字・14,472 条です。入力辞書の生成時には Rime 八股文（essay.txt）の字集に合わせて可能な限り正規の繁体字へ統一し、原表の 10,453 字はすべて収録して除外は行いません。うち 486 字を対応する規範繁体字へ変換し、標準字の対応がない異体字・生僻字 9,967 字は原字のまま収録しました。最終的な辞書は 10,173 字・14,282 条です（変換後に同一字・同一コードは統合）。原字と規範字の対応は tools/char_normalization.tsv にあります。さらに粤拼対照による AI 推定 17,208 字・20,036 条の読音を追加し（AI 推定と標示）、辞書全体で 27,175 字・34,318 条となります。
 ---
 
 <a id="s2"></a>
@@ -184,6 +184,16 @@
 3. Rime を再配置します（小狼毫：トレイアイコン右クリック →「重新部署」、同文 Trime：部署／再部署）。
 4. `F4` または方案メニューから「**明末漢語・西儒耳目資**」を選びます。
 
+### Android（同文 Trime）で必要なファイルとフォルダ
+
+- **置き場所**：`/storage/emulated/0/rime/`（Trime のユーザーフォルダ。`rime/build/` ではない。余分な階層も作らない）。
+- **ファイル**（`/storage/emulated/0/rime/` 直下）：`xiruermuzi.schema.yaml`、`xiruermuzi.dict.yaml`、`xiruermuzi.word.dict.yaml`、`sougouciku.xiru.dict.yaml`、`luna_pinyin.sogou.xiru.dict.yaml`、`default.custom.yaml`（既存の `schema_list:` 先頭に `- {schema: xiruermuzi}` を追加でも可）。
+- **サブフォルダ**（階層維持）：`/storage/emulated/0/rime/lua/` に `xiru.lua` と `xiru_fancha.lua`。
+- **コピー不要**：元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml`（計約 18 MB）、`tools/`、`images/`、`README*`、`.git/`。
+- 展開前に `/storage/emulated/0/rime/build/` 内の古い `xiruermuzi.*`（または `build/` 全体）を削除してください。
+- ログに `Failed to deploy theme config file '思无邪45键.trime.yaml'` と出る場合、Trime の選択中テーマファイルが欠けています。Trime 設定でインストール済みテーマを選び直してください（本方案とは無関係ですがキーボード表示やアプリ異常の原因になります）。
+
+
 > librime-lua 対応が必要です（主要な Rime フロントエンドには組み込まれています）。
 
 ---
@@ -247,7 +257,7 @@
 
 辞書の字頭は整理した規範的な伝統字形です。**既定では繁体字で出力**し、方案の切替で「简体」にすると Rime の simplifier により簡体字で出力します。原表の異体字（羣・畱・甎・脣・䘏・賉・擡 など）は日常利用のため現代の通行字形（群・留・磚・唇・恤・抬）に統一しました。原表の異体字形と全読音は[字音検索サイト](https://github.com/SiqYin/xiruermuzi-ziyin)で確認できます。
 
-**拡張辞書**：`sougouciku` と大型の `luna_pinyin.sogou` は既定でどちらも有効で、`xiruermuzi.dict.yaml` が事前符号化済みの `sougouciku.xiru.dict.yaml`・`luna_pinyin.sogou.xiru.dict.yaml` を読み込みます。元の辞書は音節コードを持たない純粋な語彙表で、Rime が字表から自動符号化します。本方案の字表は『西儒耳目資』の原字 10,453 字（規範字頭 10,173 字）のみで、現代の常用字（鐵・型・苯・嗎・啊 など）を多く欠くため、元の辞書をそのまま読み込むと符号化できない語条ごとに Encode failure が発生し、配置が極端に遅くなる／止まることがあります。`tools/build_ext.py` が簡体字・異体字を字表の字頭へ変換し、西儒音節コードを明示的に書き出し、本方案で入力可能な語条だけを収録します（元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml` はそのまま保持）。辞書を更新する際は同スクリプトを再実行してください。
+**拡張辞書**：`sougouciku` と大型の `luna_pinyin.sogou` は既定でどちらも有効で、`xiruermuzi.dict.yaml` が事前符号化済みの `sougouciku.xiru.dict.yaml`・`luna_pinyin.sogou.xiru.dict.yaml` を読み込みます。元の辞書は音節コードを持たない純粋な語彙表で、Rime が字表から自動符号化します。本方案の字表は『西儒耳目資』の原字 10,453 字（規範字頭 10,173 字）のみで、現代の常用字（鐵・型・苯・嗎・啊 など）を多く欠くため、元の辞書をそのまま読み込むと符号化できない語条ごとに Encode failure が発生し、配置が極端に遅くなる／止まることがあります。`tools/build_ext.py` が簡体字・異体字を字表の字頭へ変換し、西儒音節コードを明示的に書き出し、本方案で入力可能な語条だけを収録します（元の `sougouciku.dict.yaml`・`luna_pinyin.sogou.dict.yaml` はそのまま保持）。辞書を更新する際は同スクリプトを再実行してください。大型辞書の 85 万条をすべて事前符号化すると 39 MB、コンパイル後の table は 38.5 MB になり、携帯端末では展開が長時間止まりメモリ不足で落ちます。そのため `tools/build_ext.py` は大型辞書を、全 1・2 字語および Rime essay 常用語表に含まれる語句・成語（133,314 条、約 4 MB）に絞り込み、小型 `sougouciku` は全量（35,759 条）を保持します。字音表と合わせ約 20.3 万条で、ローカル展開は約 1.5 秒、table は約 6.25 MB となり、両辞書とも有効のまま使えます。
 
 ---
 
@@ -273,9 +283,9 @@
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 接頭辞の普通話逆引き・簡繁切替・lua preedit）
 ├── xiruermuzi.dict.yaml          主辞書（字音表と事前符号化済み拡張辞書 2 つを読み込み、preset 語彙は無効）
-├── xiruermuzi.word.dict.yaml     単字字音表（10,173 字・14,282 条。コードは変体字母を折合した拼音＋声調数字）
-├── sougouciku.xiru.dict.yaml     搜狗拡張辞書（事前符号化済み、既定で有効）
-├── luna_pinyin.sogou.xiru.dict.yaml 大型搜狗拡張辞書（事前符号化済み、既定で有効）
+├── xiruermuzi.word.dict.yaml     単字字音表（原表 10,173 字・14,282 条＋AI 推定 17,208 字・20,036 条＝27,175 字・34,318 条）
+├── sougouciku.xiru.dict.yaml     搜狗拡張辞書（全量 35,759 条、事前符号化済み、既定で有効）
+├── luna_pinyin.sogou.xiru.dict.yaml 大型搜狗拡張辞書（常用語・成語 133,314 条に精選、事前符号化済み、既定で有効）
 ├── sougouciku.dict.yaml          元の搜狗辞書（変換元、直接読み込まない）
 ├── luna_pinyin.sogou.dict.yaml   元の大型搜狗辞書（約 16 MB、変換元、直接読み込まない）
 ├── images/                       4言語の例図（概要、表記規則）

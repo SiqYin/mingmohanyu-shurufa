@@ -58,6 +58,19 @@ def load_opencc_graph():
     return graph
 
 
+def load_essay():
+    """Rime essay.txt 常用詞表：用於篩選大型擴展詞庫中值得保留的常用詞與成語。"""
+    p = CACHE / "essay.txt"
+    if not p.exists():
+        return set()
+    out = set()
+    for line in p.read_text("utf-8").splitlines():
+        parts = line.split("\t")
+        if parts and len(parts[0]) >= 2:
+            out.add(parts[0])
+    return out
+
+
 def main():
     code_best = {}
     for line in WORD.read_text("utf-8").splitlines():
@@ -70,6 +83,8 @@ def main():
                     code_best[ch] = (code, w)
     chars = set(code_best)
     print(f"字表字頭 {len(chars)}")
+    essay = load_essay()
+    print(f"essay 常用詞 {len(essay)}")
 
     graph = load_opencc_graph()
 
@@ -112,7 +127,7 @@ def main():
             codes.append(code_best[rep][0])
         return "".join(out_chars), " ".join(codes), changed
 
-    def process(src_name, out_name, fmt):
+    def process(src_name, out_name, fmt, prune=False):
         src = ROOT / src_name
         out = ROOT / out_name
         seen = set()
@@ -121,10 +136,17 @@ def main():
             f"# 由 tools/build_ext.py 自原始詞庫 {src_name} 轉換：",
             "# 將可映射字形轉為本方案字頭，預先寫出西儒音節碼；",
             "# 含字表外字符、無法以本方案編碼的詞條不入表（原始檔案保留）。",
+        ]
+        if prune:
+            lines += [
+                "# 大型詞庫精簡：只保留單字、雙字詞及 Rime essay 常用詞表內之詞語／成語，",
+                "# 以控制行動端部署體積（原始 85 萬條全部預編碼會達 39 MB，手機部署會記憶體爆滿而卡死）。",
+            ]
+        lines += [
             "---", f"name: {out_name[:-len('.dict.yaml')]}",
             'version: "2022.3.31"', "sort: by_weight", "...", "",
         ]
-        total = ok = skip = changed_n = 0
+        total = ok = skip = changed_n = pruned = 0
         started = False
         for raw in src.read_text("utf-8").splitlines():
             line = raw.strip()
@@ -153,16 +175,19 @@ def main():
             if key in seen:
                 continue
             seen.add(key)
+            if prune and not (len(out_phrase) <= 2 or out_phrase in essay):
+                pruned += 1
+                continue
             ok += 1
             if changed:
                 changed_n += 1
             w = int(weight) if weight.isdigit() and int(weight) > 0 else 100
             lines.append(f"{out_phrase}\t{code}\t{w}")
         out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        print(f"{out_name}：原始 {total}、入表 {ok}、跳過 {skip}、字形轉換 {changed_n}、{out.stat().st_size} bytes")
+        print(f"{out_name}：原始 {total}、入表 {ok}、跳過 {skip}、精簡 {pruned}、字形轉換 {changed_n}、{out.stat().st_size} bytes")
 
     process("sougouciku.dict.yaml", "sougouciku.xiru.dict.yaml", "tab")
-    process("luna_pinyin.sogou.dict.yaml", "luna_pinyin.sogou.xiru.dict.yaml", "line")
+    process("luna_pinyin.sogou.dict.yaml", "luna_pinyin.sogou.xiru.dict.yaml", "line", prune=True)
 
 
 if __name__ == "__main__":

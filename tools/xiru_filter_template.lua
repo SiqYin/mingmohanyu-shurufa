@@ -41,12 +41,13 @@ local function map_word(text, code)
   return nil
 end
 
-local function utf8_chars(s)
-  local out = {}
-  for _, cp in utf8.codes(s or '') do
-    out[#out + 1] = utf8.char(cp)
+-- 計算字串的 Unicode 字元數（純位元組模式，不依賴 Lua 5.3+ 的 utf8 庫，兼容 Trime／LuaJIT）
+local function nchars(s)
+  local n = 0
+  for _ in (s or ''):gmatch('[%z\1-\127\194-\244][\128-\191]*') do
+    n = n + 1
   end
-  return out
+  return n
 end
 
 -- 將註釋中的一個或多個字母碼改寫為西儒拼音寫法
@@ -88,8 +89,8 @@ function M.preedit_filter(input, env)
       local mc = map_comment(text, comment)
       if mc then new_comment = mc end
     else
-      local chars = utf8_chars(text)
-      if #chars == 1 then
+      local nchar = nchars(text)
+      if nchar == 1 then
         local d = nil
         if comment ~= '' then
           local first = comment:match('^[^%s,，;；/]+')

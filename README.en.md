@@ -31,7 +31,7 @@ The *Xiru Ermuzi* (西儒耳目資) is a late-Ming phonological work compiled by
 
 The scheme lists 21 initials (including the zero initial), 62 finals (45 open-syllable, 17 entering-tone) and five tones. Source readings consist of an initial letter plus a final (with tone mark); IPA follows UntPhesoca, “AWs-343 Xiru Ermuzi phonology”; pinyin marks the tone with digits 1–5 at the end of the syllable, and entering-tone syllables also take the coda q. Examples: 西 sī [si⁴⁴] si1; 江 kiām [kjaŋ⁴⁴] giang1; 國 kuĕ [kwɛʔ²³] guéq5; 八 pă [paʔ²³] baq5.
 
-The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,472 readings. When building the input dictionary, characters are normalised to the standard traditional set of Rime's essay.txt (八股文) where possible: all 10,453 source characters are retained and none are omitted; 486 are converted to their standard traditional counterparts, while 9,967 variant or rare characters without a standard counterpart are kept as-is. The final dictionary contains 10,173 characters and 14,282 readings (identical character-code pairs are merged after conversion); the mapping is in tools/char_normalization.tsv.
+The source table comes from the Xiru Ermuzi · Lieyin Yunpu: 10,453 characters and 14,472 readings. When building the input dictionary, characters are normalised to the standard traditional set of Rime's essay.txt (八股文) where possible: all 10,453 source characters are retained and none are omitted; 486 are converted to their standard traditional counterparts, while 9,967 variant or rare characters without a standard counterpart are kept as-is. The final dictionary contains 10,173 characters and 14,282 readings (identical character-code pairs are merged after conversion); the mapping is in tools/char_normalization.tsv.On top of that, 17,208 Cantonese-only characters with 20,036 AI-derived readings are included (marked as AI-derived), giving 27,175 characters and 34,318 entries in total.
 ---
 
 <a id="s2"></a>
@@ -184,6 +184,16 @@ This is a Rime input method schema for Weasel, Squirrel, Trime, fcitx-rime and o
 3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”; Trime: deploy/redeploy).
 4. Switch schema with `F4` or choose **明末漢語・西儒耳目資** in the schema menu.
 
+### Files and folders required on Android (Trime)
+
+- **Where**: `/storage/emulated/0/rime/` (Trime's user data folder; not `rime/build/`, and no extra nested folder).
+- **Files** (directly under `/storage/emulated/0/rime/`): `xiruermuzi.schema.yaml`, `xiruermuzi.dict.yaml`, `xiruermuzi.word.dict.yaml`, `sougouciku.xiru.dict.yaml`, `luna_pinyin.sogou.xiru.dict.yaml`, and `default.custom.yaml` (or add `- {schema: xiruermuzi}` at the top of the existing `schema_list:`).
+- **Subfolder** (keep hierarchy): `/storage/emulated/0/rime/lua/` containing `xiru.lua` and `xiru_fancha.lua`.
+- **Do not copy**: raw `sougouciku.dict.yaml`, `luna_pinyin.sogou.dict.yaml` (~18 MB), `tools/`, `images/`, `README*`, `.git/`.
+- Before deploying, delete stale `build/xiruermuzi.*` (or the whole `rime/build/`) so Trime recompiles.
+- If the log says `Failed to deploy theme config file '思无邪45键.trime.yaml'`, the selected Trime theme file is missing; re-select an installed theme in Trime settings (unrelated to this scheme, but it may break the keyboard UI/app).
+
+
 > The schema requires librime-lua support (included in mainstream Rime frontends).
 
 ---
@@ -247,7 +257,7 @@ This is implemented in `lua/xiru.lua` (`lua_filter@*xiru*preedit_filter`): a map
 
 Dictionary head characters are standardised traditional forms. **Traditional output is the default**; switch the schema option to 简体 to convert output to simplified characters with Rime's simplifier. Variant glyphs in the source (羣, 畱, 甎, 脣, 䘏, 賉, 擡, etc.) have been normalised to modern standard characters (群, 留, 磚, 唇, 恤, 抬) for everyday use. The original variants and all readings can be looked up on the [character lookup site](https://github.com/SiqYin/xiruermuzi-ziyin).
 
-**Extension dictionaries**: both `sougouciku` and the large `luna_pinyin.sogou` are enabled by default through the pre-encoded `sougouciku.xiru.dict.yaml` and `luna_pinyin.sogou.xiru.dict.yaml` imported by `xiruermuzi.dict.yaml`. The raw dictionaries contain only phrases without codes and rely on Rime auto-encoding from the single-character table. This scheme's table covers only the 10,453 source characters of the Xiru Ermuzi (10,173 normalised headwords), so many modern common characters (e.g. 鐵, 型, 苯, 嗎, 啊) are absent; importing the raw dictionaries directly makes Rime report Encode failure for each unencodable phrase and can make deployment extremely slow or hang. `tools/build_ext.py` maps simplified/variant glyphs to table headwords, writes explicit Xiru syllable codes, and keeps only phrases that can actually be typed in this scheme (the raw `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` are left untouched); rerun that script to update the dictionaries.
+**Extension dictionaries**: both `sougouciku` and the large `luna_pinyin.sogou` are enabled by default through the pre-encoded `sougouciku.xiru.dict.yaml` and `luna_pinyin.sogou.xiru.dict.yaml` imported by `xiruermuzi.dict.yaml`. The raw dictionaries contain only phrases without codes and rely on Rime auto-encoding from the single-character table. This scheme's table covers only the 10,453 source characters of the Xiru Ermuzi (10,173 normalised headwords), so many modern common characters (e.g. 鐵, 型, 苯, 嗎, 啊) are absent; importing the raw dictionaries directly makes Rime report Encode failure for each unencodable phrase and can make deployment extremely slow or hang. `tools/build_ext.py` maps simplified/variant glyphs to table headwords, writes explicit Xiru syllable codes, and keeps only phrases that can actually be typed in this scheme (the raw `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` are left untouched); rerun that script to update the dictionaries. Pre-encoding all 856k entries of the large dictionary produced a 39 MB source file and a 38.5 MB compiled table, which made on-device deployment hang and exhaust memory; `tools/build_ext.py` therefore prunes the large dictionary to all single/double-character words plus words and idioms present in Rime essay.txt (133,314 entries, ~4 MB), keeps the small `sougouciku` dictionary complete (35,759 entries), and with the character table yields about 203k entries: deployment takes ~1.5 s locally and the compiled table is ~6.25 MB, with both dictionaries enabled.
 
 ---
 
@@ -273,9 +283,9 @@ The scheme has no initial `x`, so the `x` key is free and serves as the prefix f
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime schema (x-prefix Mandarin lookup, simplified/traditional, lua preedit)
 ├── xiruermuzi.dict.yaml          main dictionary (imports the reading table and both pre-encoded extension dictionaries; preset vocabulary off)
-├── xiruermuzi.word.dict.yaml     character readings (10,173 characters, 14,282 entries; code = folded pinyin + tone digit)
-├── sougouciku.xiru.dict.yaml     Sogou extension dictionary (pre-encoded, enabled by default)
-├── luna_pinyin.sogou.xiru.dict.yaml  large Sogou extension dictionary (pre-encoded, enabled by default)
+├── xiruermuzi.word.dict.yaml     character readings (10,173 source chars/14,282 entries + 17,208 AI-derived chars/20,036 entries = 27,175 chars, 34,318 entries)
+├── sougouciku.xiru.dict.yaml     Sogou extension dictionary (complete, 35,759 entries, pre-encoded, enabled by default)
+├── luna_pinyin.sogou.xiru.dict.yaml  large Sogou extension dictionary (pruned to 133,314 common words/idioms, pre-encoded, enabled by default)
 ├── sougouciku.dict.yaml          raw Sogou dictionary (conversion source, not imported directly)
 ├── luna_pinyin.sogou.dict.yaml   raw large Sogou dictionary (~16 MB, conversion source, not imported directly)
 ├── images/                       localized figures (overview, spelling rules)

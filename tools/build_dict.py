@@ -432,7 +432,17 @@ def main():
     reader = csv.reader(raw, delimiter="\t")
     next(reader)
 
+    # 預讀 AI 推導字音原始集合：用於阻止「原表字↔AI 字」與「AI 字↔規範字」之間的跨音合併
+    ai_raw_rows = []
+    ai_raw_codes = defaultdict(set)
+    ai_path = ROOT / "tools" / "ai_derived.tsv"
+    if ai_path.exists():
+        ai_raw_rows = list(csv.DictReader(ai_path.read_text(encoding="utf-8").splitlines(), delimiter="\t"))
+        for r in ai_raw_rows:
+            ai_raw_codes[r["字"]].add(input_code(r["拼音"], int(r["调"])))
+
     entries = {}          # (char, code) -> (display, weight)
+    orig_table_codes = defaultdict(set)
     for row in reader:
         if len(row) < 12:
             continue
@@ -457,6 +467,10 @@ def main():
                     if std != ch and std in src_raw_chars:
                         std = ch
                         act = "kept"
+                    # 若規範目標字在 AI 表中已有記錄，亦保留原字不跨音覆蓋
+                    elif std != ch and std in ai_raw_codes:
+                        std = ch
+                        act = "kept"
                     norm_map[ch] = (std, act)
                 else:
                     norm_map[ch] = (None, act)
@@ -469,21 +483,48 @@ def main():
             old = entries.get(key)
             if old is None or w > old[1]:
                 entries[key] = (py, w)
+            orig_table_codes[std].add(code)
 
     # AI 推導字音（原表未收、由韻書與粵音折合之理論讀音）：獨立於原表，權重較低
+    # 嚴格原則：
+    # 1. 徹底阻止跨音合併（如 枱 [sy2/sy3/yi2] vs 檯 [tai2]、桝 vs 枡、秘 vs 祕、叁 vs 叄 等）；
+    # 2. 原則上同時保留原字形 orig 與規範目標字形 canon，使兩字形各自享有字音！
     ai_entries = {}
-    ai_path = ROOT / "tools" / "ai_derived.tsv"
-    if ai_path.exists():
-        for r in csv.DictReader(ai_path.read_text(encoding="utf-8").splitlines(), delimiter="\t"):
-            orig = r["字"]
-            ch = oc_canon(orig)
-            # 原表已有該規範字時，保留原本的傳統異體字（如 AI 的 為 不併入原表的 爲），各自保留讀音
-            if ch != orig and ch in src_raw_chars and orig not in st:
-                ch = orig
-            code = input_code(r["拼音"], int(r["调"]))
-            if (ch, code) in entries or (ch, code) in ai_entries:
-                continue
-            ai_entries[(ch, code)] = (r["拼音"], 200)
+    blocked_cross_merges = []
+    dual_kept = []
+    seen_pairs = set()
+    for r in ai_raw_rows:
+        orig = r["字"]
+        py_r = r["拼音"]
+        tone_r = int(r["调"])
+        code = input_code(py_r, tone_r)
+        canon = oc_canon(orig)
+
+        # 一律保留原字形 orig 及其自身讀音
+        if (orig, code) not in entries and (orig, code) not in ai_entries:
+            ai_entries[(orig, code)] = (py_r, 200)
+
+        if canon != orig:
+            orig_codes = ai_raw_codes.get(orig, set())
+            canon_codes = orig_table_codes.get(canon, set()) | ai_raw_codes.get(canon, set())
+            pair_key = (orig, canon)
+            if canon_codes and orig_codes != canon_codes:
+                # 跨音差異：嚴禁合併！兩字各自保留自身字音，互不污染
+                if pair_key not in seen_pairs:
+                    seen_pairs.add(pair_key)
+                    blocked_cross_merges.append((orig, canon, sorted(orig_codes), sorted(canon_codes)))
+            else:
+                # 同音正異體（或 canon 尚無讀音）：同時保留兩個字形，各自享有完整讀音
+                if pair_key not in seen_pairs:
+                    seen_pairs.add(pair_key)
+                    dual_kept.append((orig, canon))
+                if (canon, code) not in entries and (canon, code) not in ai_entries:
+                    ai_entries[(canon, code)] = (py_r, 200)
+
+    if blocked_cross_merges or dual_kept:
+        print(f"跨音合併已阻止 {len(blocked_cross_merges)} 對；雙字形並存 {len(dual_kept)} 對")
+        for o, c, oc_s, cc_s in blocked_cross_merges:
+            print(f"  [阻止跨音合併] {o} {oc_s} <-> {c} {cc_s}")
 
     # 主詞典
     lines = [

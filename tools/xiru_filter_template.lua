@@ -244,7 +244,15 @@ end
 -- 資料由 lua/xiru_phrases.lua 提供：syl 音節表、index 分區索引、read 各字讀音、data 分區詞表。
 -- 為避免每次按鍵都解析全部詞庫，依「詞長 + 首字讀音基礎碼」分區，只在需要時解析對應分區並快取。
 local SYL_SET = {}
-for s in SYL_RAW:gmatch('[^|]+') do SYL_SET[s] = true end
+-- 分詞時同樣接受簡拼（ui 代 uei、un 代 uen）與疑母 ng 省略，否則如 yinngui（因为）無法切出音節
+local function add_syl(s)
+  if SYL_SET[s] then return end
+  SYL_SET[s] = true
+  if s:sub(-3) == 'uei' then add_syl(s:sub(1, -4) .. 'ui') end
+  if s:sub(-3) == 'uen' then add_syl(s:sub(1, -4) .. 'un') end
+  if s:sub(1, 2) == 'ng' and #s > 2 then add_syl(s:sub(3)) end
+end
+for s in SYL_RAW:gmatch('[^|]+') do add_syl(s) end
 
 local PH = nil
 

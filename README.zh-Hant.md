@@ -208,14 +208,14 @@
 
 ### 手機端（同文 Trime）所需檔案与目录
 
-- **放在哪个目录**：`/storage/emulated/0/rime/`（即 Trime 的「使用者資料夾」；不是 `rime/build/`，也不要多套一层子目录）。
+- **放在哪个目录**：`/storage/emulated/0/rime/`（即 Trime 的「使用者資料夾」；不是 `rime/build/`，也不要多套一層子資料夾）。
 - **放哪些檔案**（直接放在 `/storage/emulated/0/rime/` 下）：
   - `xiruermuzi.schema.yaml`
   - `xiruermuzi.dict.yaml`
   - `xiruermuzi.word.dict.yaml`
   - `default.custom.yaml`（或在自己现有的 `default.custom.yaml` 的 `schema_list:` 顶部加入 `- {schema: xiruermuzi}`）
-- **放哪些子檔案夹**（保持层级）：`/storage/emulated/0/rime/lua/`，內含 `xiru.lua` 与 `xiru_fancha.lua` 两个檔案。
-- **不需要複製**：原始无码词库 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`（共约 18 MB）、`tools/`、`images/`、`README*`、`.git/`。
+- **放哪些子資料夾**（保持層級）：`/storage/emulated/0/rime/lua/`（`xiru.lua`、`xiru_fancha.lua`、`xiru_phrases.lua`）與 `/storage/emulated/0/rime/opencc/`（整份 `opencc/` 資料夾原樣複製）。
+- **不需要複製**：`sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`（轉換來源）、舊版 `*.xiru.dict.yaml`（已淘汰，如手機上仍有請刪除）、`tools/`、`images/`、`README*`、`.git/`。
 - 部署前建议刪除 `/storage/emulated/0/rime/build/` 中舊的 `xiruermuzi.*`（或整个 `build/`），让 Trime 重新編譯。
 - 日誌若出现 `Failed to deploy theme config file '思无邪45键.trime.yaml'`，是 Trime 当前所选面板檔案缺失，请在 Trime 設定中重新选择已安装的面板（與方案無關，但可能導致键盘显示或應用程式異常）。
 

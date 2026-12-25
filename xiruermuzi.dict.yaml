@@ -7,13 +7,16 @@
 name: xiruermuzi
 version: "0.1.0"
 sort: by_weight
-use_preset_vocabulary: true
+# 本詞典只收單字與擴展詞庫詞條；不可開啟 use_preset_vocabulary，
+# 否則 Rime 會嘗試把 essay.txt 的數萬個詞組逐條按本表編碼，
+# 產生大量 Encode failure 與數十 MB 的 table.bin，行動端部署會卡死。
 import_tables:
   - xiruermuzi.word
-  # 以下兩個擴展詞庫含大量無碼詞條，預設不啟用；取消註釋後行動端或會卡慢。
-  # 如需使用，刪除行首的 # 號後重新部署。
-  # - sougouciku
-  # - luna_pinyin.sogou
+  # 兩個搜狗擴展詞庫預設皆啟用；因本方案字表只收《西儒耳目資》的 10,453 字，
+  # 原始無碼詞庫直接導入會有大量詞條無法編碼（Encode failure）而卡住部署，
+  # 故由 tools/build_ext.py 預先編碼為 .xiru.dict.yaml（原始檔案保留不動）。
+  - sougouciku.xiru
+  - luna_pinyin.sogou.xiru
 
 ...
 

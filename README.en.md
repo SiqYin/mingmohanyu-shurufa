@@ -178,8 +178,8 @@ This is a Rime input method schema for Weasel, Squirrel, Trime, fcitx-rime and o
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
+   - `sougouciku.xiru.dict.yaml`, `luna_pinyin.sogou.xiru.dict.yaml` (both Sogou extension dictionaries, enabled by default and pre-encoded; the raw `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` are conversion sources and need not be copied at runtime)
    - `lua/xiru.lua`, `lua/xiru_fancha.lua` (keep the `lua` subdirectory)
-   - (optional) `sougouciku.dict.yaml`, `luna_pinyin.sogou.dict.yaml`: extension dictionaries, disabled by default (see section 6).
 2. No external `luna_pinyin` (or any other schema) is required: the Mandarin reverse-lookup data is bundled in `lua/xiru_fancha.lua`.
 3. Redeploy Rime (Weasel: right-click the tray icon → “Redeploy”; Trime: deploy/redeploy).
 4. Switch schema with `F4` or choose **明末漢語・西儒耳目資** in the schema menu.
@@ -247,7 +247,7 @@ This is implemented in `lua/xiru.lua` (`lua_filter@*xiru*preedit_filter`): a map
 
 Dictionary head characters are standardised traditional forms. **Traditional output is the default**; switch the schema option to 简体 to convert output to simplified characters with Rime's simplifier. Variant glyphs in the source (羣, 畱, 甎, 脣, 䘏, 賉, 擡, etc.) have been normalised to modern standard characters (群, 留, 磚, 唇, 恤, 抬) for everyday use. The original variants and all readings can be looked up on the [character lookup site](https://github.com/SiqYin/xiruermuzi-ziyin).
 
-**Extension dictionaries**: `sougouciku` and the large `luna_pinyin.sogou` (about 16 MB) are kept in the repository, but **both are commented out with `#` in `import_tables` of `xiruermuzi.dict.yaml` and are not deployed by default**. They contain many simplified-word entries whose characters are not in this scheme's headword set; enabling them floods deployment with Encode failures and log output and can make mobile frontends (especially Trime) hang during deployment or even crash. They are therefore disabled by default for stability. If you really need them, remove the leading `#` from the relevant line and redeploy at your own discretion regarding build time and stability; ordinary typing does not need them.
+**Extension dictionaries**: both `sougouciku` and the large `luna_pinyin.sogou` are enabled by default through the pre-encoded `sougouciku.xiru.dict.yaml` and `luna_pinyin.sogou.xiru.dict.yaml` imported by `xiruermuzi.dict.yaml`. The raw dictionaries contain only phrases without codes and rely on Rime auto-encoding from the single-character table. This scheme's table covers only the 10,453 source characters of the Xiru Ermuzi (10,173 normalised headwords), so many modern common characters (e.g. 鐵, 型, 苯, 嗎, 啊) are absent; importing the raw dictionaries directly makes Rime report Encode failure for each unencodable phrase and can make deployment extremely slow or hang. `tools/build_ext.py` maps simplified/variant glyphs to table headwords, writes explicit Xiru syllable codes, and keeps only phrases that can actually be typed in this scheme (the raw `sougouciku.dict.yaml` and `luna_pinyin.sogou.dict.yaml` are left untouched); rerun that script to update the dictionaries.
 
 ---
 
@@ -272,10 +272,12 @@ The scheme has no initial `x`, so the `x` key is free and serves as the prefix f
 ```text
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime schema (x-prefix Mandarin lookup, simplified/traditional, lua preedit)
-├── xiruermuzi.dict.yaml          main dictionary (imports the reading table; extension dictionaries commented out)
+├── xiruermuzi.dict.yaml          main dictionary (imports the reading table and both pre-encoded extension dictionaries; preset vocabulary off)
 ├── xiruermuzi.word.dict.yaml     character readings (10,173 characters, 14,282 entries; code = folded pinyin + tone digit)
-├── sougouciku.dict.yaml          extension dictionary (commented out by default, not deployed)
-├── luna_pinyin.sogou.dict.yaml   large extension dictionary (~16 MB, commented out by default, not deployed)
+├── sougouciku.xiru.dict.yaml     Sogou extension dictionary (pre-encoded, enabled by default)
+├── luna_pinyin.sogou.xiru.dict.yaml  large Sogou extension dictionary (pre-encoded, enabled by default)
+├── sougouciku.dict.yaml          raw Sogou dictionary (conversion source, not imported directly)
+├── luna_pinyin.sogou.dict.yaml   raw large Sogou dictionary (~16 MB, conversion source, not imported directly)
 ├── images/                       localized figures (overview, spelling rules)
 ├── lua/
 │   ├── xiru.lua                  preedit filter + Mandarin reverse lookup (fancha_translator)
@@ -284,6 +286,7 @@ mingmohanyu-shurufa/
 │   ├── source.tsv                source table + Unt transcription (1,522 rows)
 │   ├── build_dict.py             builds dictionaries, lua/xiru.lua and readings.tsv (normalised to the Rime essay.txt standard)
 │   ├── build_reverse.py          builds lua/xiru_fancha.lua (bundled Mandarin reverse-lookup data)
+│   ├── build_ext.py              pre-encodes the two raw Sogou dictionaries into .xiru.dict.yaml
 │   ├── readings.tsv              Xiru reading table per character (input to build_reverse.py)
 │   ├── char_normalization.tsv    source character → standard traditional character (kept / mapped)
 │   └── xiru_filter_template.lua  Lua template (preedit filter + reverse lookup)

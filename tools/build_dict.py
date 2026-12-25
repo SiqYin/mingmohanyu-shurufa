@@ -392,7 +392,7 @@ def main():
         "# 由 tools/build_dict.py 自 tools/source.tsv 生成，勿手改。",
         "# 碼為本體字母折合後的拼音＋聲調數字（û→u、î→i、é→e）；輸入時聲調數字不入碼。",
         "---", "name: xiruermuzi.word", 'version: "0.1.0"',
-        "sort: by_weight", "use_preset_vocabulary: true", "...", "",
+        "sort: by_weight", "...", "",
     ]
     for (ch, code), (py, w) in sorted(entries.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         lines.append(f"{ch}\t{code}\t{w}")

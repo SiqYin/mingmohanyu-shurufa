@@ -178,8 +178,8 @@
    - `xiruermuzi.schema.yaml`
    - `xiruermuzi.dict.yaml`
    - `xiruermuzi.word.dict.yaml`
+   - `sougouciku.xiru.dict.yaml`、`luna_pinyin.sogou.xiru.dict.yaml`（預設啟用之兩個搜狗擴展詞庫，已預先編碼；原始 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml` 為轉換來源，執行時不需複製）
    - `lua/xiru.lua`、`lua/xiru_fancha.lua`（請保留 `lua` 子目錄）
-   - （選用）`sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml`：擴展詞庫，預設未啟用，見第六節。
 2. 無須另裝 `luna_pinyin`（朙月拼音）或其他外部方案：普通話反查資料已內嵌於 `lua/xiru_fancha.lua`。
 3. 重新部署（小狼毫：右鍵系統匣圖示 →「重新部署」；同文 Trime：部署／重新部署）。
 4. 切換方案：按 `F4`，或於方案選單中選擇「**明末漢語・西儒耳目資**」。
@@ -247,7 +247,7 @@
 
 詞庫字頭為整理後之規範傳統字形，**預設輸出繁體**；於方案選單切換為「简体」時經 Rime 之 simplifier 輸出簡體字形。異體字（如 羣、畱、甎、脣、䘏、賉、擡）已歸一為現代通行字形（群、留、磚、唇、恤、抬），以利日常使用；原始異體字形與全部讀音可於[字音查詢站](https://github.com/SiqYin/xiruermuzi-ziyin)查閱。
 
-**擴展詞庫**：`sougouciku` 與大型詞庫 `luna_pinyin.sogou`（約 16 MB）雖保留於倉庫中，但在 `xiruermuzi.dict.yaml` 的 `import_tables` 裡**預設均以 `#` 註解，不參與部署**。這兩個詞庫含大量未收於本方案字頭的簡化字詞條，啟用後部署階段會產生大量 Encode failure／日誌，行動端（尤其同文 Trime）容易卡在部署甚至把輸入法卡崩；為穩定起見預設關閉。如確需使用，自行刪去對應行首的 `#` 後重新部署，並自行評估耗時與穩定性；一般打字不需要啟用。
+**擴展詞庫**：`sougouciku` 與大型 `luna_pinyin.sogou` 兩個搜狗詞庫預設皆已啟用，由 `xiruermuzi.dict.yaml` 引入預先編碼的 `sougouciku.xiru.dict.yaml` 與 `luna_pinyin.sogou.xiru.dict.yaml`。原始詞庫是不含音節碼的純詞表，需由 Rime 參照字表自動編碼；本方案字表只收《西儒耳目資》的 10,453 個原字（10,173 個規範字頭），缺少大量現代常用字（如 鐵、型、苯、嗎、啊 等），直接導入原始詞庫會讓 Rime 逐條 Encode failure、部署極慢甚至卡死。`tools/build_ext.py` 已把原始詞庫中可映射的簡化／異體字形轉為字表字頭並寫出顯式西儒音節碼，只保留能用本方案打出的詞條（原始 `sougouciku.dict.yaml`、`luna_pinyin.sogou.dict.yaml` 保留不動）；要更新詞庫時重新執行該腳本即可。
 
 ---
 
@@ -272,10 +272,12 @@
 ```text
 mingmohanyu-shurufa/
 ├── xiruermuzi.schema.yaml        Rime 方案（x 前綴普通話反查、簡繁切換、lua 預編輯）
-├── xiruermuzi.dict.yaml          主詞典（引入字音表；擴展詞庫預設以 # 註解）
+├── xiruermuzi.dict.yaml          主詞典（引入字音表與兩個預先編碼擴展詞庫；不啟用 preset 詞彙）
 ├── xiruermuzi.word.dict.yaml     單字字音表（10,173 字、14,282 條；碼為折合變體字母之拼音＋調號數字）
-├── sougouciku.dict.yaml          擴展詞庫（預設以 # 註解，不參與部署）
-├── luna_pinyin.sogou.dict.yaml   大型擴展詞庫（約 16 MB，預設以 # 註解，不參與部署）
+├── sougouciku.xiru.dict.yaml     搜狗擴展詞庫（預先編碼，預設啟用）
+├── luna_pinyin.sogou.xiru.dict.yaml 大型搜狗擴展詞庫（預先編碼，預設啟用）
+├── sougouciku.dict.yaml          原始搜狗詞庫（轉換來源，不直接導入）
+├── luna_pinyin.sogou.dict.yaml   原始大型搜狗詞庫（約 16 MB，轉換來源，不直接導入）
 ├── images/                       四語例圖（總覽、拼寫規則）
 ├── lua/
 │   ├── xiru.lua                  預編輯過濾 + 普通話反查（fancha_translator）
@@ -284,6 +286,7 @@ mingmohanyu-shurufa/
 │   ├── source.tsv                《西儒耳目資·列音韻譜》＋Unt 轉寫（1,522 行）
 │   ├── build_dict.py             產生詞庫、lua/xiru.lua 與 readings.tsv（按 Rime 八股文標準繁體歸一）
 │   ├── build_reverse.py          產生 lua/xiru_fancha.lua（普通話反查內嵌資料）
+│   ├── build_ext.py              把兩個原始搜狗詞庫預先編碼為 .xiru.dict.yaml
 │   ├── readings.tsv              字頭西儒讀音表（build_reverse.py 輸入）
 │   ├── char_normalization.tsv    西表原字 → 規範繁體字（保留／轉換）
 │   └── xiru_filter_template.lua  lua 模板（預編輯過濾 + 反查）
